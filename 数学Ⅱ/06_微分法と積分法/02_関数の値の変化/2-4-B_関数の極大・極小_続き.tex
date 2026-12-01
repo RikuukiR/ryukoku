@@ -1,0 +1,189 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+
+% 例9: y=x^3. 原点で接線は水平だが, 増減は変わらない
+\newcommand{\purecubicfig}{%
+  \begin{tikzpicture}[x=1.08cm, y=0.74cm, line cap=round, line join=round]
+    \draw[-{Stealth}] (-1.65,0) -- (1.85,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,-1.75) -- (0,2.05) node[above] {$y$};
+    \node[inner sep=1pt] at (0.48,0.58) {O};
+    \draw[thick, domain=-1.22:1.22, samples=60] plot (\x, {\x*\x*\x});
+    \draw[dashed, gray] (1,1) -- (1,0);
+    \draw[dashed, gray] (1,1) -- (0,1);
+    \fill (0,0) circle (1.4pt);
+    \fill (1,1) circle (1.4pt);
+    \node[below, inner sep=1pt] at (1,0) {$1$};
+    \node[anchor=east, inner sep=1pt] at (-0.08,1) {$1$};
+  \end{tikzpicture}%
+}
+
+% 例10: y=-x^3-x. 常に減少
+\newcommand{\deccubicfig}{%
+  \begin{tikzpicture}[x=1.08cm, y=0.56cm, line cap=round, line join=round]
+    \draw[-{Stealth}] (-1.55,0) -- (1.7,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,-2.85) -- (0,2.85) node[above] {$y$};
+    \node[inner sep=1pt] at (0.50,0.58) {O};
+    \draw[thick, domain=-1.15:1.15, samples=60] plot (\x, {-\x*\x*\x-\x});
+    \draw[dashed, gray] (1,-2) -- (1,0);
+    \draw[dashed, gray] (1,-2) -- (0,-2);
+    \fill (1,-2) circle (1.4pt);
+    \node[anchor=north west, inner sep=1pt] at (1.08,-0.12) {$1$};
+    \node[anchor=east, inner sep=1pt] at (-0.08,-2) {$-2$};
+  \end{tikzpicture}%
+}
+
+% 増減表. 極値のマスには値だけを入れる
+\newif\ifzgblank
+\newcommand{\zgcolwidth}{3.4zw}
+\newcommand{\zgbox}[1]{\makebox[\zgcolwidth][c]{#1}}
+\newcommand{\zgval}[1]{\ifzgblank\fitblankbox{#1}\else $#1$\fi}
+\newcommand{\zg}[1]{\zgbox{\zgval{#1}}}
+\newcommand{\extprimehead}{$f'(x)$}
+\newcommand{\extfunchead}{$f(x)$}
+\newcommand{\zgsetup}{%
+  \renewcommand{\arraystretch}{1.18}%
+  \renewcommand{\fitblankpad}{0.15zw}%
+  \setlength{\tabcolsep}{0.28zw}%
+  \newcommand{\zgdots}{\zgbox{$\cdots$}}%
+}
+% 先頭の係数が正: 増加 → 極大値 → 減少 → 極小値 → 増加
+% 引数: x1, x2, 極大値, 極小値
+\newcommand{\maxminchartbody}[4]{%
+  \zgsetup
+  \begin{tabular}{|c||c|c|c|c|c|}
+    \hline
+    $x$ & \zgdots & \zg{#1} & \zgdots & \zg{#2} & \zgdots \\
+    \hline
+    \extprimehead & \zg{+} & \zg{0} & \zg{-} & \zg{0} & \zg{+} \\
+    \hline
+    \extfunchead & \zg{\nearrow} & \zg{#3} & \zg{\searrow} & \zg{#4} & \zg{\nearrow} \\
+    \hline
+  \end{tabular}%
+}
+\newcommand{\maxminchart}[4]{%
+  \begingroup\zgblanktrue\maxminchartbody{#1}{#2}{#3}{#4}\endgroup
+}
+% 臨界点が1つで, 前後の符号が同じ（極値なし）
+% 引数: x0, 左符号, 右符号, 左矢印, 値, 右矢印
+\newcommand{\flatincdecbody}[6]{%
+  \zgsetup
+  \begin{tabular}{|c||c|c|c|}
+    \hline
+    $x$ & \zgdots & \zg{#1} & \zgdots \\
+    \hline
+    \extprimehead & \zg{#2} & \zg{0} & \zg{#3} \\
+    \hline
+    \extfunchead & \zg{#4} & \zg{#5} & \zg{#6} \\
+    \hline
+  \end{tabular}%
+}
+\newcommand{\flatincdec}[6]{%
+  \begingroup\zgblanktrue\flatincdecbody{#1}{#2}{#3}{#4}{#5}{#6}\endgroup
+}
+
+\begin{document}
+
+% 2-4-B の続き. 定理は 6.2.2 のまま
+\lectureheader[9]{数学Ⅱ}{6}{微分法と積分法}{2}{関数の値の変化}{4-B}%
+  {関数の極大・極小続き}
+  {194--195}{増減が変わらないときは極値がないことと, 極値の条件から定数を定めよう}
+\setcounter{theorem}{1}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.0zw}%
+関数が常に増加, または常に減少する範囲では, 増減が入れかわることはない.
+したがって, 関数は\fitblankbf{\text{極値をもたない}}.
+
+\vspace{0.4em}
+\noindent{\bfseries 例\,9}\quad
+関数 $f(x)=x^{3}$ の増減と極値を調べる.
+\par\vspace{0.25em}
+\noindent
+\begin{minipage}[c]{0.56\linewidth}
+  $f'(x)=\fitblankbf{3x^{2}}$\\[0.3em]
+  $f'(x)=0$ とすると \quad $x=\fitblankbf{0}$\\[0.35em]
+  増減表は次のようになる.
+  \par\vspace{0.25em}
+  {\centering\flatincdec{0}{+}{+}{\nearrow}{0}{\nearrow}\par}
+  \vspace{0.3em}
+  $x=0$ の前後で符号は変わらない.
+  \par\vspace{0.15em}
+  よって, $f(x)$ は常に\fitblankbf{\text{増加}}し,
+  極値を\fitblankbf{\text{もたない}}.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}
+  \centering\purecubicfig
+\end{minipage}
+
+\vspace{0.7em}
+\noindent{\bfseries 例\,10}\quad
+関数 $f(x)=-x^{3}-x$ の増減と極値を調べる.
+\par\vspace{0.2em}
+\noindent
+\begin{minipage}[c]{0.58\linewidth}
+  $f'(x)=\fitblankbf{-3x^{2}-1}$\\[0.3em]
+  $-3x^{2}\leqq 0$ であるから, 常に $f'(x)\fitblankbf{<0}$.
+  \par\vspace{0.25em}
+  よって, $f(x)$ は常に\fitblankbf{\text{減少}}し,
+  極値を\fitblankbf{\text{もたない}}.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}
+  \centering\deccubicfig
+\end{minipage}
+
+\vfill
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-1.4zw}%
+\begin{theorembox}{極値と $f'(a)$}
+  $x$ の多項式で表される関数 $f(x)$ について,
+  \par\vspace{0.2em}
+  \hspace*{1zw}$f(x)$ が $x=a$ で極値をとるならば,
+  $f'(a)=\fitblankbf{0}$ である.
+\end{theorembox}
+
+\vspace{0.2em}
+\noindent
+\setbox0=\hbox{\textbf{注意}\quad}%
+\dimen0=\wd0
+\box0\begin{minipage}[t]{\dimexpr\linewidth-\dimen0\relax}
+逆は成り立たない. $f'(a)=0$ であっても, $x=a$ で極値をとるとは限らない.\\[0.2em]
+例9では $f'(0)=0$ であるが, $f(x)=x^{3}$ は $x=0$ で極値をとらない.
+\end{minipage}
+
+\vspace{0.55em}
+\noindent{\bfseries 応用例題\,2}\quad
+関数 $f(x)=x^{3}+ax+b$ が $x=2$ で極小値 $-6$ をとるように,
+定数 $a$, $b$ の値を定めよ. また, 極大値を求めよ.
+\par\vspace{0.35em}
+\textbf{考え方}\quad
+定理 6.2.2 より $f'(2)=\fitblankbf{0}$ であり, さらに $f(2)=-6$ である.
+\par\vspace{0.12em}
+\hspace*{4.5zw}$f'(2)=0$ だけでは極値をとるとは限らないので, 増減表で確認する.
+
+\vspace{0.2em}
+\begin{answerbox}{}[13]
+  $f'(x)=3x^{2}+a$\\[0.15em]
+  $f'(2)=0$,\ $f(2)=-6$ より \quad $12+a=0$,\ $8+2a+b=-6$\\[0.15em]
+  よって \quad $a=-12$,\quad $b=10$\\[0.2em]
+  このとき \quad $f(x)=x^{3}-12x+10$\\[0.08em]
+  $f'(x)=3x^{2}-12=3(x+2)(x-2)$
+  \boxanswer{$a=-12$,\ $b=10$}
+\end{answerbox}
+
+\vspace{0.4em}
+増減表は次のようになる.
+\par\vspace{0.35em}
+{\centering
+  \maxminchart{-2}{2}{26}{-6}\par}
+
+\vspace{0.45em}
+{\renewcommand{\fitblankpad}{0.7zw}%
+したがって, $x=\fitblankbf{-2}$ で極大値 $\fitblankbf{26}$ をとり,\\
+$x=\fitblankbf{2}$ で極小値 $\fitblankbf{-6}$ をとる.}
+
+\vfill
+\nexttime{極値と定義域の端に注目して, 関数の最大・最小を考えてみよう!}
+
+\end{document}
