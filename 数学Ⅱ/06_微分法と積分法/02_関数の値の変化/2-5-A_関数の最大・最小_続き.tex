@@ -1,0 +1,235 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 少し広げる
+\linespread{1.16}\selectfont
+
+% 応用例題3: 1辺 12cm の正方形の四隅から, 1辺 x cm の正方形を切り取る
+\newcommand{\squareboxfig}{%
+  \begin{tikzpicture}[x=0.28cm, y=0.28cm, line join=round, line cap=round]
+    \def\a{12}\def\s{2.7}
+    \fill[black!10] (0,\a-\s) rectangle (\s,\a);
+    \fill[black!10] (\a-\s,\a-\s) rectangle (\a,\a);
+    \fill[black!10] (0,0) rectangle (\s,\s);
+    \fill[black!10] (\a-\s,0) rectangle (\a,\s);
+    \draw[thick] (0,0) rectangle (\a,\a);
+    \draw (\s,0) -- (\s,\a);
+    \draw (\a-\s,0) -- (\a-\s,\a);
+    \draw (0,\s) -- (\a,\s);
+    \draw (0,\a-\s) -- (\a,\a-\s);
+    \draw[{Stealth}-{Stealth}] (0,\a+1.15) -- (\a,\a+1.15);
+    \node[above, inner sep=1pt] at (\a/2,\a+1.15) {$12\,\text{cm}$};
+    \node[anchor=east, inner sep=1.5pt] at (-0.25,\a-\s/2) {$x$};
+    \node at (\a/2,\a/2) {$12-2x$};
+  \end{tikzpicture}%
+}
+% 練習20: 縦 10cm, 横 16cm. 寸法は図の中に書き, 幅を抑える
+\newcommand{\rectboxfig}{%
+  \begin{tikzpicture}[x=0.22cm, y=0.22cm, line join=round, line cap=round]
+    \def\w{16}\def\h{10}\def\s{2.3}
+    \fill[black!10] (0,\h-\s) rectangle (\s,\h);
+    \fill[black!10] (\w-\s,\h-\s) rectangle (\w,\h);
+    \fill[black!10] (0,0) rectangle (\s,\s);
+    \fill[black!10] (\w-\s,0) rectangle (\w,\s);
+    \draw[thick] (0,0) rectangle (\w,\h);
+    \draw (\s,0) -- (\s,\h);
+    \draw (\w-\s,0) -- (\w-\s,\h);
+    \draw (0,\s) -- (\w,\s);
+    \draw (0,\h-\s) -- (\w,\h-\s);
+    \draw[{Stealth}-{Stealth}] (0,\h+1.3) -- (\w,\h+1.3);
+    \node[above, inner sep=1pt] at (\w/2,\h+1.3) {$16\,\text{cm}$};
+    \node[rotate=90, anchor=center, inner sep=1pt] at (-2.1,\h/2) {$10\,\text{cm}$};
+    \node at (\s/2,\h-\s/2) {$x$};
+  \end{tikzpicture}%
+}
+
+% 開区間の増減表. 端の値はとらないので, y の端は空欄のまま
+% #1 左端 #2 臨界 #3 右端 #4 左符号 #5 右符号
+% #6 左矢印 #7 中央 #8 右矢印
+\newif\ifzgblank
+\newcommand{\zgcolwidth}{3.2zw}
+\newcommand{\zgbox}[1]{\makebox[\zgcolwidth][c]{#1}}
+\newcommand{\zgval}[1]{\ifzgblank\fitblankbox{#1}\else $#1$\fi}
+\newcommand{\zg}[1]{\zgbox{\zgval{#1}}}
+\newcommand{\zghead}[1]{\makebox[2.6zw][c]{#1}}
+\newcommand{\zgsetup}{%
+  \renewcommand{\arraystretch}{1.24}%
+  \renewcommand{\fitblankpad}{0.15zw}%
+  \setlength{\tabcolsep}{0.32zw}%
+  \newcommand{\zgdots}{\zgbox{$\cdots$}}%
+}
+\newcommand{\openchart}[8]{%
+  \begingroup\zgblanktrue\zgsetup
+  \begin{tabular}{|c||c|c|c|c|c|}
+    \hline
+    \zghead{$x$} & \zg{#1} & \zgdots & \zg{#2} & \zgdots & \zg{#3} \\
+    \hline
+    \zghead{$y'$} & \zgbox{} & \zg{#4} & \zg{0} & \zg{#5} & \zgbox{} \\
+    \hline
+    \zghead{$y$} & \zgbox{} & \zg{#6} & \zg{#7} & \zg{#8} & \zgbox{} \\
+    \hline
+  \end{tabular}%
+  \endgroup
+}
+
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before skip=0.3em, after skip=0.25em}}
+\NewDocumentEnvironment{solbox}{s m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt]}%
+                  {\begin{tcolorbox}[solboxbase]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{2.2zw}%
+    \IfBlankTF{#2}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#2}\hfil}}%
+    }%
+    #3
+  \end{tcolorbox}%
+}{}
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{2.2zw}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{2.2zw}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+
+\begin{document}
+
+% 2-5-A の続き
+\lectureheader[11]{数学Ⅱ}{6}{微分法と積分法}{2}{関数の値の変化}{5-A}%
+  {関数の最大・最小続き}
+  {198}{変数の範囲を決めてから増減を調べ, 容積を最大にしよう}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.0zw}%
+\begin{reviewbox}{最大値・最小値}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.2em, topsep=0.1em]
+    \item 増減表で極値を求め, 定義域の\fitblankbf{\text{端}}の値と比べる.
+    \item 定義域の外にある $y'=0$ の解は, 増減表に\fitblankbf{\text{入れない}}.
+    \item 文章題では, 図が作れる $x$ の\fitblankbf{\text{範囲}}を先に求める.
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{0.35em}
+\noindent{\bfseries 応用例題\,3}\quad
+$1$ 辺の長さが $12\,\text{cm}$ の正方形の厚紙の四隅から、合同な正方形を切り取り、ふたのない直方体の箱を作る。箱の容積を最大にするには、切り取る正方形の $1$ 辺の長さを何 $\text{cm}$ にすればよいか。
+\par\vspace{0.4em}
+\noindent
+\begin{minipage}[c]{0.58\linewidth}
+  \textbf{考え方}\quad
+  求める長さを $x\,\text{cm}$, 箱の容積を $y\,\text{cm}^{3}$ として,
+  $x$ の関数 $y$ の増減を調べる.
+  $x$ のとる値の範囲にも注意する.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}
+  \centering\squareboxfig
+\end{minipage}
+
+\vspace{0.35em}
+\begin{solbox}*{}
+  \soltext{%
+    切り取る正方形の $1$ 辺の長さを $x\,\text{cm}$,\\
+    このときの箱の容積を $y\,\text{cm}^{3}$ とする.\\[0.4em]
+    箱が作れるためには \quad $x>0$ かつ $12-2x>0$\\[0.3em]
+    すなわち \quad $0<x<6$ \quad ……①\\[0.55em]
+    \begin{minipage}{\linewidth}
+      このとき\\[0.25em]
+      \quad $y=(12-2x)^{2}x=4(6-x)^{2}x$\\[0.2em]
+      \quad $\phantom{y}=4(x^{3}-12x^{2}+36x)$
+    \end{minipage}\\[0.45em]
+    $y'=4(3x^{2}-24x+36)=12(x^{2}-8x+12)$\\[0.2em]
+    \quad $=12(x-2)(x-6)$\\[0.45em]
+    ①の範囲で $y'=0$ となるのは $x=2$ である.\\[0.25em]
+    $x=6$ は範囲に含まれない.%
+  }
+  \par\vspace{0.55em}
+  $y$ の増減表は次のようになる.
+  \par\vspace{0.45em}
+  {\centering\openchart{0}{2}{6}{+}{-}{\nearrow}{\text{極大}}{\searrow}\par}
+  \par\vspace{0.65em}
+  したがって, $y$ は $x=\fitblankbf{2}$ で最大になる.\\[0.3em]
+  切り取る正方形の $1$ 辺の長さは $\fitblankbf{2\,\text{cm}}$ にすればよい.
+\end{solbox}
+
+\vspace{0.7em}
+\noindent
+\setbox0=\hbox{\textbf{注意}\quad}%
+\dimen0=\wd0
+\box0\begin{minipage}[t]{\dimexpr\linewidth-\dimen0\relax}
+端の $x=0,\ 6$ では箱は作れない.
+増減表で増加から減少に変わるところが, 容積の最大である.
+\end{minipage}
+
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-1.4zw}%
+\begin{practiceprob}{20}
+  縦 $10\,\text{cm}$、横 $16\,\text{cm}$ の長方形の厚紙の四隅から、合同な正方形を切り取り、ふたのない直方体の箱を作る。箱の容積を最大にするには、切り取る正方形の $1$ 辺の長さを何 $\text{cm}$ にすればよいか。
+\end{practiceprob}
+
+\vspace{0.25em}
+\noindent
+\begin{minipage}[c]{0.56\linewidth}
+  \textbf{考え方}\quad
+  応用例題3と同じ手順で調べる.
+  切り取る長さを $x\,\text{cm}$ とすると,
+  高さは $x\,\text{cm}$,
+  底面の両辺は $10-2x\,\text{cm}$,\ $16-2x\,\text{cm}$ である.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+  \centering\rectboxfig
+\end{minipage}
+
+\vspace{0.35em}
+\begin{solbox}{}
+  \soltext{%
+    箱の容積を $y\,\text{cm}^{3}$ とする.\\[0.4em]
+    箱が作れるためには \quad $x>0,\ 10-2x>0,\ 16-2x>0$\\[0.3em]
+    すなわち \quad $0<x<5$ \quad ……①\\[0.5em]
+    このとき\\[0.25em]
+    \quad $y=x(10-2x)(16-2x)=4x(5-x)(8-x)$\\[0.2em]
+    \quad $\phantom{y}=4(x^{3}-13x^{2}+40x)$%
+  }
+\end{solbox}
+
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-1.4zw}%
+\begin{solbox}{}
+  \soltext{%
+    $y'=4(3x^{2}-26x+40)=4(x-2)(3x-20)$\\[0.45em]
+    $y'=0$ とすると \quad $x=2,\ \dfrac{20}{3}$\\[0.45em]
+    ①の範囲に含まれるのは $x=2$ だけである.\\[0.25em]
+    $\dfrac{20}{3}$ は範囲に含まれない.%
+  }
+  \par\vspace{0.55em}
+  $y$ の増減表は次のようになる.
+  \par\vspace{0.45em}
+  {\centering\openchart{0}{2}{5}{+}{-}{\nearrow}{\text{極大}}{\searrow}\par}
+  \par\vspace{0.65em}
+  したがって, $y$ は $x=\fitblankbf{2}$ で最大になる.\\[0.3em]
+  切り取る正方形の $1$ 辺の長さは $\fitblankbf{2\,\text{cm}}$ にすればよい.
+\end{solbox}
+
+\vspace*{\fill}
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.22em, topsep=0.1em]
+    \item 文章題では, 求める量を $x$ の\fitblankbf{\text{関数}}で表す.
+    \item $x$ の範囲は, 図が\fitblankbf{\text{作れる}}条件から求める.
+    \item その範囲で\fitblankbf{\text{増減}}を調べ, 最大になる $x$ を決める.
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.02em}
+\nexttime{グラフを利用して, 方程式の実数解の個数を調べよう!}
+
+\end{document}

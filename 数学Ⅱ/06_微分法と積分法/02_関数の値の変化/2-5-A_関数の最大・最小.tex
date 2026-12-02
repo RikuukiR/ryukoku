@@ -1,0 +1,308 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 少し広げる
+\linespread{1.16}\selectfont
+
+% 例題5: y=-x^3+3x^2 (-1\leqq x\leqq 4)
+% 軸は黒で生徒用にも出す. 曲線・破線・値は青で教師用だけ
+\newcommand{\reidafivefig}{%
+  \begin{tikzpicture}[x=0.74cm, y=0.195cm, line cap=round, line join=round]
+    \draw[black, -{Stealth}] (-1.75,0) -- (5.05,0) node[black, right] {$x$};
+    \draw[black, -{Stealth}] (0,-18.4) -- (0,7.4) node[black, above] {$y$};
+    % y 方向は縮めているので, O は軸から離して第4象限に置く
+    \node[black, anchor=north west, inner sep=0pt] at (0.9,-2.8) {O};
+    \ifshowanswer
+      \begin{scope}[blue]
+        \draw[thick, domain=-1:4, samples=80] plot (\x, {-\x*\x*\x+3*\x*\x});
+        \draw[dashed] (-1,4) -- (-1,0);
+        \draw[dashed] (-1,4) -- (0,4);
+        \draw[dashed] (2,4) -- (2,0);
+        \draw[dashed] (4,-16) -- (4,0);
+        \draw[dashed] (0,-16) -- (4,-16);
+        \fill (-1,4) circle (1.5pt);
+        \fill (0,0) circle (1.5pt);
+        \fill (2,4) circle (1.5pt);
+        \fill (4,-16) circle (1.5pt);
+        \node[below=2pt, inner sep=1pt] at (-1,0) {$-1$};
+        \node[below=2pt, inner sep=1pt] at (2,0) {$2$};
+        % 4 は曲線が軸を横切った右側. 破線の右下に置く
+        \node[anchor=north west, inner sep=1pt] at (4.18,-1.4) {$4$};
+        \node[anchor=south west, inner sep=1pt] at (0.22,4.35) {$4$};
+        \node[anchor=east, inner sep=2pt] at (-0.28,-16) {$-16$};
+      \end{scope}
+    \fi
+  \end{tikzpicture}%
+}
+
+% 増減表. 端の x は問題文にあるので黒字. ほかは空欄（教師用は青字）
+% 列幅は数字の桁によらず一定
+\newif\ifzgblank
+\newcommand{\zgcolwidth}{2.85zw}
+\newcommand{\zgbox}[1]{\makebox[\zgcolwidth][c]{#1}}
+\newcommand{\zgval}[1]{\ifzgblank\fitblankbox{#1}\else $#1$\fi}
+\newcommand{\zg}[1]{\zgbox{\zgval{#1}}}
+\newcommand{\zghead}[1]{\makebox[2.6zw][c]{#1}}
+\newcommand{\zggiven}[1]{\zgbox{$#1$}}
+\newcommand{\zgsetup}{%
+  \renewcommand{\arraystretch}{1.22}%
+  \renewcommand{\fitblankpad}{0.12zw}%
+  \setlength{\tabcolsep}{0.22zw}%
+  \newcommand{\zgdots}{\zgbox{$\cdots$}}%
+}
+% 閉区間. 臨界点が2つ. 引数は9個までなので, 残りは続く命令が受け取る
+% 左端, 臨界1, 臨界2, 右端, 左符号, 中符号, 右符号, y(左), 左矢印,
+% y(臨界1), 中矢印, y(臨界2), 右矢印, y(右)
+\newcommand{\closedchart}[9]{%
+  \def\cca{#1}\def\ccb{#2}\def\ccc{#3}\def\ccd{#4}\def\cce{#5}%
+  \def\ccf{#6}\def\ccg{#7}\def\cch{#8}\def\cci{#9}%
+  \closedchartrest
+}
+\newcommand{\closedchartrest}[5]{%
+  \begingroup\zgblanktrue\zgsetup
+  \begin{tabular}{|c||c|c|c|c|c|c|c|}
+    \hline
+    \zghead{$x$} & \zggiven{\cca} & \zgdots & \zg{\ccb} & \zgdots & \zg{\ccc} & \zgdots & \zggiven{\ccd} \\
+    \hline
+    \zghead{$y'$} & \zgbox{} & \zg{\cce} & \zg{0} & \zg{\ccf} & \zg{0} & \zg{\ccg} & \zgbox{} \\
+    \hline
+    \zghead{$y$} & \zg{\cch} & \zg{\cci} & \zg{#1} & \zg{#2} & \zg{#3} & \zg{#4} & \zg{#5} \\
+    \hline
+  \end{tabular}%
+  \endgroup
+}
+% 閉区間. 定義域内の臨界点が1つ
+% 左端, 臨界, 右端, 左符号, 右符号, y(左), 左矢印, y(臨界), 右矢印, y(右)
+\newcommand{\closedchartone}[9]{%
+  \def\coa{#1}\def\cob{#2}\def\coc{#3}\def\cod{#4}\def\coe{#5}%
+  \def\cof{#6}\def\cog{#7}\def\coh{#8}\def\coi{#9}%
+  \closedchartoneb
+}
+\newcommand{\closedchartoneb}[1]{%
+  \begingroup\zgblanktrue\zgsetup
+  \begin{tabular}{|c||c|c|c|c|c|}
+    \hline
+    \zghead{$x$} & \zggiven{\coa} & \zgdots & \zg{\cob} & \zgdots & \zggiven{\coc} \\
+    \hline
+    \zghead{$y'$} & \zgbox{} & \zg{\cod} & \zg{0} & \zg{\coe} & \zgbox{} \\
+    \hline
+    \zghead{$y$} & \zg{\cof} & \zg{\cog} & \zg{\coh} & \zg{\coi} & \zg{#1} \\
+    \hline
+  \end{tabular}%
+  \endgroup
+}
+
+% 緑の解答欄. 2-4-B 続きと同じ
+% 計算は青字（生徒用は空白）. 増減表と「したがって」は黒字で, 下線だけ空欄補充
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before skip=0.3em, after skip=0.25em}}
+% 星付きはページをまたいでよい. 枠の高さは中身に合わせる
+\NewDocumentEnvironment{solbox}{s m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt]}%
+                  {\begin{tcolorbox}[solboxbase]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{2.25zw}%
+    \IfBlankTF{#2}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#2}\hfil}}%
+    }%
+    #3
+  \end{tcolorbox}%
+}{}
+% 教師用は行の途中でページを分けられる. 生徒用は同じ高さの空白
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{2.25zw}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{2.25zw}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+
+\begin{document}
+
+% 2-4 の Technique は 6.2.2 まで. 本時は 6.2.3
+\lectureheader[10]{数学Ⅱ}{6}{微分法と積分法}{2}{関数の値の変化}{5-A}%
+  {関数の最大・最小}
+  {197}{極値と定義域の端の値を比べて, 最大値・最小値を求めよう}
+\setcounter{technique}{2}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.0zw}%
+\begin{reviewbox}{関数の極値}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.18em, topsep=0.08em]
+    \item 極値は\fitblankbf{\text{増減表}}で, 増減が入れかわるところから読み取る.
+    \item $x=a$ で極値をとるならば $f'(a)=\fitblankbf{0}$ である. 逆は成り立たない.
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{0.15em}
+\topic{A}{関数の最大・最小}
+定義域が区間である関数では, 極値がそのまま最大値・最小値になるとは限らない.
+極値と, 定義域の\fitblankbf{\text{端}}における関数の値を比べる.
+
+\vspace{0.15em}
+\begin{exampleprob}{5}
+  次の関数の最大値と最小値を求めよ。
+  \par\vspace{0.35em}
+  {\centering $y=-x^{3}+3x^{2}$\quad ($-1\leqq x\leqq 4$)\par}
+\end{exampleprob}
+\vspace{1.5em}
+
+\noindent
+\begin{minipage}[c]{0.50\linewidth}
+\begin{solbox}{}
+  \soltext{%
+    $y'=-3x^{2}+6x=-3x(x-2)$\\[0.45em]
+    $y'=0$ とすると \quad $x=0,\ 2$\\[0.55em]
+    $x=-1$ のとき \quad $y=4$\\[0.4em]
+    $x=0$ のとき \quad $y=0$\\[0.4em]
+    $x=2$ のとき \quad $y=4$\\[0.4em]
+    $x=4$ のとき \quad $y=-16$%
+    \vspace{5em}
+  }
+\end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
+  \centering\reidafivefig
+\end{minipage}
+
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-1.4zw}%
+\begin{solbox}{}
+  よって, $y$ の増減表は次のようになる.
+  \par\vspace{1em}
+  {\centering
+    \closedchart{-1}{0}{2}{4}{-}{+}{-}{4}{\searrow}{0}{\nearrow}{4}{\searrow}{-16}\par}
+  \par\vspace{1.6em}
+  したがって,
+
+  \qquad $x=\fitblankbf{-1},\ \fitblankbf{2}$ で最大値 $\fitblankbf{4}$ をとり,
+
+  \qquad $x=\fitblankbf{4}$ で最小値 $\fitblankbf{-16}$ をとる.
+\end{solbox}
+
+\vspace{2em}
+\noindent
+\setbox0=\hbox{\textbf{注意}\quad}%
+\dimen0=\wd0
+\box0\begin{minipage}[t]{\dimexpr\linewidth-\dimen0\relax}
+例題5のように, 極大値が最大値と一致していても,
+極小値が最小値と一致するとは限らない.\\[0.35em]
+最大値・最小値を求めるには, 極値と定義域の端における関数の値の大小も調べる.
+\end{minipage}
+
+\vfill
+\begin{techniquebox}{最大値・最小値の求め方}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.38em, topsep=0.2em]
+    \item 導関数 $\fitblankbf{f'(x)}$ を求める.
+    \item $\fitblankbf{f'(x)=0}$ を解く.
+    \item 増減表に, 極値と定義域の\fitblankbf{\text{端}}の値を書く.
+    \item 定義域内の増減表において, $\fitblankbf{f(x)}$（$3$段目）の\\
+          大小を比べて最大値・最小値を決める.\\
+          極大値が最大値とは\fitblankbf{\text{限らない}}. 最小値についても同様である.
+  \end{enumerate}
+\end{techniquebox}
+
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-1.4zw}%
+\begin{practiceprob}{19}
+  次の関数の最大値と最小値を求めよ。
+\end{practiceprob}
+
+\vspace{0.15em}
+\textbf{(1)}\quad $y=x^{3}+3x^{2}$\quad ($-3\leqq x\leqq 2$)
+\vspace{0.12em}
+\begin{solbox}{}
+  \soltext{%
+    $y'=3x^{2}+6x=3x(x+2)$\\[0.22em]
+    $y'=0$ とすると \quad $x=-2,\ 0$\\[0.28em]
+    $x=-3$ のとき $y=0$,\quad $x=-2$ のとき $y=4$\\[0.15em]
+    $x=0$ のとき $y=0$,\quad $x=2$ のとき $y=20$%
+  }
+  \par\vspace{0.35em}
+  \setlength{\leftskip}{0pt}%
+  $y$ の増減表は次のようになる.
+  \par\vspace{0.2em}
+  {\centering
+    \closedchart{-3}{-2}{0}{2}{+}{-}{+}{0}{\nearrow}{4}{\searrow}{0}{\nearrow}{20}\par}
+  \par\vspace{0.35em}
+  したがって,\quad
+  $x=\fitblankbf{2}$ で最大値 $\fitblankbf{20}$,\\
+  \qquad $x=\fitblankbf{-3},\ \fitblankbf{0}$ で最小値 $\fitblankbf{0}$ をとる.
+\end{solbox}
+
+\vspace{0.28em}
+\textbf{(2)}\quad $y=-x^{3}+3x+1$\quad ($-2\leqq x\leqq 2$)
+\vspace{0.12em}
+\begin{solbox}{}
+  \soltext{%
+    $y'=-3x^{2}+3=-3(x-1)(x+1)$\\[0.22em]
+    $y'=0$ とすると \quad $x=-1,\ 1$\\[0.28em]
+    $x=-2$ のとき $y=3$,\quad $x=-1$ のとき $y=-1$\\[0.15em]
+    $x=1$ のとき $y=3$,\quad $x=2$ のとき $y=-1$%
+  }
+  \par\vspace{0.35em}
+  \setlength{\leftskip}{0pt}%
+  $y$ の増減表は次のようになる.
+  \par\vspace{0.2em}
+  {\centering
+    \closedchart{-2}{-1}{1}{2}{-}{+}{-}{3}{\searrow}{-1}{\nearrow}{3}{\searrow}{-1}\par}
+  \par\vspace{0.35em}
+  したがって,\quad
+  $x=\fitblankbf{-2},\ \fitblankbf{1}$ で最大値 $\fitblankbf{3}$,\\
+  \qquad $x=\fitblankbf{-1},\ \fitblankbf{2}$ で最小値 $\fitblankbf{-1}$ をとる.
+\end{solbox}
+
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-1.4zw}%
+\textbf{(3)}\quad $y=x^{3}-6x^{2}-15x$\quad ($-2\leqq x\leqq 2$)
+\vspace{0.35em}
+\begin{solbox}{}
+  \soltext{%
+    $y'=3x^{2}-12x-15=3(x-5)(x+1)$\\[0.5em]
+    $y'=0$ とすると \quad $x=-1,\ 5$\\[0.55em]
+    定義域 $-2\leqq x\leqq 2$ に含まれるのは $x=-1$ だけである.\\[0.5em]
+    $x=-2$ のとき $y=-2$,\quad
+    $x=-1$ のとき $y=8$,\quad
+    $x=2$ のとき $y=-46$%
+  }
+  \par\vspace{2.6em}
+  \setlength{\leftskip}{0pt}%
+  $y$ の増減表は次のようになる.
+  \par\vspace{0.6em}
+  {\centering
+    \closedchartone{-2}{-1}{2}{+}{-}{-2}{\nearrow}{8}{\searrow}{-46}\par}
+  \par\vspace{2.4em}
+  したがって,
+
+  \qquad $x=\fitblankbf{-1}$ で最大値 $\fitblankbf{8}$ をとり,
+
+  \qquad $x=\fitblankbf{2}$ で最小値 $\fitblankbf{-46}$ をとる.
+\end{solbox}
+
+\vfill
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.16em, topsep=0.08em]
+    \item 最大値・最小値は, 定義域内の増減表で $\fitblankbf{f(x)}$ の大小を比べて決める.
+    \item 極大値が最大値とは\fitblankbf{\text{限らない}}.
+          最小値についても同様である.
+    \item 定義域の外にある $f'(x)=0$ の解は, 増減表に\fitblankbf{\text{入れない}}.
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.02em}
+\nexttime{変数の範囲に注意して, 箱の容積が最大になる切り方を考えよう!}
+
+\end{document}
