@@ -4,33 +4,29 @@
 \linespread{1.16}\selectfont
 
 % 例題5: y=-x^3+3x^2 (-1\leqq x\leqq 4)
-% 軸は黒で生徒用にも出す. 曲線・破線・値は青で教師用だけ
+% 生徒は描かないので, 曲線・破線・値も黒で常に出す
 \newcommand{\reidafivefig}{%
   \begin{tikzpicture}[x=0.74cm, y=0.195cm, line cap=round, line join=round]
     \draw[black, -{Stealth}] (-1.75,0) -- (5.05,0) node[black, right] {$x$};
     \draw[black, -{Stealth}] (0,-18.4) -- (0,7.4) node[black, above] {$y$};
     % y 方向は縮めているので, O は軸から離して第4象限に置く
     \node[black, anchor=north west, inner sep=0pt] at (0.9,-2.8) {O};
-    \ifshowanswer
-      \begin{scope}[blue]
-        \draw[thick, domain=-1:4, samples=80] plot (\x, {-\x*\x*\x+3*\x*\x});
-        \draw[dashed] (-1,4) -- (-1,0);
-        \draw[dashed] (-1,4) -- (0,4);
-        \draw[dashed] (2,4) -- (2,0);
-        \draw[dashed] (4,-16) -- (4,0);
-        \draw[dashed] (0,-16) -- (4,-16);
-        \fill (-1,4) circle (1.5pt);
-        \fill (0,0) circle (1.5pt);
-        \fill (2,4) circle (1.5pt);
-        \fill (4,-16) circle (1.5pt);
-        \node[below=2pt, inner sep=1pt] at (-1,0) {$-1$};
-        \node[below=2pt, inner sep=1pt] at (2,0) {$2$};
-        % 4 は曲線が軸を横切った右側. 破線の右下に置く
-        \node[anchor=north west, inner sep=1pt] at (4.18,-1.4) {$4$};
-        \node[anchor=south west, inner sep=1pt] at (0.22,4.35) {$4$};
-        \node[anchor=east, inner sep=2pt] at (-0.28,-16) {$-16$};
-      \end{scope}
-    \fi
+    \draw[black, thick, domain=-1:4, samples=80] plot (\x, {-\x*\x*\x+3*\x*\x});
+    \draw[black, dashed] (-1,4) -- (-1,0);
+    \draw[black, dashed] (-1,4) -- (0,4);
+    \draw[black, dashed] (2,4) -- (2,0);
+    \draw[black, dashed] (4,-16) -- (4,0);
+    \draw[black, dashed] (0,-16) -- (4,-16);
+    \fill[black] (-1,4) circle (1.5pt);
+    \fill[black] (0,0) circle (1.5pt);
+    \fill[black] (2,4) circle (1.5pt);
+    \fill[black] (4,-16) circle (1.5pt);
+    \node[black, below=2pt, inner sep=1pt] at (-1,0) {$-1$};
+    \node[black, below=2pt, inner sep=1pt] at (2,0) {$2$};
+    % 4 は曲線が軸を横切った右側. 破線の右下に置く
+    \node[black, anchor=north west, inner sep=1pt] at (4.18,-1.4) {$4$};
+    \node[black, anchor=south west, inner sep=1pt] at (0.22,4.35) {$4$};
+    \node[black, anchor=east, inner sep=2pt] at (-0.28,-16) {$-16$};
   \end{tikzpicture}%
 }
 
@@ -235,7 +231,7 @@
   \par\vspace{0.2em}
   {\centering
     \closedchart{-3}{-2}{0}{2}{+}{-}{+}{0}{\nearrow}{4}{\searrow}{0}{\nearrow}{20}\par}
-  \par\vspace{0.35em}
+  \par\vspace{0.5em}
   したがって,\quad
   $x=\fitblankbf{2}$ で最大値 $\fitblankbf{20}$,\\
   \qquad $x=\fitblankbf{-3},\ \fitblankbf{0}$ で最小値 $\fitblankbf{0}$ をとる.
@@ -257,7 +253,7 @@
   \par\vspace{0.2em}
   {\centering
     \closedchart{-2}{-1}{1}{2}{-}{+}{-}{3}{\searrow}{-1}{\nearrow}{3}{\searrow}{-1}\par}
-  \par\vspace{0.35em}
+  \par\vspace{0.5em}
   したがって,\quad
   $x=\fitblankbf{-2},\ \fitblankbf{1}$ で最大値 $\fitblankbf{3}$,\\
   \qquad $x=\fitblankbf{-1},\ \fitblankbf{2}$ で最小値 $\fitblankbf{-1}$ をとる.
@@ -277,6 +273,7 @@
     $x=-2$ のとき $y=-2$,\quad
     $x=-1$ のとき $y=8$,\quad
     $x=2$ のとき $y=-46$%
+    \vspace{5em}
   }
   \par\vspace{2.6em}
   \setlength{\leftskip}{0pt}%
