@@ -6,7 +6,7 @@
 % 例題5: y=-x^3+3x^2 (-1\leqq x\leqq 4)
 % 生徒は描かないので, 曲線・破線・値も黒で常に出す
 \newcommand{\reidafivefig}{%
-  \begin{tikzpicture}[x=0.74cm, y=0.195cm, line cap=round, line join=round]
+  \begin{tikzpicture}[x=0.74cm, y=0.15cm, line cap=round, line join=round]
     \draw[black, -{Stealth}] (-1.75,0) -- (5.05,0) node[black, right] {$x$};
     \draw[black, -{Stealth}] (0,-18.4) -- (0,7.4) node[black, above] {$y$};
     % y 方向は縮めているので, O は軸から離して第4象限に置く
@@ -130,10 +130,12 @@
 
 % ============ 1ページ目（表・左） ============
 \vspace{-2.0zw}%
-\begin{reviewbox}{関数の極値}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.18em, topsep=0.08em]
-    \item 極値は\fitblankbf{\text{増減表}}で, 増減が入れかわるところから読み取る.
+\begin{reviewbox}{関数の極大・極小}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.16em, topsep=0.06em]
+    \item 常に増加, または常に減少する関数は\fitblankbf{\text{極値をもたない}}.
     \item $x=a$ で極値をとるならば $f'(a)=\fitblankbf{0}$ である. 逆は成り立たない.
+    \item 極値の条件から定数を定めるときは, $f'(a)=0$ と $f(a)$ の値を用い,
+          \fitblankbf{\text{増減表}}で確認する.
   \end{enumerate}
 \end{reviewbox}
 
@@ -148,7 +150,7 @@
   \par\vspace{0.35em}
   {\centering $y=-x^{3}+3x^{2}$\quad ($-1\leqq x\leqq 4$)\par}
 \end{exampleprob}
-\vspace{1.5em}
+\vspace{0.35em}
 
 \noindent
 \begin{minipage}[c]{0.50\linewidth}
@@ -160,7 +162,7 @@
     $x=0$ のとき \quad $y=0$\\[0.4em]
     $x=2$ のとき \quad $y=4$\\[0.4em]
     $x=4$ のとき \quad $y=-16$%
-    \vspace{5em}
+    \vspace{2.2em}
   }
 \end{solbox}
 \end{minipage}\hfill
