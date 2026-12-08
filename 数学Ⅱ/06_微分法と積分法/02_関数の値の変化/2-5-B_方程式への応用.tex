@@ -1,0 +1,290 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 少し広げる
+\linespread{1.16}\selectfont
+
+% 導入: y=f(x) と x 軸の共有点が, 方程式 f(x)=0 の実数解
+% y=x^3-x を縦に伸ばし, 共有点が 3 個あることだけを見せる
+\newcommand{\eqschemafig}{%
+  \begin{tikzpicture}[x=0.68cm, y=0.92cm, line cap=round, line join=round]
+    \draw[black, -{Stealth}] (-1.70,0) -- (1.85,0) node[black, right] {$x$};
+    \draw[black, -{Stealth}] (0,-1.05) -- (0,1.05) node[black, above] {$y$};
+    % 端で軸の外に飛び出さない範囲だけ描く
+    \draw[black, thick, domain=-1.22:1.22, samples=80] plot (\x, {1.45*(\x*\x*\x-\x)});
+    \fill[black] (-1,0) circle (1.45pt);
+    \fill[black] (0,0) circle (1.45pt);
+    \fill[black] (1,0) circle (1.45pt);
+  \end{tikzpicture}%
+}
+
+% 例題6: y=x^3-3x-1
+% 極大 (-1,1), 極小 (1,-3). x 軸との共有点は 3 個
+% 共有点は 2cos 20°, 2cos 100°, 2cos 140°
+% 生徒は描かないので, 曲線・破線・値も黒で常に出す
+\newcommand{\reidasixfig}{%
+  \begin{tikzpicture}[x=0.86cm, y=0.40cm, line cap=round, line join=round]
+    \draw[black, -{Stealth}] (-2.35,0) -- (2.55,0) node[black, right] {$x$};
+    \draw[black, -{Stealth}] (0,-4.55) -- (0,3.85) node[black, above] {$y$};
+    \node[black, anchor=south west, inner sep=1pt] at (0.16,0.42) {O};
+    \draw[black, thick, domain=-2.02:2.12, samples=100]
+      plot (\x, {\x*\x*\x-3*\x-1});
+    % 縦の破線だけにする. 横に引くと極大の 1 が曲線上の -1 に見える
+    % 破線は軸の目盛りに届く前で止める
+    \draw[black, dashed] (-1,1) -- (-1,0.22);
+    \draw[black, dashed] (1,-2.45) -- (1,-0.55);
+    \fill[black] (-1,1) circle (1.4pt);
+    \fill[black] (1,-3) circle (1.4pt);
+    \fill[black] ({2*cos(140)},0) circle (1.5pt);
+    \fill[black] ({2*cos(100)},0) circle (1.5pt);
+    \fill[black] ({2*cos(20)},0) circle (1.5pt);
+    % 極大の 1 は山のはるか上. 文字の高さで曲線に届かない
+    \node[black, anchor=south, inner sep=0.5pt] at (-1,2.15) {$1$};
+    % 極小の -3 は谷の右. 立ち上がる曲線より下
+    \node[black, anchor=north west, inner sep=1pt] at (1.28,-3.25) {$-3$};
+    % -1 は山の下. 1 は破線の左で, 右の共有点から離す
+    \node[black, anchor=north, inner sep=1pt] at (-1,-1.15) {$-1$};
+    \node[black, anchor=north east, inner sep=1pt] at (0.78,-0.45) {$1$};
+  \end{tikzpicture}%
+}
+
+% 増減表. 先頭の係数が正の 3 次式
+% 列幅は数字の桁によらず一定. 中身は空欄（教師用は青字）
+\newif\ifzgblank
+\newcommand{\zgcolwidth}{3.15zw}
+\newcommand{\zgbox}[1]{\makebox[\zgcolwidth][c]{#1}}
+\newcommand{\zgval}[1]{\ifzgblank\fitblankbox{#1}\else $#1$\fi}
+\newcommand{\zg}[1]{\zgbox{\zgval{#1}}}
+\newcommand{\zghead}[1]{\makebox[2.6zw][c]{#1}}
+\newcommand{\zgsetup}{%
+  \renewcommand{\arraystretch}{1.22}%
+  \renewcommand{\fitblankpad}{0.12zw}%
+  \setlength{\tabcolsep}{0.28zw}%
+  \newcommand{\zgdots}{\zgbox{$\cdots$}}%
+}
+% 引数: x1, x2, 極大値, 極小値
+\newcommand{\maxminchart}[4]{%
+  \begingroup\zgblanktrue\zgsetup
+  \begin{tabular}{|c||c|c|c|c|c|}
+    \hline
+    \zghead{$x$} & \zgdots & \zg{#1} & \zgdots & \zg{#2} & \zgdots \\
+    \hline
+    \zghead{$y'$} & \zg{+} & \zg{0} & \zg{-} & \zg{0} & \zg{+} \\
+    \hline
+    \zghead{$y$} & \zg{\nearrow} & \zg{#3} & \zg{\searrow} & \zg{#4} & \zg{\nearrow} \\
+    \hline
+  \end{tabular}%
+  \endgroup
+}
+
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before skip=0.3em, after skip=0.25em}}
+\NewDocumentEnvironment{solbox}{s O{} m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt, #2]}%
+                  {\begin{tcolorbox}[solboxbase, #2]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{2.2zw}%
+    \IfBlankTF{#3}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#3}\hfil}}%
+    }%
+    #4
+  \end{tcolorbox}%
+}{}
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{2.2zw}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{2.2zw}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+
+\begin{document}
+
+% 2-5-A 続きの Technique は 6.2.4. 本時は 6.2.5
+\lectureheader[12]{数学Ⅱ}{6}{微分法と積分法}{2}{関数の値の変化}{5-B}%
+  {方程式への応用}
+  {199}{グラフを利用して, 方程式の実数解の個数を調べよう}
+\setcounter{technique}{4}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.0zw}%
+\begin{reviewbox}{文章題の最大・最小}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.16em, topsep=0.08em]
+    \item 文章題では, 求める量を $x$ の\fitblankbf{\text{関数}}で表す.
+    \item $x$ の範囲は, 図が\fitblankbf{\text{作れる}}条件から求める.
+    \item その範囲で\fitblankbf{\text{増減}}を調べ, 最大になる $x$ を決める.
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{0.2em}
+\topic{B}{方程式への応用}
+
+\noindent
+\begin{minipage}[c]{0.56\linewidth}
+  方程式 $f(x)=0$ の実数解は, 関数 $y=f(x)$ のグラフと $x$ 軸の\fitblankbf{\text{共有点}}の $x$ 座標である.\par
+  したがって, 実数解の個数は, グラフと $x$ 軸の共有点の\fitblankbf{\text{個数}}に等しい.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+  \centering
+  \eqschemafig
+  \par\vspace{0.2em}
+  {\small 方程式 $f(x)=0$ の実数解}
+\end{minipage}
+
+\vspace{0.45em}
+\begin{exampleprob}{6}
+  次の方程式の異なる実数解の個数を求めよ。
+  \par\vspace{0.35em}
+  {\centering $x^{3}-3x-1=0$\par}
+\end{exampleprob}
+
+\vspace{0.15em}
+\begin{solbox}[height fill, after skip=0pt]{}
+  \soltext{%
+    関数 $y=x^{3}-3x-1$ について\\[0.4em]
+    $y'=3x^{2}-3=3(x^{2}-1)=3(x+1)(x-1)$\\[0.45em]
+    $y'=0$ とすると \quad $x=-1,\ 1$\\[0.45em]
+    $x=-1$ のとき \quad $y=1$\\[0.35em]
+    $x=1$ のとき \quad $y=-3$%
+  }
+\end{solbox}
+
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-1.4zw}%
+\begin{solbox}{}
+  よって, $y$ の増減表は次のようになる.
+  \par\vspace{0.7em}
+  {\centering\maxminchart{-1}{1}{1}{-3}\par}
+  \par\vspace{0.8em}
+  \noindent
+  \begin{minipage}[c]{0.44\linewidth}
+    右の図のように, グラフと $x$ 軸は\\
+    異なる \fitblankbf{3} 点で交わる.\\[0.75em]
+    したがって, 異なる実数解の\\
+    個数は \fitblankbf{3} 個である.
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\linewidth}
+    \centering\reidasixfig
+  \end{minipage}
+\end{solbox}
+
+\vspace{0.9em}
+\noindent
+\setbox0=\hbox{\textbf{注意}\quad}%
+\dimen0=\wd0
+\box0\begin{minipage}[t]{\dimexpr\linewidth-\dimen0\relax}
+極大値と極小値の符号を見ると, $x$ 軸との共有点の個数がわかる.\\[0.3em]
+極大値が正で極小値が負のときは 3 個, 符号が同じときは 1 個である.\\[0.3em]
+極値が 0 のときは, その点で $x$ 軸に接し, 共有点 1 個と数える.
+\end{minipage}
+
+\vfill
+\begin{techniquebox}{実数解の個数の調べ方}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.32em, topsep=0.16em]
+    \item $y=f(x)$ とおき, 導関数 \fitblankbf{y'} を求める.
+    \item 増減表から, \fitblankbf{\text{極大値}}と\fitblankbf{\text{極小値}}を求める.
+    \item グラフと $x$ 軸の\fitblankbf{\text{共有点}}の個数が,
+          異なる実数解の個数である. 極値の\fitblankbf{\text{符号}}に注目する.
+  \end{enumerate}
+\end{techniquebox}
+
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-1.4zw}%
+\begin{practiceprob}{21}
+  次の方程式の異なる実数解の個数を求めよ。
+\end{practiceprob}
+
+\vspace{0.15em}
+\textbf{(1)}\quad $2x^{3}-6x+5=0$
+\vspace{0.12em}
+\begin{solbox}{}
+  \soltext{%
+    $y=2x^{3}-6x+5$ とおく.\\[0.28em]
+    $y'=6x^{2}-6=6(x^{2}-1)=6(x+1)(x-1)$\\[0.28em]
+    $y'=0$ とすると \quad $x=-1,\ 1$\\[0.28em]
+    $x=-1$ のとき \quad $y=9$,\quad
+    $x=1$ のとき \quad $y=1$%
+  }
+  \par\vspace{0.4em}
+  \setlength{\leftskip}{0pt}%
+  $y$ の増減表は次のようになる.
+  \par\vspace{0.25em}
+  {\centering\maxminchart{-1}{1}{9}{1}\par}
+  \par\vspace{0.45em}
+  極大値は \fitblankbf{\text{正}}, 極小値は \fitblankbf{\text{正}} であるから,\\
+  異なる実数解の個数は \fitblankbf{1} 個である.
+\end{solbox}
+
+\vspace{0.45em}
+\textbf{(2)}\quad $x^{3}-3x^{2}-9x+7=0$
+\vspace{0.12em}
+\begin{solbox}{}
+  \soltext{%
+    $y=x^{3}-3x^{2}-9x+7$ とおく.\\[0.28em]
+    $y'=3x^{2}-6x-9=3(x^{2}-2x-3)=3(x+1)(x-3)$\\[0.28em]
+    $y'=0$ とすると \quad $x=-1,\ 3$\\[0.28em]
+    $x=-1$ のとき \quad $y=12$,\quad
+    $x=3$ のとき \quad $y=-20$%
+  }
+  \par\vspace{0.4em}
+  \setlength{\leftskip}{0pt}%
+  $y$ の増減表は次のようになる.
+  \par\vspace{0.25em}
+  {\centering\maxminchart{-1}{3}{12}{-20}\par}
+  \par\vspace{0.45em}
+  極大値は \fitblankbf{\text{正}}, 極小値は \fitblankbf{\text{負}} であるから,\\
+  異なる実数解の個数は \fitblankbf{3} 個である.
+\end{solbox}
+
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-1.4zw}%
+\textbf{(3)}\quad $x^{3}-3x^{2}+4=0$
+\vspace{0.35em}
+\begin{solbox}{}
+  \soltext{%
+    $y=x^{3}-3x^{2}+4$ とおく.\\[0.45em]
+    $y'=3x^{2}-6x=3x(x-2)$\\[0.45em]
+    $y'=0$ とすると \quad $x=0,\ 2$\\[0.5em]
+    $x=0$ のとき \quad $y=4$,\quad
+    $x=2$ のとき \quad $y=0$%
+    \vspace{1.2em}
+  }
+  \par\vspace{0.9em}
+  \setlength{\leftskip}{0pt}%
+  $y$ の増減表は次のようになる.
+  \par\vspace{0.55em}
+  {\centering\maxminchart{0}{2}{4}{0}\par}
+  \par\vspace{0.9em}
+  極大値は \fitblankbf{\text{正}}, 極小値は \fitblankbf{0} であるから,
+  グラフは $x=\fitblankbf{2}$ で $x$ 軸に接する.\\[0.45em]
+  接する点も共有点 1 個と数える.
+  左側でも $x$ 軸と 1 回交わるので,\\[0.45em]
+  異なる実数解の個数は \fitblankbf{2} 個である.
+\end{solbox}
+
+\vfill
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.2em, topsep=0.1em]
+    \item $f(x)=0$ の実数解は, $y=f(x)$ のグラフと $x$ 軸の\fitblankbf{\text{共有点}}の $x$ 座標である.
+    \item 個数は, \fitblankbf{\text{増減表}}からグラフの概形をかき, 共有点を数えて決める.
+    \item 極値が \fitblankbf{0} のときは $x$ 軸に接し, その共有点は \fitblankbf{1} 個と数える.
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.02em}
+\nexttime{増減を利用して, 不等式が成り立つことを示そう!}
+
+\end{document}
