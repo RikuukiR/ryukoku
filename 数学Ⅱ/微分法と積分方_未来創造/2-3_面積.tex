@@ -1,0 +1,352 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+
+% 導入: y=2x と x 軸, 直線 x=x で囲まれた直角三角形. 画面上の傾きは 1
+% 軸名の x と, 底辺の長さ x が重ならないよう, 長さは底辺の中央下に置く
+\newcommand{\trianglefig}{%
+  \begin{tikzpicture}[x=0.92cm, y=0.46cm, line cap=round, line join=round]
+    \draw[-{Stealth}] (-0.45,0) -- (4.05,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,-0.15) -- (0,7.15) node[above] {$y$};
+    \node[anchor=north east, inner sep=1.5pt] at (-0.06,-0.08) {O};
+    \fill[blue!14] (0,0) -- (3,0) -- (3,6) -- cycle;
+    \draw[thick] (0,0) -- (3.35,6.7);
+    \draw[thick] (3,0) -- (3,6);
+    \node[below=5pt, inner sep=1pt] at (1.5,0) {$x$};
+    \node[anchor=west, inner sep=3pt] at (3.06,3.0) {$2x$};
+    \node at (1.35,1.15) {$F(x)$};
+    % 文字の右端も斜辺より上になる位置
+    \node[anchor=south east, inner sep=2pt] at (1.95,4.85) {$y=2x$};
+  \end{tikzpicture}%
+}
+
+% 台形: 大きい三角形 F(b) から小さい三角形 F(a) を引いた部分
+\newcommand{\trapfig}{%
+  \begin{tikzpicture}[x=0.78cm, y=0.40cm, line cap=round, line join=round]
+    \draw[-{Stealth}] (-0.42,0) -- (4.55,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,-0.12) -- (0,8.05) node[above] {$y$};
+    \node[anchor=north east, inner sep=1.5pt] at (-0.06,-0.08) {O};
+    \fill[blue!16] (1.45,0) -- (3.25,0) -- (3.25,6.5) -- (1.45,2.9) -- cycle;
+    \draw[thick] (0,0) -- (3.65,7.3);
+    \draw[dashed] (1.45,0) -- (1.45,2.9);
+    \draw[thick] (3.25,0) -- (3.25,6.5);
+    \node[below=4pt, inner sep=1pt] at (1.45,0) {$a$};
+    \node[below=4pt, inner sep=1pt] at (3.25,0) {$b$};
+    \node at (2.45,1.45) {$S$};
+    \node[anchor=south east, inner sep=2pt] at (2.15,5.35) {$y=2x$};
+  \end{tikzpicture}%
+}
+
+% 引く三角形の中に破線を引く. 左下の点, 幅, 高さ
+\newcommand{\subdashes}[3]{%
+  \begin{scope}
+    \clip (#1,0) -- ({#1+#2},0) -- ({#1+#2},#3) -- cycle;
+    \foreach \t in {0.22,0.42,0.62,0.82}{%
+      \draw[black!75, dashed] ({#1+#2*\t},{#3*\t}) -- ({#1+#2},{#3*\t});
+    }%
+  \end{scope}%
+}
+% S = F(b) - F(a). 破線の三角形が引く部分で, 3つとも同じ形
+\newcommand{\difffig}{%
+  \begin{tikzpicture}[x=0.88cm, y=0.80cm, line cap=round, line join=round]
+    % 引かれた部分（破線）と, 残った台形 S
+    \fill[black!6] (0,0) -- (1.80,0) -- (1.80,1.80) -- cycle;
+    \subdashes{0}{1.80}{1.80}
+    \draw[dashed] (0,0) -- (1.80,0);
+    \draw[dashed] (0,0) -- (1.80,1.80);
+    \fill[blue!30] (1.80,0) -- (3.20,0) -- (3.20,3.20) -- (1.80,1.80) -- cycle;
+    \draw[thick] (1.80,0) -- (3.20,0) -- (3.20,3.20) -- (1.80,1.80) -- cycle;
+    \node at (2.50,1.05) {$S$};
+    \node at (3.85,1.55) {$=$};
+    % 残る台形と, 破線で消す三角形
+    \fill[blue!30] (6.25,0) -- (7.65,0) -- (7.65,3.20) -- (6.25,1.80) -- cycle;
+    \fill[black!6] (4.45,0) -- (6.25,0) -- (6.25,1.80) -- cycle;
+    \draw[thick] (4.45,0) -- (7.65,0) -- (7.65,3.20) -- cycle;
+    \draw[dashed] (6.25,0) -- (6.25,1.80);
+    \subdashes{4.45}{1.80}{1.80}
+    \node[below=2pt] at (6.05,0) {$F(b)$};
+    \node at (8.15,1.15) {$-$};
+    \fill[black!6] (8.60,0) -- (10.40,0) -- (10.40,1.80) -- cycle;
+    \draw[thick] (8.60,0) -- (10.40,0) -- (10.40,1.80) -- cycle;
+    \subdashes{8.60}{1.80}{1.80}
+    \node[below=2pt] at (9.50,0) {$F(a)$};
+  \end{tikzpicture}%
+}
+
+% 定理の曲線. 変曲点のある 3 次関数
+% f(x)=-0.045(x-2.8)^3+0.35(x-2.8)+1.15
+% 谷は x≒1.2, 山は x≒4.4. 描く範囲では正
+\newcommand{\areacubic}{-0.045*(\x-2.8)^3+0.35*(\x-2.8)+1.15}
+\newcommand{\areafig}{%
+  \begin{tikzpicture}[x=0.66cm, y=1.12cm, line cap=round, line join=round]
+    \draw[-{Stealth}] (-0.5,0) -- (6.15,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,0) -- (0,2.05) node[above] {$y$};
+    \node[anchor=north east, inner sep=1.5pt] at (-0.08,-0.05) {O};
+    \fill[blue!40] (1.55,0)
+      -- plot[domain=1.55:5.05, samples=90] (\x, {\areacubic})
+      -- (5.05,0) -- cycle;
+    \draw[thick, domain=0.15:5.6, samples=100]
+      plot (\x, {\areacubic});
+    \draw (1.55,0) -- (1.55,{-0.045*(1.55-2.8)^3+0.35*(1.55-2.8)+1.15});
+    \draw (5.05,0) -- (5.05,{-0.045*(5.05-2.8)^3+0.35*(5.05-2.8)+1.15});
+    \node[below=3pt, inner sep=1pt] at (1.55,0) {$a$};
+    \node[below=3pt, inner sep=1pt] at (5.05,0) {$b$};
+    \node at (3.3,0.38) {$S$};
+    \node[anchor=south, inner sep=2pt] at (3.15,1.78) {$y=f(x)$};
+  \end{tikzpicture}%
+}
+
+% 例7: y=x^2, x=1, x=3. 1 の位置は曲線が低い
+% y=x^2 のラベルは, 曲線が低い左側の空いているところに置く
+\newcommand{\exsevenfig}{%
+  \begin{tikzpicture}[x=0.92cm, y=0.30cm, line cap=round, line join=round]
+    \draw[-{Stealth}] (-0.42,0) -- (3.75,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,0) -- (0,11.2) node[above] {$y$};
+    \node[anchor=north east, inner sep=1.5pt] at (-0.06,-0.08) {O};
+    \fill[blue!40] (1,0)
+      -- plot[domain=1:3, samples=80] (\x, {\x*\x}) -- (3,0) -- cycle;
+    \draw[thick, domain=0:3.15, samples=80] plot (\x, {\x*\x});
+    \draw (1,0) -- (1,1);
+    \draw (3,0) -- (3,9);
+    \node[below=4pt, inner sep=1pt] at (1,0) {$1$};
+    \node[below=4pt, inner sep=1pt] at (3,0) {$3$};
+    \node at (2.25,2.15) {$S$};
+    \node[anchor=south west, inner sep=1pt] at (0.15,8.55) {$y=x^{2}$};
+  \end{tikzpicture}%
+}
+
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before skip=0.3em, after skip=0.25em}}
+\NewDocumentEnvironment{solbox}{s O{} m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt, #2]}%
+                  {\begin{tcolorbox}[solboxbase, #2]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{2.2zw}%
+    \IfBlankTF{#3}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#3}\hfil}}%
+    }%
+    #4
+  \end{tcolorbox}%
+}{}
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{2.2zw}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{2.2zw}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+
+\begin{document}
+
+\lectureheader{数学Ⅱ}{4}{微分と積分}{2}{積分の考え}{3}%
+  {面積}
+  {150, 151}{定積分で, 曲線と $x$ 軸で囲まれた図形の面積を求めよう}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.0zw}%
+\begin{reviewbox}{定積分}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.22em, topsep=0.12em]
+    \item $F'(x)=f(x)$ となる関数 $F(x)$ を, $f(x)$ の\fitblankbf{\text{不定積分}}という.
+    \item $f(x)$ の不定積分の $1$ つを $F(x)$ とすると
+          \par\vspace{0.2em}
+          \hspace*{1zw}$\displaystyle\int_{a}^{b}f(x)\,dx
+            =\fitblankbf{[F(x)]_{a}^{b}}
+            =\fitblankbf{F(b)-F(a)}$
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{0.15em}
+\topic{1}{定積分と面積}
+関数 $f(x)=2x$ のグラフと $x$ 軸, および点 $\mathrm{P}(x,\ 0)$ を通り
+$x$ 軸に垂直な直線で囲まれた直角三角形の面積は, $x$ の値で決まる.
+したがって, この面積は $x$ の\fitblankbf{\text{関数}}である.
+
+\vspace{0.25em}
+この面積を表す関数を $F(x)$ とおく.
+底辺の長さは $x$, 高さは $2x$ であるから
+\par\vspace{0.45em}
+\noindent
+\begin{minipage}[c]{0.52\linewidth}
+  \raggedright
+  \hspace*{1zw}$F(x)=\dfrac{1}{2}\times x\times 2x$
+  \par\vspace{0.55em}
+  \hspace*{1zw}$\phantom{F(x)}=\fitblankbf{x^{2}}$
+  \par\vspace{0.7em}
+  直角三角形の面積は, 底辺と高さの積の半分である.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+  \centering\trianglefig
+\end{minipage}
+
+\vspace{1.1em}
+$a<b$ のとき, 同じグラフと $x$ 軸, および $2$ 直線 $x=a$, $x=b$ で囲まれた台形の面積 $S$ は,
+大きい直角三角形の面積 $F(b)$ から, 小さい直角三角形の面積 $F(a)$ を引いて求められる.
+
+\vfill
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-1.4zw}%
+{\centering\difffig\par}
+
+\vspace{0.85em}
+\hspace*{2zw}$S=\fitblankbf{F(b)-F(a)}=\fitblankbf{b^{2}-a^{2}}$
+\par\vspace{0.55em}
+大きい三角形から小さい三角形を引くと, 間に残った台形の面積になる.
+
+\vspace{1.35em}
+\noindent{\bfseries 問\,9}\quad
+$a=3$, $b=6$ のときの面積 $S$ を求めよ。
+\par\vspace{0.25em}
+\noindent
+\begin{minipage}[c]{0.52\linewidth}
+  \begin{solbox}{}
+    \soltext{%
+      $S=F(6)-F(3)$\\[0.4em]
+      $\phantom{S}=6^{2}-3^{2}=36-9=27$%
+      \vspace{2.4em}
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+  \centering\trapfig
+\end{minipage}
+
+\vspace{1.7em}
+$F(x)=x^{2}$ を微分すると
+\par\vspace{0.55em}
+\hspace*{2zw}$F'(x)=(x^{2})'=\fitblankbf{2x}$
+\par\vspace{0.6em}
+これは $f(x)=2x$ と等しいから, $F(x)$ は $f(x)$ の\fitblankbf{\text{不定積分}}である.
+\par\vspace{0.9em}
+前時の復習より, $F(b)-F(a)$ は定積分で表せる.
+\par\vspace{0.55em}
+\hspace*{2zw}$S=F(b)-F(a)=\fitblankbf{\displaystyle\int_{a}^{b}f(x)\,dx}$
+\par\vspace{0.65em}
+すなわち, この台形の面積は, $f(x)$ の $a$ から $b$ までの\fitblankbf{\text{定積分}}である.
+
+\vfill
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-1.4zw}%
+\noindent
+\begin{minipage}[c]{0.56\linewidth}
+  \begin{theorembox}{定積分と面積}
+    $a\leqq x\leqq b$ で $f(x)\fitblankbf{\geqq 0}$ のとき,
+    \par\vspace{0.15em}
+    曲線 $y=f(x)$ と $x$ 軸, および $2$ 直線 $x=a$, $x=b$ で囲まれた図形の面積 $S$ は
+    \par\vspace{0.45em}
+    {\centering $S=\fitblankbf{\displaystyle\int_{a}^{b}f(x)\,dx}$\par}
+  \end{theorembox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+  \centering\areafig
+\end{minipage}
+
+\vspace{1em}
+\noindent
+\setbox0=\hbox{\textbf{注意}\quad}%
+\dimen0=\wd0
+\box0\begin{minipage}[t]{\dimexpr\linewidth-\dimen0\relax}
+グラフが $x$ 軸より上側にあるときに, 定積分の値が面積になる.\\[0.3em]
+$f(x)\geqq 0$ を確かめずに計算すると, 面積にならないことがある.
+\end{minipage}
+
+\vspace{1.5em}
+\begin{techniquebox}{面積の求め方}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.42em, topsep=0.2em]
+    \item 区間 $a\leqq x\leqq b$ で $f(x)\fitblankbf{\geqq 0}$ であることを確かめる.
+    \item $f(x)$ の不定積分 $F(x)$ を $1$ つ求める.
+    \item $S=\fitblankbf{[F(x)]_{a}^{b}}$ を計算する.
+  \end{enumerate}
+\end{techniquebox}
+
+\vspace{0.7em}
+\noindent{\bfseries 例\,7}\quad
+放物線 $y=x^{2}$ と $x$ 軸, および $2$ 直線 $x=1$, $x=3$ で囲まれた図形の面積 $S$ を求めよ。
+
+\vspace{0.2em}
+\noindent
+\begin{minipage}[c]{0.58\linewidth}
+  \begin{solbox}{}
+    \soltext{%
+      $1\leqq x\leqq 3$ で $x^{2}>0$ である.\\[0.4em]
+      $S=\displaystyle\int_{1}^{3}x^{2}\,dx
+        =\left[\frac{1}{3}x^{3}\right]_{1}^{3}$\\[0.45em]
+      $\phantom{S}=\dfrac{1}{3}(27-1)=\dfrac{26}{3}$%
+      \vspace{8em}
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}
+  \centering\exsevenfig
+\end{minipage}
+
+\vfill
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-1.4zw}%
+\noindent{\bfseries 問\,10}\quad
+次の曲線や直線で囲まれた図形の面積 $S$ を求めよ。
+
+\vspace{0.35em}
+\textbf{(1)}\quad 直線 $y=2x+1$ と $x$ 軸, および $2$ 直線 $x=1$, $x=3$
+\vspace{0.08em}
+\begin{solbox}{}
+  \soltext{%
+    $1\leqq x\leqq 3$ で $2x+1\geqq 3>0$ である.\\[0.28em]
+    $S=\displaystyle\int_{1}^{3}(2x+1)\,dx=[x^{2}+x]_{1}^{3}$\\[0.28em]
+    $\phantom{S}=(9+3)-(1+1)=10$%
+    \vspace{1.5em}
+  }
+\end{solbox}
+
+\vspace{0.15em}
+\textbf{(2)}\quad 放物線 $y=x^{2}$ と $x$ 軸, および $2$ 直線 $x=1$, $x=2$
+\vspace{0.08em}
+\begin{solbox}{}
+  \soltext{%
+    $1\leqq x\leqq 2$ で $x^{2}>0$ である.\\[0.28em]
+    $S=\displaystyle\int_{1}^{2}x^{2}\,dx
+      =\left[\dfrac{1}{3}x^{3}\right]_{1}^{2}
+      =\dfrac{1}{3}(8-1)=\dfrac{7}{3}$%
+    \vspace{1.3em}
+  }
+\end{solbox}
+
+\vspace{0.15em}
+\textbf{(3)}\quad 放物線 $y=x^{2}+1$ と $x$ 軸, および $2$ 直線 $x=-1$, $x=2$
+\vspace{0.08em}
+\begin{solbox}{}
+  \soltext{%
+    $-1\leqq x\leqq 2$ で $x^{2}+1\geqq 1>0$ である.\\[0.28em]
+    $S=\displaystyle\int_{-1}^{2}(x^{2}+1)\,dx
+      =\left[\dfrac{1}{3}x^{3}+x\right]_{-1}^{2}$\\[0.28em]
+    $\phantom{S}=\left(\dfrac{8}{3}+2\right)-\left(-\dfrac{1}{3}-1\right)
+      =\dfrac{14}{3}-\left(-\dfrac{4}{3}\right)=6$%
+    \vspace{0.6em}
+  }
+\end{solbox}
+
+\vfill
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.16em, topsep=0.08em]
+    \item $x=a$ から $x=b$ までの面積は $\fitblankbf{F(b)-F(a)}$ である.
+    \item $F'(x)=f(x)$ のとき, その面積は定積分
+          $\fitblankbf{\displaystyle\int_{a}^{b}f(x)\,dx}$ に等しい.
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.02em}
+\nexttime{グラフが $x$ 軸より下にあるときの面積を考えてみよう!}
+
+\end{document}
