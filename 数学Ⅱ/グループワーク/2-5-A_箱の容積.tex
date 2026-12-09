@@ -1,0 +1,267 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 少し広げる
+\linespread{1.16}\selectfont
+
+% B5判（短辺 18.2cm, 長辺 25.7cm）でふたのない箱を作る
+% 1 課題  2 予想  3 範囲  4 実験値  5 工作
+% 6 表とグラフ  7 最大の予想  8 関数と微分
+% 体積 y=x(18.2-2x)(25.7-2x). 定義域 0<x<9.1
+% y'=0 の解はおよそ 3.50 と 11.13. 範囲内は 3.50 で, 体積はおよそ 733
+
+% 班の計算値を打つグラフ. 教師用は体積の曲線を青で重ねる
+% y の最大はおよそ 733. 軸は 0 から 800
+% 軸の数字は教員用だけ出す. 生徒用は同じ寸法の空白にして, ページをずらさない
+\newcommand{\axisnum}[1]{\ifshowanswer\textcolor{blue}{$#1$}\else\phantom{$#1$}\fi}
+\newcommand{\volgraph}{%
+  \begin{tikzpicture}[x=1.00cm, y=0.0075cm, line cap=round, line join=round]
+    \fill[black!4] (0,0) rectangle (10,800);
+    \foreach \x in {1,2,...,9}
+      \draw[black!28] (\x,0) -- (\x,800);
+    \foreach \y in {100,200,...,700}
+      \draw[black!28] (0,\y) -- (10,\y);
+    \draw[black!55] (0,0) rectangle (10,800);
+    \draw[black, -{Stealth}] (0,0) -- (10.35,0) node[black, right] {$x$};
+    \draw[black, -{Stealth}] (0,0) -- (0,845) node[black, above] {$y$};
+    \foreach \x in {0,1,...,10}
+      \node[below=0.5pt, inner sep=0.5pt, font=\small] at (\x,0) {\axisnum{\x}};
+    \foreach \y in {200,400,600,800}
+      \node[left=0.5pt, inner sep=0.5pt, font=\small] at (0,\y) {\axisnum{\y}};
+    \ifshowanswer
+      \draw[blue, thick, domain=0.08:9.02, samples=100]
+        plot (\x, {\x*(18.2-2*\x)*(25.7-2*\x)});
+      \fill[blue] (3.5,733) circle (1.5pt);
+    \fi
+  \end{tikzpicture}%
+}
+
+% 開区間の増減表. 2-5-A 続きと同じ
+\newif\ifzgblank
+\newcommand{\zgcolwidth}{3.2zw}
+\newcommand{\zgbox}[1]{\makebox[\zgcolwidth][c]{#1}}
+\newcommand{\zgval}[1]{\ifzgblank\fitblankbox{#1}\else $#1$\fi}
+\newcommand{\zg}[1]{\zgbox{\zgval{#1}}}
+\newcommand{\zghead}[1]{\makebox[2.6zw][c]{#1}}
+\newcommand{\zgsetup}{%
+  \renewcommand{\arraystretch}{1.2}%
+  \renewcommand{\fitblankpad}{0.12zw}%
+  \setlength{\tabcolsep}{0.28zw}%
+  \newcommand{\zgdots}{\zgbox{$\cdots$}}%
+}
+\newcommand{\openprimehead}{$y'$}
+\newcommand{\openfunchead}{$y$}
+\newcommand{\openchart}[8]{%
+  \begingroup\zgblanktrue\zgsetup
+  \begin{tabular}{|c||c|c|c|c|c|}
+    \hline
+    \zghead{$x$} & \zg{#1} & \zgdots & \zg{#2} & \zgdots & \zg{#3} \\
+    \hline
+    \zghead{\openprimehead} & \zgbox{} & \zg{#4} & \zg{0} & \zg{#5} & \zgbox{} \\
+    \hline
+    \zghead{\openfunchead} & \zgbox{} & \zg{#6} & \zg{#7} & \zg{#8} & \zgbox{} \\
+    \hline
+  \end{tabular}%
+  \endgroup
+}
+
+\newcommand{\flowstep}[2]{%
+  \par\vspace{0.42em}%
+  \noindent{\bfseries #1\quad #2}\par\vspace{0.18em}%
+}
+\newcommand{\writelines}[1]{%
+  \par\vspace{0.02em}%
+  \foreach \n in {1,...,#1}{%
+    \par\vspace{0.95em}%
+    \noindent\textcolor{black!40}{\rule{\linewidth}{0.4pt}}%
+  }%
+  \par\vspace{0.08em}%
+}
+\newcommand{\namecell}[1]{\textbf{#1}\ \underline{\hspace{10zw}}}
+\newcommand{\datarow}[1]{\rule{0pt}{1.42em}\textbf{#1} & & & & \\ \hline}
+
+\newsavebox{\solsavebox}
+\newlength{\solbaselineskip}
+\setlength{\solbaselineskip}{2.2zw}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  before skip=0.25em, after skip=0.2em}}
+\NewDocumentEnvironment{solbox}{s O{} m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt, #2]}%
+                  {\begin{tcolorbox}[solboxbase, #2]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{\solbaselineskip}%
+    \IfBlankTF{#3}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#3}\hfil}}%
+    }%
+    #4
+  \end{tcolorbox}%
+}{}
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{\solbaselineskip}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{\solbaselineskip}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+
+% この資料だけ, 教科書ページが空なら「教科書 p.」自体を出さない
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\lectureheader@goal}%
+  {\sbox{\lecpagebox}{教科書 p.\,\ifx\sheet@pages\@empty\hspace*{2zw}\else\sheet@pages\fi}}%
+  {\sbox{\lecpagebox}{\ifx\sheet@pages\@empty\else 教科書 p.\,\sheet@pages\fi}}%
+  {}{\errmessage{教科書ページの削除に失敗しました}}%
+\makeatother
+
+\begin{document}
+
+% 番外編なので, 左上の通し番号は付けない
+\lectureheader{数学Ⅱ}{6}{微分法と積分法}{2}{関数の値の変化}{5-A}%
+  {箱の容積のグループワーク}
+  {}{実験で体積の変化を調べ, 定義域と増減表で最大になる切り方を確かめよう.}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.0zw}%
+\noindent\textbf{班のメンバー}
+\par\vspace{0.45em}
+\noindent
+\namecell{1}\hfill\namecell{2}\hfill\namecell{3}\\[0.85em]
+\namecell{4}\hfill\namecell{5}\hfill\namecell{6}\\[0.85em]
+\namecell{7}\hfill\namecell{8}\hfill\namecell{9}\\[0.85em]
+\namecell{10}\hfill\namecell{11}\hfill\namecell{12}
+
+\flowstep{1}{課題}
+
+\noindent
+B5判の紙を使って、ふたのない箱を作ろう。
+紙の四隅から同じ大きさの正方形を切り取り、折り上げて箱を作る。
+切り取る正方形の一辺の長さをどのように決めれば、箱の体積を最大にできるだろうか。
+\par\vspace{0.35em}
+\noindent
+ただし, 短辺は $18.2\,\text{cm}$, 長辺は $25.7\,\text{cm}$ とする.
+
+\vspace{1em}
+\flowstep{2}{個人の予想}
+予想する長さ \underline{\hspace{4zw}} cm
+\par\vspace{0.5em}
+\noindent 理由
+\writelines{3}
+
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-1.4zw}%
+\flowstep{3}{箱が作れる範囲}
+\vspace{0.5em}
+\begin{solbox}{}
+  底面の短辺は \fitblankbf{18.2-2x} cm, 長辺は \fitblankbf{25.7-2x} cm である.
+  \par\vspace{0.3em}
+  箱が作れるためには \quad \fitblankbf{x>0},\quad \fitblankbf{18.2-2x>0},\ \fitblankbf{25.7-2x>0}.
+  \par\vspace{0.25em}
+  共通範囲を求めて \quad \fitblankbf{0<x<9.1} \quad ……①
+\end{solbox}
+
+\vspace{1em}
+\flowstep{4}{実験する値}
+班で決めた範囲の中で, $12$ 人が異なる値を分担する.
+体積の変化が分かるように, 予想した値の近くと, 離れた値を入れる.
+箱にならない値は入れない.
+
+\vspace{1em}
+\flowstep{5}{工作して体積を求める}
+工作は一人ひとつにし, 組み立てるのは自分の選んだ $x$ だけにする.
+選んだ $x$ の体積を求め, 表に書く.
+
+\vspace{0.5em}
+\noindent
+\renewcommand{\arraystretch}{1.0}%
+\setlength{\tabcolsep}{0.45zw}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}|c|c|c|c|c|}
+\hline
+番号 & \shortstack{切り取る一辺の長さ\\(cm)} & \shortstack{短辺\\(cm)} & \shortstack{長辺\\(cm)} &
+\shortstack{体積\\(cm$^{3}$)} \\
+\hline
+\datarow{1}\datarow{2}\datarow{3}\datarow{4}%
+\datarow{5}\datarow{6}\datarow{7}\datarow{8}%
+\datarow{9}\datarow{10}\datarow{11}\datarow{12}%
+\end{tabular*}
+
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-1.4zw}%
+\flowstep{6}{表とグラフ}
+表の体積を点にする. $x$ の小さい順に打ち, 箱が作れない値には点を打たない.
+
+\vspace{0.15em}
+\begin{center}
+\volgraph
+\par\vspace{1em}
+\end{center}
+
+\vspace{0.1em}
+\begin{solbox}{}
+  実験した点の間を, どのようにつなぐか. 理由も書く.
+  \par\vspace{0.25em}
+  \soltext{%
+    直線で結ぶと, 試していない $x$ の体積まで直線の値だと考えてしまう.
+    その $x$ では箱を作っていないので, なめらかな曲線かもしれない.%
+  }
+\end{solbox}
+
+\vspace{1em}
+\flowstep{7}{グラフから最大を予想する}
+\noindent
+グラフから読んだ, 体積が最大になりそうな $x$ はおよそ \underline{\hspace{3.2zw}} cm
+
+\vspace{0.75em}
+\begin{solbox}{}
+  実験した $x$ の中で体積が最大だった値と, グラフから予想した最大の値は一致しただろうか. 違う場合があるのはなぜだろうか.
+  \par\vspace{0.25em}
+  \soltext{%
+    実験の最大は, 試した値の中で一番大きいだけである.
+    山の頂点が, 試していない $x$ にあることがある.
+    直線で結んだ山と, なめらかに結んだ山も, 同じとは限らない.%
+  }
+\end{solbox}
+
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-1.4zw}%
+\flowstep{8}{関数と微分で確かめる}
+実験していない値も含めて最大を説明し, 定義域と増減表に戻る.
+
+\vspace{0.25em}
+\begin{solbox}{}
+  切り取る正方形の $1$ 辺の長さを $x\,\text{cm}$, 箱の体積を $y\,\text{cm}^{3}$ とする.
+  \par\vspace{0.25em}
+  \soltext{%
+    \quad $y=x(18.2-2x)(25.7-2x)$\\[0.08em]
+    \quad $\phantom{y}=4x^{3}-87.8x^{2}+467.74x$\\[0.25em]
+    $y'=12x^{2}-175.6x+467.74$\\[0.2em]
+    $y'=0$ とすると\\[0.08em]
+    \quad $x=\dfrac{175.6\pm\sqrt{8383.84}}{24}
+      \fallingdotseq\dfrac{175.6\pm 91.56}{24}$\\[0.15em]
+    $x\fallingdotseq 3.50$ または $x\fallingdotseq 11.13$\\[0.12em]
+    範囲に含まれるのは $x\fallingdotseq 3.50$ だけである.\\
+    $x\fallingdotseq 11.13$ は範囲に含まれない.\\[0.15em]
+    $x=3.5$ のとき \quad $y=3.5\times 11.2\times 18.7\fallingdotseq 733$%
+  }
+  \par\vspace{7em}
+  $y$ の増減表は次のようになる.
+  \par\vspace{1em}
+  {\centering\openchart{0}{3.5}{9.1}{+}{-}{\nearrow}{\text{極大}}{\searrow}\par}
+  \par\vspace{1.5em}
+  したがって, $y$ は $x=\fitblankbf{3.5}$ で最大値 $\fitblankbf{733}$ をとり,
+
+  切り取る正方形の $1$ 辺の長さは $\fitblankbf{3.5\,\text{cm}}$ にすればよい.
+\end{solbox}
+
+\end{document}
