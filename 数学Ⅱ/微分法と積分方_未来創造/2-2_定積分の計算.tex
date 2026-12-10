@@ -1,0 +1,334 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before skip=0.3em, after skip=0.25em}}
+\NewDocumentEnvironment{solbox}{s O{} m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt, #2]}%
+                  {\begin{tcolorbox}[solboxbase, #2]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{2.2zw}%
+    \IfBlankTF{#3}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#3}\hfil}}%
+    }%
+    #4
+  \end{tcolorbox}%
+}{}
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{2.2zw}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{2.2zw}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+% 問の解答欄. 左右に並べても式が読めるよう, 内側を少し広げる
+\tcbset{qbox/.style={before skip=0.16em, after skip=0.2em,
+  top=5pt, bottom=5pt, left=6pt, right=6pt}}
+
+\begin{document}
+
+\lectureheader{数学Ⅱ}{4}{微分と積分}{2}{積分の考え}{2}%
+  {定積分の計算}
+  {149}{定積分の性質を使って, 定積分の値を求めよう}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.0zw}%
+\begin{reviewbox}{定積分}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.22em, topsep=0.12em]
+    \item $F'(x)=f(x)$ となる関数 $F(x)$ を, $f(x)$ の\fitblankbf{\text{不定積分}}という.
+    \item $f(x)$ の不定積分の $1$ つを $F(x)$ とすると
+          \par\vspace{0.2em}
+          \hspace*{1zw}$\displaystyle\int_{a}^{b}f(x)\,dx
+            =\fitblankbf{[F(x)]_{a}^{b}}
+            =\fitblankbf{F(b)-F(a)}$
+    \item $n$ が正の整数のとき, $x^{n}$ の不定積分の $1$ つは
+          $\fitblankbf{\dfrac{x^{n+1}}{n+1}}$ である.
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{0.15em}
+\topic{2}{定積分の計算}
+定積分は $F(b)-F(a)$ で計算するから, 不定積分の定数倍, 和, 差のきまりが,
+定積分でもそのまま使える.
+
+\vspace{0.35em}
+\begin{theorembox}{定積分の性質}
+  $k$ は定数とする.
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.6zw, itemsep=0.42em, topsep=0.28em]
+    \item $\displaystyle\int_{a}^{b}kf(x)\,dx
+            =\fitblankbf{k\displaystyle\int_{a}^{b}f(x)\,dx}$
+    \item $\displaystyle\int_{a}^{b}\{f(x)+g(x)\}\,dx$
+          \par\vspace{0.12em}
+          \hspace*{1zw}$=\fitblankbf{\displaystyle\int_{a}^{b}f(x)\,dx}
+            +\fitblankbf{\displaystyle\int_{a}^{b}g(x)\,dx}$
+    \item $\displaystyle\int_{a}^{b}\{f(x)-g(x)\}\,dx$
+          \par\vspace{0.12em}
+          \hspace*{1zw}$=\fitblankbf{\displaystyle\int_{a}^{b}f(x)\,dx}
+            -\fitblankbf{\displaystyle\int_{a}^{b}g(x)\,dx}$
+  \end{enumerate}
+\end{theorembox}
+
+\vfill
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-1.4zw}%
+\begin{techniquebox}{定積分の計算}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.32em, topsep=0.15em]
+    \item 被積分関数を項に\fitblankbf{\text{分ける}}.
+    \item 定数倍は, 積分の\fitblankbf{\text{前}}に出す.
+    \item 各項を $\fitblankbf{\text{積分}}$する.
+    \item $\fitblankbf{\text{上端}}$ を代入したものから, $\fitblankbf{\text{下端}}$ を代入したものを引く.
+  \end{enumerate}
+  \par\vspace{0.25em}
+  ※ 定積分の計算では, 積分定数 $C$ は \textbf{使わない}。
+\end{techniquebox}
+
+\vspace{0.55em}
+\noindent{\bfseries 例\,5}\quad
+定積分 $\displaystyle\int_{-1}^{2}(x^{2}-4x+3)\,dx$ の値を求めよ。
+
+\vspace{0.15em}
+\begin{solbox}{}
+  \soltext{%
+    $=\displaystyle\int_{-1}^{2}x^{2}\,dx
+      -4\displaystyle\int_{-1}^{2}x\,dx
+      +3\displaystyle\int_{-1}^{2}\,dx$\\[0.4em]
+    $=\left[\dfrac{x^{3}}{3}\right]_{-1}^{2}
+      -4\left[\dfrac{x^{2}}{2}\right]_{-1}^{2}
+      +3[x]_{-1}^{2}$\\[0.4em]
+    $=\dfrac{1}{3}\bigl[x^{3}\bigr]_{-1}^{2}
+      -4\cdot\dfrac{1}{2}\bigl[x^{2}\bigr]_{-1}^{2}
+      +3[x]_{-1}^{2}$\\[0.4em]
+    $=\dfrac{1}{3}\bigl\{2^{3}-(-1)^{3}\bigr\}
+      -2\bigl\{2^{2}-(-1)^{2}\bigr\}
+      +3\bigl\{2-(-1)\bigr\}$\\[0.4em]
+    $=\dfrac{1}{3}\cdot 9-2\cdot 3+3\cdot 3$\\[0.4em]
+    $=3-6+9=6$%
+    \vspace{6.5em}
+  }
+\end{solbox}
+
+\vfill
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-1.4zw}%
+\binoppenalty=10000
+\relpenalty=10000
+\noindent{\bfseries 問\,8}\quad
+次の定積分の値を求めよ。
+
+\vspace{0.3em}
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(1)}\quad $\displaystyle\int_{1}^{3}4x\,dx$
+  \begin{solbox}[qbox, equal height group=qa]{}
+    \soltext{%
+      $=4\displaystyle\int_{1}^{3}x\,dx$\\[0.22em]
+      $=4\left[\dfrac{x^{2}}{2}\right]_{1}^{3}
+        =4\cdot\dfrac{1}{2}\bigl[x^{2}\bigr]_{1}^{3}$\\[0.22em]
+      $=2\bigl(3^{2}-1^{2}\bigr)=2\times 8=16$%
+      \vspace{1.6em}
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(2)}\quad $\displaystyle\int_{0}^{2}6x^{2}\,dx$
+  \begin{solbox}[qbox, equal height group=qa]{}
+    \soltext{%
+      $=6\displaystyle\int_{0}^{2}x^{2}\,dx$\\[0.22em]
+      $=6\left[\dfrac{x^{3}}{3}\right]_{0}^{2}
+        =6\cdot\dfrac{1}{3}\bigl[x^{3}\bigr]_{0}^{2}$\\[0.22em]
+      $=2\bigl(2^{3}-0^{3}\bigr)=2\times 8=16$%
+      \vspace{1.6em}
+    }
+  \end{solbox}
+\end{minipage}
+
+\vspace{0.12em}
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(3)}\quad $\displaystyle\int_{0}^{2}(2x-5)\,dx$
+  \begin{solbox}[qbox, equal height group=qb]{}
+    \soltext{%
+      $=2\displaystyle\int_{0}^{2}x\,dx
+        -5\displaystyle\int_{0}^{2}\,dx$\\[0.22em]
+      $=2\left[\dfrac{x^{2}}{2}\right]_{0}^{2}-5[x]_{0}^{2}$\\[0.22em]
+      $=\bigl[x^{2}\bigr]_{0}^{2}-5[x]_{0}^{2}$\\[0.22em]
+      $=\bigl(2^{2}-0\bigr)-5(2-0)=4-10=-6$%
+      \vspace{2.2em}
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(4)}\quad $\displaystyle\int_{-1}^{1}(3x^{2}-4x+2)\,dx$
+  \begin{solbox}[qbox, equal height group=qb]{}
+    \soltext{%
+      $=3\displaystyle\int_{-1}^{1}x^{2}\,dx
+        -4\displaystyle\int_{-1}^{1}x\,dx
+        +2\displaystyle\int_{-1}^{1}\,dx$\\[0.18em]
+      $=3\left[\dfrac{x^{3}}{3}\right]_{-1}^{1}
+        -4\left[\dfrac{x^{2}}{2}\right]_{-1}^{1}
+        +2[x]_{-1}^{1}$\\[0.18em]
+      $=\bigl[x^{3}\bigr]_{-1}^{1}
+        -2\bigl[x^{2}\bigr]_{-1}^{1}
+        +2[x]_{-1}^{1}$\\[0.18em]
+      $=\bigl\{1^{3}-(-1)^{3}\bigr\}
+        -2\bigl\{1^{2}-(-1)^{2}\bigr\}$\\[0.18em]
+      $\phantom{=}+2\bigl\{1-(-1)\bigr\}=2-0+4=6$%
+      \vspace{0.15em}
+    }
+  \end{solbox}
+\end{minipage}
+
+\vspace{0.12em}
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(5)}\quad $\displaystyle\int_{0}^{2}(x^{3}+x)\,dx$
+  \begin{solbox}[qbox, equal height group=qc]{}
+    \soltext{%
+      $=\displaystyle\int_{0}^{2}x^{3}\,dx
+        +\displaystyle\int_{0}^{2}x\,dx$\\[0.2em]
+      $=\left[\dfrac{x^{4}}{4}\right]_{0}^{2}
+        +\left[\dfrac{x^{2}}{2}\right]_{0}^{2}$\\[0.2em]
+      $=\dfrac{1}{4}\bigl[x^{4}\bigr]_{0}^{2}
+        +\dfrac{1}{2}\bigl[x^{2}\bigr]_{0}^{2}$\\[0.2em]
+      $=\dfrac{1}{4}\bigl(2^{4}-0\bigr)
+        +\dfrac{1}{2}\bigl(2^{2}-0\bigr)$\\[0.2em]
+      $=\dfrac{1}{4}\times 16+\dfrac{1}{2}\times 4=4+2=6$%
+      \vspace{2.4em}
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(6)}\quad $\displaystyle\int_{-1}^{1}(2x^{3}-x-3)\,dx$
+  \begin{solbox}[qbox, equal height group=qc]{}
+    \soltext{%
+      $=2\displaystyle\int_{-1}^{1}x^{3}\,dx
+        -\displaystyle\int_{-1}^{1}x\,dx
+        -3\displaystyle\int_{-1}^{1}\,dx$\\[0.16em]
+      $=2\left[\dfrac{x^{4}}{4}\right]_{-1}^{1}
+        -\left[\dfrac{x^{2}}{2}\right]_{-1}^{1}
+        -3[x]_{-1}^{1}$\\[0.16em]
+      $=\dfrac{1}{2}\bigl[x^{4}\bigr]_{-1}^{1}
+        -\dfrac{1}{2}\bigl[x^{2}\bigr]_{-1}^{1}
+        -3[x]_{-1}^{1}$\\[0.16em]
+      $=\dfrac{1}{2}\bigl\{1^{4}-(-1)^{4}\bigr\}
+        -\dfrac{1}{2}\bigl\{1^{2}-(-1)^{2}\bigr\}$\\[0.16em]
+      $\phantom{=}-3\bigl\{1-(-1)\bigr\}=0-0-6=-6$%
+      \vspace{1.2em}
+    }
+  \end{solbox}
+\end{minipage}
+
+\vfill
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-1.4zw}%
+\noindent{\bfseries 問\,8}\quad（続き）
+
+\vspace{0.25em}
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(7)}\quad $\displaystyle\int_{1}^{3}(2x^{2}-3)\,dx$
+  \begin{solbox}[qbox, equal height group=qd]{}
+    \soltext{%
+      $=2\displaystyle\int_{1}^{3}x^{2}\,dx
+        -3\displaystyle\int_{1}^{3}\,dx$\\[0.2em]
+      $=2\left[\dfrac{x^{3}}{3}\right]_{1}^{3}-3[x]_{1}^{3}$\\[0.2em]
+      $=\dfrac{2}{3}\bigl[x^{3}\bigr]_{1}^{3}-3[x]_{1}^{3}$\\[0.2em]
+      $=\dfrac{2}{3}\bigl(3^{3}-1^{3}\bigr)-3(3-1)$\\[0.2em]
+      $=\dfrac{2}{3}\times 26-6
+        =\dfrac{52}{3}-\dfrac{18}{3}=\dfrac{34}{3}$%
+      \vspace{2.6em}
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(8)}\quad $\displaystyle\int_{-2}^{1}(-3x^{3}+x)\,dx$
+  \begin{solbox}[qbox, equal height group=qd]{}
+    \soltext{%
+      $=-3\displaystyle\int_{-2}^{1}x^{3}\,dx
+        +\displaystyle\int_{-2}^{1}x\,dx$\\[0.18em]
+      $=-3\left[\dfrac{x^{4}}{4}\right]_{-2}^{1}
+        +\left[\dfrac{x^{2}}{2}\right]_{-2}^{1}$\\[0.18em]
+      $=-\dfrac{3}{4}\bigl[x^{4}\bigr]_{-2}^{1}
+        +\dfrac{1}{2}\bigl[x^{2}\bigr]_{-2}^{1}$\\[0.18em]
+      $=-\dfrac{3}{4}\bigl\{1^{4}-(-2)^{4}\bigr\}
+        +\dfrac{1}{2}\bigl\{1^{2}-(-2)^{2}\bigr\}$\\[0.18em]
+      $=-\dfrac{3}{4}\times(-15)+\dfrac{1}{2}\times(-3)$\\[0.18em]
+      $=\dfrac{45}{4}-\dfrac{6}{4}=\dfrac{39}{4}$%
+      \vspace{0.15em}
+    }
+  \end{solbox}
+\end{minipage}
+
+\vspace{0.12em}
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(9)}\quad $\displaystyle\int_{0}^{1}x(x-1)\,dx$
+  \begin{solbox}[qbox, equal height group=qe]{}
+    \soltext{%
+      $x(x-1)=x^{2}-x$ より\\[0.18em]
+      $=\displaystyle\int_{0}^{1}x^{2}\,dx
+        -\displaystyle\int_{0}^{1}x\,dx$\\[0.18em]
+      $=\left[\dfrac{x^{3}}{3}\right]_{0}^{1}
+        -\left[\dfrac{x^{2}}{2}\right]_{0}^{1}$\\[0.18em]
+      $=\dfrac{1}{3}\bigl(1^{3}-0\bigr)
+        -\dfrac{1}{2}\bigl(1^{2}-0\bigr)$\\[0.18em]
+      $=\dfrac{1}{3}-\dfrac{1}{2}=-\dfrac{1}{6}$%
+      \vspace{2.2em}
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \textbf{(10)}\quad $\displaystyle\int_{-1}^{2}(x+1)(x-3)\,dx$
+  \begin{solbox}[qbox, equal height group=qe]{}
+    \soltext{%
+      $(x+1)(x-3)=x^{2}-2x-3$ より\\[0.16em]
+      $=\displaystyle\int_{-1}^{2}x^{2}\,dx
+        -2\displaystyle\int_{-1}^{2}x\,dx
+        -3\displaystyle\int_{-1}^{2}\,dx$\\[0.16em]
+      $=\left[\dfrac{x^{3}}{3}\right]_{-1}^{2}
+        -2\left[\dfrac{x^{2}}{2}\right]_{-1}^{2}
+        -3[x]_{-1}^{2}$\\[0.16em]
+      $=\dfrac{1}{3}\bigl\{2^{3}-(-1)^{3}\bigr\}
+        -\bigl\{2^{2}-(-1)^{2}\bigr\}$\\[0.16em]
+      $\phantom{=}-3\bigl\{2-(-1)\bigr\}
+        =\dfrac{1}{3}\times 9-3-9=-9$%
+      \vspace{0.15em}
+    }
+  \end{solbox}
+\end{minipage}
+
+\vfill
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.16em, topsep=0.08em]
+    \item $\displaystyle\int_{a}^{b}kf(x)\,dx
+            =\fitblankbf{k\displaystyle\int_{a}^{b}f(x)\,dx}$
+          \quad（$k$ は定数）
+          \par\vspace{0.5em}
+    \item 和と差は, 項ごとに\fitblankbf{\text{分けて}}計算できる.
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.02em}
+\nexttime{曲線と $x$ 軸で囲まれた図形の面積を考えてみよう!}
+
+\end{document}
+
+
+
+
+
+
