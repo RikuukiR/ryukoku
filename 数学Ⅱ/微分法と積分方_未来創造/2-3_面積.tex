@@ -114,6 +114,60 @@
   \end{tikzpicture}%
 }
 
+% 問10の右側. 解答欄の空いている右に重ねるので, 式の幅は変えない
+% (1) 直線 y=2x+1, x=1 から x=3
+\newcommand{\qtenfiga}{%
+  \begin{tikzpicture}[x=1.38cm, y=0.36cm, line cap=round, line join=round]
+    \fill[blue!40] (1,0) -- (1,3) -- (3,7) -- (3,0) -- cycle;
+    \draw[thick] (0,1) -- (3,7);
+    \draw (1,0) -- (1,3);
+    \draw (3,0) -- (3,7);
+    \draw[-{Stealth}] (-0.28,0) -- (3.32,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,-0.12) -- (0,7.05);
+    \node[anchor=east, inner sep=1pt] at (-0.06,6.45) {$y$};
+    \node[anchor=north east, inner sep=1pt] at (-0.05,-0.08) {O};
+    \node[below=1pt, inner sep=0pt] at (1,0) {$1$};
+    \node[below=1pt, inner sep=0pt] at (3,0) {$3$};
+    \node at (2.05,1.45) {$S$};
+    \node[anchor=south west, inner sep=1pt] at (0.15,4.15) {$y=2x+1$};
+  \end{tikzpicture}%
+}
+% (2) 放物線 y=x^2, x=1 から x=2. 欄が低いので高さを抑える
+\newcommand{\qtenfigb}{%
+  \begin{tikzpicture}[x=1.55cm, y=0.46cm, line cap=round, line join=round]
+    \fill[blue!40] (1,0) -- plot[domain=1:2, samples=40] (\x,{\x*\x}) -- (2,0) -- cycle;
+    \draw[thick, domain=0:2.02, samples=40] plot (\x,{\x*\x});
+    \draw (1,0) -- (1,1);
+    \draw (2,0) -- (2,4);
+    \draw[-{Stealth}] (-0.22,0) -- (2.22,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,0) -- (0,4.25);
+    \node[anchor=east, inner sep=1pt] at (-0.04,3.85) {$y$};
+    \node[anchor=north east, inner sep=1pt] at (-0.04,-0.06) {O};
+    \node[below=1pt, inner sep=0pt] at (1,0) {$1$};
+    \node[below=1pt, inner sep=0pt] at (2,0) {$2$};
+    \node at (1.55,0.72) {$S$};
+    \node[anchor=south west, inner sep=1pt] at (0.12,3.15) {$y=x^{2}$};
+  \end{tikzpicture}%
+}
+% (3) 放物線 y=x^2+1, x=-1 から x=2. 最終行が右へ長いので上側に置く
+\newcommand{\qtenfigc}{%
+  \begin{tikzpicture}[x=0.84cm, y=0.42cm, line cap=round, line join=round]
+    \fill[blue!40] (-1,0)
+      -- plot[domain=-1:2, samples=50] (\x,{\x*\x+1}) -- (2,0) -- cycle;
+    \draw[thick, domain=-1.25:2.15, samples=50] plot (\x,{\x*\x+1});
+    \draw (-1,0) -- (-1,2);
+    \draw (2,0) -- (2,5);
+    \draw[-{Stealth}] (-1.28,0) -- (2.22,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,-0.1) -- (0,5.35);
+    \node[anchor=east, inner sep=1pt] at (-0.08,4.85) {$y$};
+    \node[anchor=north east, inner sep=1pt] at (-0.04,-0.08) {O};
+    \node[below=1pt, inner sep=0pt] at (-1,0) {$-1$};
+    \node[below=1pt, inner sep=0pt] at (2,0) {$2$};
+    \node at (1.35,1.45) {$S$};
+    \node[anchor=east, inner sep=2pt] at (-0.22,3.85) {$y=x^{2}+1$};
+  \end{tikzpicture}%
+}
+
 \newsavebox{\solsavebox}
 \tcbset{solboxbase/.style={sharp corners,
   colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
@@ -142,6 +196,9 @@
     \phantom{\usebox{\solsavebox}}%
   \fi
 }
+% 問の解答欄. 左右に並べても式が読めるよう, 内側を少し広げる
+\tcbset{qbox/.style={before skip=0.16em, after skip=0.2em,
+  top=5pt, bottom=5pt, left=6pt, right=6pt}}
 
 \begin{document}
 
@@ -159,6 +216,8 @@
           \hspace*{1zw}$\displaystyle\int_{a}^{b}f(x)\,dx
             =\fitblankbf{[F(x)]_{a}^{b}}
             =\fitblankbf{F(b)-F(a)}$
+    \item $n$ が正の整数のとき, $x^{n}$ の不定積分の $1$ つは
+          $\fitblankbf{\dfrac{x^{n+1}}{n+1}}$ である.
   \end{enumerate}
 \end{reviewbox}
 
@@ -197,21 +256,22 @@ $a<b$ のとき, 同じグラフと $x$ 軸, および $2$ 直線 $x=a$, $x=b$ �
 {\centering\difffig\par}
 
 \vspace{0.85em}
-\hspace*{2zw}$S=\fitblankbf{F(b)-F(a)}=\fitblankbf{b^{2}-a^{2}}$
+\hspace*{2zw}$S=\fitblankbf{F(b)-F(a)}=\fitblankbf{b^{2}-a^{2}}$ ……①
 \par\vspace{0.55em}
 大きい三角形から小さい三角形を引くと, 間に残った台形の面積になる.
 
 \vspace{1.35em}
 \noindent{\bfseries 問\,9}\quad
-$a=3$, $b=6$ のときの面積 $S$ を求めよ。
+①を用いて, $a=3$, $b=6$ のときの面積 $S$ を求めよ。
 \par\vspace{0.25em}
 \noindent
 \begin{minipage}[c]{0.52\linewidth}
   \begin{solbox}{}
     \soltext{%
-      $S=F(6)-F(3)$\\[0.4em]
-      $\phantom{S}=6^{2}-3^{2}=36-9=27$%
-      \vspace{2.4em}
+      $S=F(6)-F(3)$\\[0.35em]
+      $=6^{2}-3^{2}$\\[0.35em]
+      $=36-9=27$%
+      \vspace{1.6em}
     }
   \end{solbox}
 \end{minipage}\hfill
@@ -262,10 +322,11 @@ $f(x)\geqq 0$ を確かめずに計算すると, 面積にならないことが�
 
 \vspace{1.5em}
 \begin{techniquebox}{面積の求め方}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.42em, topsep=0.2em]
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.32em, topsep=0.15em]
     \item 区間 $a\leqq x\leqq b$ で $f(x)\fitblankbf{\geqq 0}$ であることを確かめる.
-    \item $f(x)$ の不定積分 $F(x)$ を $1$ つ求める.
-    \item $S=\fitblankbf{[F(x)]_{a}^{b}}$ を計算する.
+    \item 被積分関数を項に\fitblankbf{\text{分ける}}. 定数倍は積分の\fitblankbf{\text{前}}に出す.
+    \item 各項を $\fitblankbf{\text{積分}}$し, \fitblankbf{\text{上端}} を代入したものから
+          \fitblankbf{\text{下端}} を代入したものを引く.
   \end{enumerate}
 \end{techniquebox}
 
@@ -278,11 +339,13 @@ $f(x)\geqq 0$ を確かめずに計算すると, 面積にならないことが�
 \begin{minipage}[c]{0.58\linewidth}
   \begin{solbox}{}
     \soltext{%
-      $1\leqq x\leqq 3$ で $x^{2}>0$ である.\\[0.4em]
-      $S=\displaystyle\int_{1}^{3}x^{2}\,dx
-        =\left[\frac{1}{3}x^{3}\right]_{1}^{3}$\\[0.45em]
-      $\phantom{S}=\dfrac{1}{3}(27-1)=\dfrac{26}{3}$%
-      \vspace{8em}
+      $1\leqq x\leqq 3$ で $x^{2}>0$ である.\\[0.35em]
+      $S=\displaystyle\int_{1}^{3}x^{2}\,dx$\\[0.3em]
+      $=\left[\dfrac{x^{3}}{3}\right]_{1}^{3}
+        =\dfrac{1}{3}\bigl[x^{3}\bigr]_{1}^{3}$\\[0.3em]
+      $=\dfrac{1}{3}\bigl(3^{3}-1^{3}\bigr)
+        =\dfrac{1}{3}\times 26=\dfrac{26}{3}$%
+      \vspace{2.4em}
     }
   \end{solbox}
 \end{minipage}\hfill
@@ -295,45 +358,61 @@ $f(x)\geqq 0$ を確かめずに計算すると, 面積にならないことが�
 
 % ============ 4ページ目（裏・右） ============
 \vspace{-1.4zw}%
+\binoppenalty=10000
+\relpenalty=10000
 \noindent{\bfseries 問\,10}\quad
 次の曲線や直線で囲まれた図形の面積 $S$ を求めよ。
 
-\vspace{0.35em}
+\vspace{0.25em}
 \textbf{(1)}\quad 直線 $y=2x+1$ と $x$ 軸, および $2$ 直線 $x=1$, $x=3$
-\vspace{0.08em}
-\begin{solbox}{}
+\vspace{0.06em}
+\begin{solbox}[qbox, enhanced, overlay={%
+  \node[anchor=east, inner sep=0pt, outer sep=0pt]
+    at ([xshift=-4pt]frame.east) {\qtenfiga};%
+}]{}
   \soltext{%
     $1\leqq x\leqq 3$ で $2x+1\geqq 3>0$ である.\\[0.28em]
-    $S=\displaystyle\int_{1}^{3}(2x+1)\,dx=[x^{2}+x]_{1}^{3}$\\[0.28em]
-    $\phantom{S}=(9+3)-(1+1)=10$%
-    \vspace{1.5em}
+    $S=2\displaystyle\int_{1}^{3}x\,dx+\displaystyle\int_{1}^{3}\,dx$\\[0.26em]
+    $=2\left[\dfrac{x^{2}}{2}\right]_{1}^{3}+[x]_{1}^{3}
+      =\bigl[x^{2}\bigr]_{1}^{3}+[x]_{1}^{3}$\\[0.26em]
+    $=\bigl(3^{2}-1^{2}\bigr)+(3-1)=8+2=10$%
+    \vspace{2em}
   }
 \end{solbox}
 
-\vspace{0.15em}
-\textbf{(2)}\quad 放物線 $y=x^{2}$ と $x$ 軸, および $2$ 直線 $x=1$, $x=2$
 \vspace{0.08em}
-\begin{solbox}{}
+\textbf{(2)}\quad 放物線 $y=x^{2}$ と $x$ 軸, および $2$ 直線 $x=1$, $x=2$
+\vspace{0.06em}
+\begin{solbox}[qbox, enhanced, overlay={%
+  \node[anchor=east, inner sep=0pt, outer sep=0pt]
+    at ([xshift=-4pt]frame.east) {\qtenfigb};%
+}]{}
   \soltext{%
     $1\leqq x\leqq 2$ で $x^{2}>0$ である.\\[0.28em]
     $S=\displaystyle\int_{1}^{2}x^{2}\,dx
-      =\left[\dfrac{1}{3}x^{3}\right]_{1}^{2}
-      =\dfrac{1}{3}(8-1)=\dfrac{7}{3}$%
-    \vspace{1.3em}
+      =\left[\dfrac{x^{3}}{3}\right]_{1}^{2}
+      =\dfrac{1}{3}\bigl[x^{3}\bigr]_{1}^{2}$\\[0.26em]
+    $=\dfrac{1}{3}\bigl(2^{3}-1^{3}\bigr)
+      =\dfrac{1}{3}\times 7=\dfrac{7}{3}$%
+    \vspace{2.5em}
   }
 \end{solbox}
 
-\vspace{0.15em}
-\textbf{(3)}\quad 放物線 $y=x^{2}+1$ と $x$ 軸, および $2$ 直線 $x=-1$, $x=2$
 \vspace{0.08em}
-\begin{solbox}{}
+\textbf{(3)}\quad 放物線 $y=x^{2}+1$ と $x$ 軸, および $2$ 直線 $x=-1$, $x=2$
+\vspace{0.06em}
+\begin{solbox}[qbox, enhanced, overlay={%
+  \node[anchor=east, inner sep=0pt, outer sep=0pt]
+    at ([xshift=-4pt]frame.east) {\qtenfigc};%
+}]{}
   \soltext{%
-    $-1\leqq x\leqq 2$ で $x^{2}+1\geqq 1>0$ である.\\[0.28em]
-    $S=\displaystyle\int_{-1}^{2}(x^{2}+1)\,dx
-      =\left[\dfrac{1}{3}x^{3}+x\right]_{-1}^{2}$\\[0.28em]
-    $\phantom{S}=\left(\dfrac{8}{3}+2\right)-\left(-\dfrac{1}{3}-1\right)
-      =\dfrac{14}{3}-\left(-\dfrac{4}{3}\right)=6$%
-    \vspace{0.6em}
+    $-1\leqq x\leqq 2$ で $x^{2}+1\geqq 1>0$ である.\\[0.24em]
+    $S=\displaystyle\int_{-1}^{2}x^{2}\,dx+\displaystyle\int_{-1}^{2}\,dx$\\[0.24em]
+    $=\left[\dfrac{x^{3}}{3}\right]_{-1}^{2}+[x]_{-1}^{2}
+      =\dfrac{1}{3}\bigl[x^{3}\bigr]_{-1}^{2}+[x]_{-1}^{2}$\\[0.24em]
+    $=\dfrac{1}{3}\bigl\{2^{3}-(-1)^{3}\bigr\}+\bigl\{2-(-1)\bigr\}
+      =\dfrac{1}{3}\times 9+3=6$%
+    \vspace{0.2em}
   }
 \end{solbox}
 
