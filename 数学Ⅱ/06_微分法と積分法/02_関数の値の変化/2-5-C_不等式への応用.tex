@@ -4,15 +4,15 @@
 \linespread{1.16}\selectfont
 
 % 前半（表・1-2ページ）は 3 人班のグループワーク
-% 得点データから「全員が 30 点以上」を質問で示す。答えは先に書かない
+% 得点データから「全員が 30 点以上」を質問で示す. 答えは先に書かない
 % 後半（裏・3-4ページ）で最低点と最小値を対応させ, 教科書の証明に入る
 % 応用例題4: f(x)=(x^3+4)-3x^2=x^3-3x^2+4
 %   f'(x)=3x(x-2). x>=0 で最小値 0（x=2）
 % 練習22: f(x)=(x^3+3x^2+5)-9x=x^3+3x^2-9x+5
-%   f'(x)=3(x+3)(x-1). 定義域に入るのは x=1 だけ。最小値 0
+%   f'(x)=3(x+3)(x-1). 定義域に入るのは x=1 だけ. 最小値 0
 % 証明に必要なのは, 最小値が 0 そのものではなく 0 以上であること
 
-% 班の記録。箱の容積のグループワークと同じ書き方
+% 班の記録. 箱の容積のグループワークと同じ書き方
 \newcommand{\flowstep}[2]{%
   \par\vspace{0.22em}%
   \noindent{\bfseries #1\quad #2}\par\vspace{0.08em}%
@@ -25,9 +25,20 @@
   }%
   \par\vspace{0.04em}%
 }
+% 下線の上に模範解答を載せる. 生徒用は同じ高さの空欄にする
+\newcommand{\proofline}[1]{%
+  \par\vspace{0.62em}%
+  \noindent
+  \rlap{\textcolor{black!40}{\rule[-0.34em]{\linewidth}{0.4pt}}}%
+  \ifshowanswer
+    \textcolor{blue}{\bfseries\boldmath #1}%
+  \else
+    \phantom{#1}%
+  \fi
+}
 \newcommand{\namecell}[1]{\textbf{#1}\ \underline{\hspace{10zw}}}
 
-% 定義域の左端から始まる増減表。教科書の応用例題4に合わせる
+% 定義域の左端から始まる増減表. 教科書の応用例題4に合わせる
 % 列の中身は空欄（教師用は青字）
 \newif\ifzgblank
 \newcommand{\zgcolwidth}{3.05zw}
@@ -36,7 +47,7 @@
 \newcommand{\zg}[1]{\zgbox{\zgval{#1}}}
 \newcommand{\ineqhead}[1]{\makebox[4.6zw][c]{#1}}
 \newcommand{\zgsetup}{%
-  \renewcommand{\arraystretch}{1.06}%
+  \renewcommand{\arraystretch}{1.72}%
   \renewcommand{\fitblankpad}{0.08zw}%
   \setlength{\tabcolsep}{0.22zw}%
   \newcommand{\zgdots}{\zgbox{$\cdots$}}%
@@ -58,9 +69,9 @@
 
 % 応用例題4: y=x^3-3x^2+4, x>=0
 % (0,4) から減って (2,0) で最小, その後増加
-% 軸は黒で生徒用にも出す。曲線と値は青で教師用だけ
+% 軸は黒で生徒用にも出す. 曲線と値は青で教師用だけ
 \newcommand{\ineqfig}{%
-  \begin{tikzpicture}[x=0.72cm, y=0.34cm, line cap=round, line join=round]
+  \begin{tikzpicture}[x=0.88cm, y=0.48cm, line cap=round, line join=round]
     \draw[black, -{Stealth}] (-0.55,0) -- (3.55,0) node[black, right] {$x$};
     \draw[black, -{Stealth}] (0,-0.75) -- (0,5.45) node[black, above] {$y$};
     \node[black, anchor=north east, inner sep=1pt] at (-0.06,-0.08) {O};
@@ -72,7 +83,7 @@
         \fill (2,0) circle (1.35pt);
         \node[anchor=east, inner sep=1.5pt] at (-0.08,4) {$4$};
         \node[anchor=north, inner sep=1pt] at (2,-0.12) {$2$};
-        \node[anchor=south west, inner sep=1pt] at (2.25,2.55) {$y=f(x)$};
+        \node[anchor=south west, inner sep=1pt] at (2.25,4.95) {$y=f(x)$};
       \end{scope}
     \fi
   \end{tikzpicture}%
@@ -111,7 +122,7 @@
 
 \begin{document}
 
-% 2-5-B の Technique は 6.2.5。本時は 6.2.6
+% 2-5-B の Technique は 6.2.5. 本時は 6.2.6
 \lectureheader[13]{数学Ⅱ}{6}{微分法と積分法}{2}{関数の値の変化}{5-C}%
   {不等式への応用}
   {200}{質問で全員について示し, 同じ考え方で不等式を証明しよう}
@@ -126,122 +137,105 @@
 
 \flowstep{1}{課題}
 
-\noindent
-このクラスの定期試験の得点データは, すべて先生が持っている。
-先生に質問して, クラス全員が $30$ 点以上であることを証明しよう。
-\par\vspace{0.2em}
-\noindent
-質問のしかた, 回数, 他の班との交流は自由である。
+\begin{tcolorbox}[sharp corners,
+  colback=white, colframe=black, boxrule=1pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=0.2em, after skip=0.45em]
+  このクラスの定期試験の得点データは, すべて先生が持っている.
+  先生に \uwave{\textbf{スマートな}} 質問をして, クラス全員が $30$ 点以上であることを証明しなさい.
+\end{tcolorbox}
+\par\vspace{0.5em}
+\noindent\textbf{注意事項}
+\begin{itemize}
+  \item 質問のしかた, 回数, 他の班との交流は自由である.
+  \item 先生はすべての質問に答えるとは限らない.
+  \item 質問には必ず班全員で来ること.
+\end{itemize}
 
+\vspace{1em}
 \flowstep{2}{一人で考える}
 
 \noindent
-まず自分で, 先生に聞くことと, その答えから言えそうなことを書く。
+まず自分で, 先生に聞くことと, その答えから言えそうなことを書く.
 \par\vspace{0.15em}
 \noindent\textbf{先生に聞くこと}
-\writelines{4}
+\writelines{2}
 \par\vspace{0.15em}
 \noindent\textbf{その答えから言えそうなこと}
-\writelines{3}
+\writelines{2}
 
 \nextpage
 
 % ============ 2ページ目（表・右） ============
 \vspace{-1.4zw}%
 \flowstep{3}{班で相談}
-
-\noindent
-全員について言えるためには, 何が分かればよいか。
-質問と, その質問で結論できる理由を書く。
-\writelines{1}
+  班で相談して, スマートな質問を考える.
+\vspace{0.5em}
 
 \flowstep{4}{質問と答え}
 
 \noindent
-先生に質問し, 答えを表に残す。足りなければ, 質問を足す。
+先生に質問し, 答えを表に残す. 足りなければ, 質問を足す.
 \par\vspace{0.3em}
 \noindent
 \begingroup
-\setlength{\tabcolsep}{0.35zw}%
+\setlength{\tabcolsep}{0.45zw}%
 \renewcommand{\arraystretch}{1}%
-\begin{tabular}{|p{0.30\linewidth}|p{0.24\linewidth}|p{0.34\linewidth}|}
+\begin{tabular}{|p{0.34\linewidth}|p{0.26\linewidth}|p{0.32\linewidth}|}
 \hline
 \multicolumn{1}{|c|}{\textbf{質問}} &
 \multicolumn{1}{c|}{\textbf{先生の答え}} &
 \multicolumn{1}{c|}{\textbf{そこから言えること}} \\
 \hline
-\rule{0pt}{1.9em} & & \\ \hline
-\rule{0pt}{1.9em} & & \\ \hline
-\rule{0pt}{1.9em} & & \\ \hline
+\rule{0pt}{2.55em} & & \\ \hline
+\rule{0pt}{2.55em} & & \\ \hline
+\rule{0pt}{2.55em} & & \\ \hline
+\rule{0pt}{2.55em} & & \\ \hline
+\rule{0pt}{2.55em} & & \\ \hline
+\rule{0pt}{2.55em} & & \\ \hline
 \end{tabular}%
 \endgroup
 
+\vspace{0.45em}
 \flowstep{5}{他の班と交流}
 
 \noindent
-他の班の考えを聞き, 自分たちの質問や証明に活かすことを書く。
+他の班の考えを聞き, 自分たちの質問や証明に活かすことを書く.
 \writelines{2}
 
 \flowstep{6}{班の証明}
 
 \noindent
-質問, 答え, 結論がつながるように証明を書く。$3$ 人とも説明できるようにする。
-\writelines{3}
-
-\flowstep{7}{全体共有}
-
-\noindent
-他の班の説明と比べ, 有効だった質問や直したところを書く。
-\writelines{1}
+何故その質問はスマートな質問と言えるのか. 言語化して, 論理的に書く.
+\proofline{最低点は, 全員の点数を下からおさえる値である. }
+\proofline{最低点が $30$ 点以上ならば, すべての得点は最低点以上である. }
+\proofline{よって, クラス全員が $30$ 点以上であることを示せる. }
+\proofline{最低点を聞くだけで全員について示せるから, スマートな質問である. }
 
 \nextpage
 
 % ============ 3ページ目（裏・左） ============
 \vspace{-1.6zw}%
-\noindent
-\begin{minipage}[t]{0.49\linewidth}
-\vspace{0pt}
-\textbf{8\quad 得点}\par\vspace{0.12em}
-全員の点数を下からおさえる値は何か。
-\par\vspace{0.18em}
-\renewcommand{\fitblankpad}{0.4zw}%
-\fitblankbf{\text{最低点}}が \fitblankbf{30} 点以上
-\par\vspace{0.1em}
-$\Longrightarrow$ すべての得点は \fitblankbf{\text{最低点}} 以上
-\par\vspace{0.1em}
-$\Longrightarrow$ 全員が \fitblankbf{30} 点以上
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\linewidth}
-\vspace{0pt}
-\textbf{9\quad 関数}\par\vspace{0.12em}
-両辺の差を $f(x)$ とおく。
-\par\vspace{0.18em}
-\renewcommand{\fitblankpad}{0.4zw}%
-$f(x)$ の \fitblankbf{\text{最小値}} が \fitblankbf{0} 以上
-\par\vspace{0.1em}
-$\Longrightarrow$ すべての $x$ で $f(x)\geqq \fitblankbf{0}$
-\par\vspace{0.1em}
-この値が正のときも, 同じように示せる。
-\end{minipage}
-
-\vspace{0.28em}
 \noindent{\bfseries 応用例題\,4}\quad
 $x\geqq 0$ のとき, $x^{3}+4\geqq 3x^{2}$ を証明せよ。
-\par\vspace{0.12em}
+\par\vspace{0.5em}
 \noindent\textbf{考え方}\quad
-$(x^{3}+4)-3x^{2}\geqq 0$ を示す。\\
+$(x^{3}+4)-3x^{2}\geqq 0$ を示す. \\
+\vspace{0.5em}
 $f(x)=\fitblankbf{(x^{3}+4)-3x^{2}}$ の
-\fitblankbf{\text{最小値}}が \fitblankbf{0} 以上ならよい。
+\fitblankbf{\text{最小値}}が \fitblankbf{0} 以上ならよい.
 
-\vspace{0.15em}
-\begin{solbox}[top=2pt, bottom=2pt, before skip=0.1em, after skip=0pt]{}
+\vspace{0.5em}
+{\solbaselineskip=2.55zw
+\begin{solbox}[top=8pt, bottom=8pt, before skip=0.35em, after skip=0.15em]{}
   \soltext{%
-    $f(x)=(x^{3}+4)-3x^{2}=x^{3}-3x^{2}+4$ とすると\\[0.06em]
-    $f'(x)=3x^{2}-6x=3x(x-2)$\\[0.06em]
-    $f'(x)=0$ とすると \quad $x=0,\ 2$\\[0.06em]
-    $x=0$ のとき $f(x)=4$,\quad $x=2$ のとき $f(x)=0$%
+    $f(x)=(x^{3}+4)-3x^{2}=x^{3}-3x^{2}+4$ とすると\\[0.45em]
+    $f'(x)=3x^{2}-6x=3x(x-2)$\\[0.45em]
+    $f'(x)=0$ とすると \quad $x=0,\ 2$\\[0.45em]
+    $x=0$ のとき $f(x)=4$,\quad $x=2$ のとき $f(x)=0$
+    \vspace{2em}
   }
-  \par\vspace{0.2em}
+  \par\vspace{0.7em}
   \noindent
   \begin{minipage}[c]{0.56\linewidth}
     \centering
@@ -252,21 +246,20 @@ $f(x)=\fitblankbf{(x^{3}+4)-3x^{2}}$ の
   \begin{minipage}[c]{0.42\linewidth}
     \centering\ineqfig
   \end{minipage}
-  \par\vspace{0.2em}
+  \par\vspace{1em}
   $x\geqq 0$ において, $f(x)$ は $x=\fitblankbf{2}$ で
-  \fitblankbf{\text{最小値}} \fitblankbf{0} をとる。
-  この値は \fitblankbf{0} 以上であるから $f(x)\geqq \fitblankbf{0}$。\\[0.06em]
-  したがって $x\geqq 0$ のとき $x^{3}+4\geqq 3x^{2}$。
-  等号は $x=\fitblankbf{2}$ のときである。
-\end{solbox}
+  最小値 \fitblankbf{0} をとる.
 
-\vspace{0.15em}
+  最小値は \fitblankbf{0} 以上であるから $f(x)\geqq \fitblankbf{0}$. \\[0.4em]
+  したがって $x\geqq 0$ のとき $\fitblankbf{x^{3}+4\geqq 3x^{2}}$.
+\end{solbox}}
+
+\vfill
 \begin{techniquebox}{不等式が成り立つことの示し方}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.06em, topsep=0.02em]
-    \item 不等式を移項し, 差を \fitblankbf{f(x)} とおく。
-    \item 定義域で \fitblankbf{f'(x)} の符号を調べ, \fitblankbf{\text{増減表}}を作る。
-    \item \fitblankbf{\text{最小値}}が \fitblankbf{0} 以上なら, 定義域全体で成り立つ。
-    \item 等号は $f(x)=\fitblankbf{0}$ のとき。この値が正でも手順は同じ。
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.42em, topsep=0.28em]
+    \item 不等式を移項し, 差を \fitblankbf{f(x)} とおく.
+    \item 定義域で \fitblankbf{f'(x)} の符号を調べ, \fitblankbf{\text{増減表}}を作る.
+    \item \fitblankbf{\text{最小値}}が \fitblankbf{0} 以上なら, 定義域全体で成り立つ.
   \end{enumerate}
 \end{techniquebox}
 
@@ -274,50 +267,50 @@ $f(x)=\fitblankbf{(x^{3}+4)-3x^{2}}$ の
 
 % ============ 4ページ目（裏・右） ============
 \vspace{-1.4zw}%
+\enlargethispage{-4mm}%
 \begin{practiceprob}{22}
   $x\geqq 0$ のとき, 次の不等式が成り立つことを証明せよ。
   \par\vspace{0.2em}
   {\centering $x^{3}+3x^{2}+5\geqq 9x$\par}
 \end{practiceprob}
 
-\vspace{0.05em}
-\begin{solbox}[top=2pt, bottom=2pt, before skip=0.08em, after skip=0.12em]{}
+\vspace{0.2em}
+{\solbaselineskip=2.2zw
+\begin{solbox}[top=7pt, bottom=7pt, before skip=0.25em, after skip=0.2em]{}
   \soltext{%
-    $f(x)=(x^{3}+3x^{2}+5)-9x=x^{3}+3x^{2}-9x+5$ とすると\\[0.04em]
-    $f'(x)=3x^{2}+6x-9=3(x+3)(x-1)$\\[0.04em]
-    $f'(x)=0$ とすると \quad $x=-3,\ 1$\\[0.04em]
-    $x\geqq 0$ に含まれるのは $x=1$ だけである。\\[0.04em]
+    $f(x)=(x^{3}+3x^{2}+5)-9x=x^{3}+3x^{2}-9x+5$ とすると\\[0.22em]
+    $f'(x)=3x^{2}+6x-9=3(x+3)(x-1)$\\[0.22em]
+    $f'(x)=0$ とすると \quad $x=-3,\ 1$\\[0.22em]
+    $x\geqq 0$ に含まれるのは $x=1$ だけである. \\[0.22em]
     $x=0$ のとき $f(x)=5$,\quad $x=1$ のとき $f(x)=0$%
+    \vspace{2em}
   }
-  \par\vspace{0.15em}
-  よって, $x\geqq 0$ の増減表は次のようになる。
-  \par\vspace{0.1em}
+  \par\vspace{0.5em}
+  よって, $x\geqq 0$ の増減表は次のようになる.
+  \par\vspace{0.5em}
   {\centering\ineqchart{0}{1}{5}{0}\par}
-  \par\vspace{0.15em}
+  \par\vspace{0.75em}
   $x\geqq 0$ において, $f(x)$ は $x=\fitblankbf{1}$ で
-  \fitblankbf{\text{最小値}} \fitblankbf{0} をとる。
-  この値は \fitblankbf{0} 以上であるから $f(x)\geqq \fitblankbf{0}$。\\[0.04em]
-  したがって $x\geqq 0$ のとき $x^{3}+3x^{2}+5\geqq 9x$。\\[0.02em]
-  等号は $x=\fitblankbf{1}$ のときである。
-\end{solbox}
+  最小値 \fitblankbf{0} をとる.
 
+  最小値は \fitblankbf{0} 以上であるから $f(x)\geqq \fitblankbf{0}$. \\[0.35em]
+  したがって $x\geqq 0$ のとき $\fitblankbf{x^{3}+3x^{2}+5\geqq 9x}$. \\[0.3em]
+\end{solbox}}
+
+\vfill
 \begin{summarybox}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.06em, topsep=0.02em]
+  \renewcommand{\fitblankpad}{0.8zw}%
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.32em, topsep=0.18em]
     \item 得点では, \fitblankbf{\text{最低点}}を調べると,
-          全員の得点を下からおさえられる。
+          全員の得点を下からおさえられる.
     \item 関数では, \fitblankbf{\text{最小値}}を調べると,
-          定義域内のすべての関数値を下からおさえられる。
+          定義域内のすべての関数値を下からおさえられる.
     \item 差の \fitblankbf{\text{最小値}}が \fitblankbf{0} 以上なら,
-          定義域のすべての $x$ で不等式が成り立つ。
+          定義域のすべての $x$ で不等式が成り立つ.
   \end{enumerate}
 \end{summarybox}
 
-\vspace{0.12em}
-\noindent\textbf{振り返り}\quad
-下からおさえる値で, なぜ全体の不等式を示せるか。自分の言葉で書く。
-\writelines{2}
-
-\vspace{0.05em}
+\vspace{0.25em}
 \nexttime{微分する前の関数を求める, 不定積分を考えよう!}
 
 \end{document}
