@@ -1,0 +1,440 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+
+% 左: x 軸より下の y=f(x). 右: 折り返した y=-f(x). 塗った面積は等しい
+% y = -0.20(x-3)^2-1 （頂点で -1, 両端はより下）
+\newcommand{\symfig}{%
+  \begin{tikzpicture}[x=0.56cm, y=0.64cm, line cap=round, line join=round]
+    \draw[-{Stealth}] (-0.42,0) -- (5.70,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,-3.05) -- (0,2.35) node[above] {$y$};
+    \node[anchor=north east, inner sep=1.5pt] at (-0.06,-0.06) {O};
+    \fill[blue!40] (1.20,0)
+      -- plot[domain=1.20:4.80, samples=70]
+           (\x, {-0.20*(\x-3)*(\x-3)-1})
+      -- (4.80,0) -- cycle;
+    \draw[thick, domain=0.40:5.50, samples=80]
+      plot (\x, {-0.20*(\x-3)*(\x-3)-1});
+    \draw (1.20,0) -- (1.20,{-0.20*(1.20-3)*(1.20-3)-1});
+    \draw (4.80,0) -- (4.80,{-0.20*(4.80-3)*(4.80-3)-1});
+    % 塗った部分は軸より下. 目盛りは上の空きに置く
+    \node[above=5pt, inner sep=1pt] at (1.20,0) {$a$};
+    \node[above=5pt, inner sep=1pt] at (4.80,0) {$b$};
+    \node at (1.85,-0.72) {$S$};
+    \node[anchor=north] at (3.15,-2.15) {$y=f(x)$};
+    \draw[-{Stealth}, thick] (6.85,0.25) -- (9.15,0.25);
+    \node[above=2pt, inner sep=1pt] at (8.00,0.25) {\footnotesize $x$軸対称};
+    \begin{scope}[xshift=6.55cm]
+      \draw[-{Stealth}] (-0.42,0) -- (5.70,0) node[right] {$x$};
+      \draw[-{Stealth}] (0,-2.35) -- (0,3.05) node[above] {$y$};
+      \node[anchor=north east, inner sep=1.5pt] at (-0.06,-0.06) {O};
+      \fill[blue!40] (1.20,0)
+        -- plot[domain=1.20:4.80, samples=70]
+             (\x, {0.20*(\x-3)*(\x-3)+1})
+        -- (4.80,0) -- cycle;
+      \draw[thick, domain=0.40:5.50, samples=80]
+        plot (\x, {0.20*(\x-3)*(\x-3)+1});
+      \draw (1.20,0) -- (1.20,{0.20*(1.20-3)*(1.20-3)+1});
+      \draw (4.80,0) -- (4.80,{0.20*(4.80-3)*(4.80-3)+1});
+      % 塗った部分は軸より上. 目盛りは下の空きに置く
+      \node[below=8pt, inner sep=1pt] at (1.20,0) {$a$};
+      \node[below=8pt, inner sep=1pt] at (4.80,0) {$b$};
+      \node at (1.85,0.78) {$S$};
+      \node[anchor=south] at (3.15,2.20) {$y=-f(x)$};
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% 例題3: y=x^2-4 は -2 から 2 で x 軸より下. 破線は折り返し
+\newcommand{\exthreefig}{%
+  \begin{tikzpicture}[x=0.64cm, y=0.40cm, line cap=round, line join=round]
+    \draw[-{Stealth}] (-2.70,0) -- (3.15,0) node[right] {$x$};
+    % 下端は頂点の少し下で止める. 式の位置まで軸を延ばすと文字を貫く
+    \draw[-{Stealth}] (0,-4.35) -- (0,4.70) node[above] {$y$};
+    \node[anchor=north east, inner sep=1.5pt] at (-0.06,-0.08) {O};
+    \fill[blue!40] (-2,0)
+      -- plot[domain=-2:2, samples=60] (\x, {\x*\x-4})
+      -- (2,0) -- cycle;
+    \draw[thick, domain=-2.35:2.35, samples=70] plot (\x, {\x*\x-4});
+    \draw[dashed, domain=-2.05:2.05, samples=50] plot (\x, {4-\x*\x});
+    % 交点の真下は曲線が潜る. 軸より外側の下に置く
+    \node[below=11pt, inner sep=1pt] at (-2.55,0) {$-2$};
+    \node[below=11pt, inner sep=1pt] at (2.55,0) {$2$};
+    \node at (1.05,-1.45) {$S$};
+    % y<-4 は曲線が来ない. y 軸の右に置く
+    \node[anchor=north west, inner sep=1pt] at (0.35,-4.55) {$y=x^{2}-4$};
+    % 破線の頂点 (0,4) の右上
+    \node[anchor=south west, inner sep=1pt] at (0.85,4.45) {$y=-(x^{2}-4)$};
+  \end{tikzpicture}%
+}
+
+% 問11: y=x^2-2x は 0 から 2 で x 軸より下. 頂点 (1,-1)
+\newcommand{\qelevenfig}{%
+  \begin{tikzpicture}[x=1.20cm, y=1.05cm, line cap=round, line join=round]
+    \fill[blue!40] (0,0)
+      -- plot[domain=0:2, samples=40] (\x, {\x*\x-2*\x}) -- (2,0) -- cycle;
+    \draw[thick, domain=-0.30:2.30, samples=50] plot (\x, {\x*\x-2*\x});
+    \draw[-{Stealth}] (-0.42,0) -- (2.55,0) node[right] {$x$};
+    \draw[-{Stealth}] (0,-1.50) -- (0,1.05) node[above] {$y$};
+    \node[anchor=north east, inner sep=1pt] at (-0.05,-0.06) {O};
+    \node[below=10pt, inner sep=1pt] at (2.42,0) {$2$};
+    \node at (1.05,-0.50) {$S$};
+    \node[anchor=south west, inner sep=2pt] at (0.55,0.38) {$y=x^{2}-2x$};
+  \end{tikzpicture}%
+}
+
+% 2曲線. 上 y=f(x), 下 y=g(x). S は間, S1 は上まで, S2 は下まで
+\newcommand{\upperarch}{-0.16*(\x-2.6)*(\x-2.6)+2.35}
+\newcommand{\lowerarch}{-0.07*(\x-2.6)*(\x-2.6)+0.75}
+\newcommand{\curvepanel}{%
+  \draw[-{Stealth}] (-0.40,0) -- (5.45,0);
+  \draw[-{Stealth}] (0,-0.55) -- (0,3.45);
+  \node[anchor=north east, inner sep=1pt] at (-0.05,-0.06) {O};
+  \node[below=6pt, inner sep=1pt] at (0.85,0) {$a$};
+  \node[below=6pt, inner sep=1pt] at (4.35,0) {$b$};
+}
+\newcommand{\curvepair}{%
+  \begin{tikzpicture}[x=0.44cm, y=0.76cm, line cap=round, line join=round]
+    % S: 2曲線の間
+    \curvepanel
+    \fill[blue!40]
+      plot[domain=0.85:4.35, samples=40] (\x, {\upperarch})
+      -- plot[domain=4.35:0.85, samples=40] (\x, {\lowerarch})
+      -- cycle;
+    \draw[thick, domain=0.35:4.85, samples=40] plot (\x, {\upperarch});
+    \draw[thick, domain=0.35:4.85, samples=40] plot (\x, {\lowerarch});
+    \draw (0.85,0) -- (0.85,{-0.16*(0.85-2.6)*(0.85-2.6)+2.35});
+    \draw (4.35,0) -- (4.35,{-0.16*(4.35-2.6)*(4.35-2.6)+2.35});
+    \node at (2.60,1.55) {$S$};
+    \node[anchor=south, inner sep=2pt] at (2.60,2.88) {$y=f(x)$};
+    \node at (6.55,1.25) {$=$};
+    % S1: 上の曲線と x 軸
+    \begin{scope}[xshift=3.85cm]
+      \curvepanel
+      \fill[blue!32] (0.85,0)
+        -- plot[domain=0.85:4.35, samples=40] (\x, {\upperarch})
+        -- (4.35,0) -- cycle;
+      \draw[thick, domain=0.35:4.85, samples=40] plot (\x, {\upperarch});
+      \draw (0.85,0) -- (0.85,{-0.16*(0.85-2.6)*(0.85-2.6)+2.35});
+      \draw (4.35,0) -- (4.35,{-0.16*(4.35-2.6)*(4.35-2.6)+2.35});
+      \node at (2.60,1.05) {$S_{1}$};
+    \end{scope}
+    \node at (14.85,1.25) {$-$};
+    % S2: 下の曲線と x 軸
+    \begin{scope}[xshift=7.70cm]
+      \curvepanel
+      \fill[black!8] (0.85,0)
+        -- plot[domain=0.85:4.35, samples=40] (\x, {\lowerarch})
+        -- (4.35,0) -- cycle;
+      \draw[thick, domain=0.35:4.85, samples=40] plot (\x, {\lowerarch});
+      \draw (0.85,0) -- (0.85,{-0.07*(0.85-2.6)*(0.85-2.6)+0.75});
+      \draw (4.35,0) -- (4.35,{-0.07*(4.35-2.6)*(4.35-2.6)+0.75});
+      \node at (2.60,0.30) {$S_{2}$};
+      \node[anchor=west, inner sep=2pt] at (5.75,1.15) {$y=g(x)$};
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% 例8: 上 y=2x^2+1, 下 y=x^2. x=-2 から x=1
+\newcommand{\exeightfig}{%
+  \begin{tikzpicture}[x=0.58cm, y=0.25cm, line cap=round, line join=round]
+    \fill[blue!40]
+      plot[domain=-2:1, samples=40] (\x, {2*\x*\x+1})
+      -- plot[domain=1:-2, samples=40] (\x, {\x*\x}) -- cycle;
+    \draw[thick, domain=-2.10:1.15, samples=40] plot (\x, {\x*\x});
+    \draw[thick, domain=-2.10:1.15, samples=40] plot (\x, {2*\x*\x+1});
+    \draw (-2,4) -- (-2,9);
+    \draw (1,1) -- (1,3);
+    \draw[-{Stealth}] (-2.45,0) -- (2.05,0) node[below right, inner sep=1pt] {$x$};
+    \draw[-{Stealth}] (0,-0.55) -- (0,9.6) node[above] {$y$};
+    \node[anchor=north east, inner sep=1pt] at (-0.08,-0.18) {O};
+    \node[below=8pt, inner sep=1pt] at (-2.15,0) {$-2$};
+    \node[below=8pt, inner sep=1pt] at (1.15,0) {$1$};
+    % 左端は上下の曲線の間隔が広い
+    \node at (-1.55,4.15) {$S$};
+    % 式は曲線の右. グラフの中に重ねない
+    \node[anchor=west, inner sep=2pt] at (2.35,6.6) {$y=2x^{2}+1$};
+    \node[anchor=west, inner sep=2pt] at (2.35,2.4) {$y=x^{2}$};
+  \end{tikzpicture}%
+}
+
+% 問12: 上 y=x^2+5, 下 y=-x^2+4. x=0 から x=2
+\newcommand{\qtwelvefig}{%
+  \begin{tikzpicture}[x=0.92cm, y=0.30cm, line cap=round, line join=round]
+    \fill[blue!40]
+      plot[domain=0:2, samples=40] (\x, {\x*\x+5})
+      -- plot[domain=2:0, samples=40] (\x, {-\x*\x+4}) -- cycle;
+    \draw[thick, domain=0:2, samples=40] plot (\x, {\x*\x+5});
+    \draw[thick, domain=0:2, samples=40] plot (\x, {-\x*\x+4});
+    \draw (0,4) -- (0,5);
+    \draw (2,0) -- (2,9);
+    \draw[-{Stealth}] (-0.38,0) -- (2.35,0);
+    \node[below right, inner sep=1pt] at (2.40,0) {$x$};
+    \draw[-{Stealth}] (0,-0.55) -- (0,10.15) node[above] {$y$};
+    \node[anchor=north east, inner sep=1pt] at (-0.05,-0.08) {O};
+    \node[below=12pt, inner sep=1pt] at (2.15,0) {$2$};
+    \node at (1.05,4.50) {$S$};
+    % 曲線は x=2 で終わる. 式はその右で, 先端の高さからずらす
+    \node[anchor=west, inner sep=2pt] at (2.48,6.4) {$y=x^{2}+5$};
+    \node[anchor=west, inner sep=2pt] at (2.48,2.7) {$y=-x^{2}+4$};
+  \end{tikzpicture}%
+}
+
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before skip=0.3em, after skip=0.25em}}
+\NewDocumentEnvironment{solbox}{s O{} m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt, #2]}%
+                  {\begin{tcolorbox}[solboxbase, #2]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{2.2zw}%
+    \IfBlankTF{#3}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#3}\hfil}}%
+    }%
+    #4
+  \end{tcolorbox}%
+}{}
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{2.2zw}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{2.2zw}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+\tcbset{qbox/.style={before skip=0.16em, after skip=0.2em,
+  top=5pt, bottom=5pt, left=6pt, right=6pt}}
+
+\begin{document}
+
+\lectureheader{数学Ⅱ}{4}{微分と積分}{2}{積分の考え}{4}%
+  {いろいろな図形の面積}
+  {152, 153}{$x$ 軸より下側の面積と, $2$ 曲線で囲まれた面積を求めよう}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.0zw}%
+\begin{reviewbox}{定積分と面積}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.22em, topsep=0.12em]
+    \item $a\leqq x\leqq b$ で $f(x)\geqq 0$ のとき,
+          曲線 $y=f(x)$ と $x$ 軸, および $2$ 直線 $x=a$, $x=b$ で
+          囲まれた図形の面積 $S$ は
+          \par\vspace{0.2em}
+          \hspace*{1zw}$S=\fitblankbf{\displaystyle\int_{a}^{b}f(x)\,dx}$
+          である.
+    \item グラフが $x$ 軸より\fitblankbf{\text{上}}側にあるときに,
+          定積分の値が面積になる.
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{0.1em}
+\topic{1}{$x$ 軸より下側にある図形の面積}
+$a\leqq x\leqq b$ で $f(x)\leqq 0$ のとき, 曲線 $y=f(x)$ は $x$ 軸より下側にある.
+この $f(x)$ をそのまま積分すると, 結果は\fitblankbf{\text{負}}の値になり, 面積にならない.
+
+\vspace{0.5em}
+そこで, $y=f(x)$ を $x$ 軸について折り返した曲線 $y=-f(x)$ を考える.
+折り返した曲線は $x$ 軸より\fitblankbf{\text{上}}側にあり, $-f(x)\geqq 0$ である.
+$x$ 軸について対称な $2$ つの図形の面積は等しいから, 上側の面積を求めればよい.
+
+\vspace{0.45em}
+{\centering\symfig\par}
+
+\vspace{0.55em}
+前時の公式が使えて, 面積 $S$ は次の式で求められる.
+\par\vspace{0.45em}
+\hspace*{2zw}$S=\fitblankbf{\displaystyle\int_{a}^{b}\{-f(x)\}\,dx}$
+
+\vfill
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-1.4zw}%
+\begin{theorembox}{$x$ 軸より下側の面積}
+  $a\leqq x\leqq b$ で $f(x)\leqq 0$ のとき,
+  曲線 $y=f(x)$ と $x$ 軸で囲まれた図形の面積 $S$ は
+  \par\vspace{0.35em}
+  {\centering $S=\fitblankbf{\displaystyle\int_{a}^{b}\{-f(x)\}\,dx}$\par}
+\end{theorembox}
+
+\vspace{0.55em}
+\noindent
+\setbox0=\hbox{\textbf{注意}\quad}%
+\dimen0=\wd0
+\box0\begin{minipage}[t]{\dimexpr\linewidth-\dimen0\relax}
+面積は正の値である. グラフが $x$ 軸より下にあるときは, 符号を変えた $-f(x)$ を積分する.\\[0.25em]
+$f(x)\leqq 0$ を確かめずに $f(x)$ を積分すると, 負の値になり, 面積にならない.
+\end{minipage}
+
+\vspace{0.7em}
+\begin{techniquebox}{$x$ 軸より下側}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.28em, topsep=0.12em]
+    \item 曲線と $x$ 軸の\fitblankbf{\text{交点}}を求め, 積分する区間を決める.
+    \item その区間で $f(x)\fitblankbf{\leqq 0}$ であることを確かめる.
+    \item 被積分関数を $\fitblankbf{-f(x)}$ にして, 前時と同じ手順で定積分を計算する.
+  \end{enumerate}
+\end{techniquebox}
+
+\vspace{0.45em}
+\noindent{\bfseries 例題\,3}\quad
+放物線 $y=x^{2}-4$ と $x$ 軸で囲まれた図形の面積 $S$ を求めよ。
+
+\vspace{0.15em}
+\noindent
+\begin{minipage}[c]{0.58\linewidth}
+  \begin{solbox}[qbox]{}
+    \soltext{%
+      $x^{2}-4=0$ より $x=-2,\ 2$\\[0.22em]
+      $-2\leqq x\leqq 2$ で $x^{2}-4\leqq 0$ である。\\[0.3em]
+      $S=\displaystyle\int_{-2}^{2}\{-(x^{2}-4)\}\,dx$\\[0.24em]
+      $=\displaystyle\int_{-2}^{2}(-x^{2}+4)\,dx$\\[0.24em]
+      $=-\displaystyle\int_{-2}^{2}x^{2}\,dx
+        +4\displaystyle\int_{-2}^{2}\,dx$\\[0.24em]
+      $=-\left[\dfrac{x^{3}}{3}\right]_{-2}^{2}+4[x]_{-2}^{2}$\\[0.24em]
+      $=-\dfrac{1}{3}\bigl\{2^{3}-(-2)^{3}\bigr\}
+        +4\bigl\{2-(-2)\bigr\}$\\[0.24em]
+      $=-\dfrac{1}{3}\times 16+4\times 4
+        =-\dfrac{16}{3}+16=\dfrac{32}{3}$%
+      \vspace{0.3em}
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}
+  \centering\exthreefig
+\end{minipage}
+
+\vfill
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-1.4zw}%
+\noindent{\bfseries 問\,11}\quad
+放物線 $y=x^{2}-2x$ と $x$ 軸で囲まれた図形の面積 $S$ を求めよ。
+
+\vspace{0.08em}
+\noindent
+\begin{minipage}[c]{0.58\linewidth}
+  \begin{solbox}[qbox]{}
+    \soltext{%
+      $x^{2}-2x=x(x-2)=0$ より $x=0,\ 2$\\[0.2em]
+      $0\leqq x\leqq 2$ で $x^{2}-2x\leqq 0$ である。\\[0.24em]
+      $S=\displaystyle\int_{0}^{2}(-x^{2}+2x)\,dx$\\[0.2em]
+      $=-\left[\dfrac{x^{3}}{3}\right]_{0}^{2}
+        +2\left[\dfrac{x^{2}}{2}\right]_{0}^{2}$\\[0.2em]
+      $=-\dfrac{1}{3}(2^{3}-0)+(2^{2}-0)
+        =-\dfrac{8}{3}+4=\dfrac{4}{3}$%
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}
+  \centering\qelevenfig
+\end{minipage}
+
+\vspace{0.55em}
+\topic{2}{$2$ 曲線間の面積}
+$a\leqq x\leqq b$ で $f(x)\geqq g(x)\geqq 0$ のとき,
+曲線 $y=f(x)$ は $y=g(x)$ より上側にあり, どちらも $x$ 軸より上側にある.
+上側の面積を $S_{1}$, 下側の面積を $S_{2}$ とすると,
+間の面積 $S$ は, 前時と同じく $S_{1}$ から $S_{2}$ を引いた残りである.
+
+\vspace{0.3em}
+{\centering\curvepair\par}
+
+\vspace{0.35em}
+\hspace*{1zw}$S=S_{1}-S_{2}
+  =\displaystyle\int_{a}^{b}f(x)\,dx-\displaystyle\int_{a}^{b}g(x)\,dx$
+\par\vspace{0.3em}
+差は $1$ つの定積分にまとめられる.
+上の式から, 下の式を引く.
+\par\vspace{0.25em}
+\hspace*{1zw}$S=\fitblankbf{\displaystyle\int_{a}^{b}\{f(x)-g(x)\}\,dx}$
+
+\vspace{0.2em}
+\begin{theorembox}{$2$ 曲線間の面積}
+  $a\leqq x\leqq b$ で $f(x)\geqq g(x)$ のとき,
+  $2$ 曲線 $y=f(x)$, $y=g(x)$ と $2$ 直線 $x=a$, $x=b$ で
+  囲まれた図形の面積 $S$ は
+  \par\vspace{0.25em}
+  {\centering $S=\fitblankbf{\displaystyle\int_{a}^{b}\{f(x)-g(x)\}\,dx}$\par}
+  \par\vspace{0.2em}
+  $y=f(x)$ が上側, $y=g(x)$ が下側である.
+\end{theorembox}
+
+\vfill
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-1.4zw}%
+\begin{techniquebox}{$2$ 曲線の間}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.2em, topsep=0.08em]
+    \item 区間 $a\leqq x\leqq b$ で $f(x)\fitblankbf{\geqq g(x)}$ であることを確かめる.
+    \item 上の式から下の式を\fitblankbf{\text{引いて}}積分する.
+          上と下を逆にすると, 値は負になる.
+  \end{enumerate}
+\end{techniquebox}
+
+\vspace{0.2em}
+\binoppenalty=10000
+\relpenalty=10000
+\noindent{\bfseries 例\,8}\quad
+放物線 $y=2x^{2}+1$ と放物線 $y=x^{2}$, および $2$ 直線 $x=-2$, $x=1$ で
+囲まれた図形の面積 $S$ を求めよ。
+
+\vspace{0.06em}
+\noindent
+\begin{minipage}[c]{0.56\linewidth}
+  \begin{solbox}[qbox]{}
+    \soltext{%
+      $-2\leqq x\leqq 1$ で $2x^{2}+1\geqq x^{2}$ である。\\[0.12em]
+      $S=\displaystyle\int_{-2}^{1}\{(2x^{2}+1)-x^{2}\}\,dx$\\[0.1em]
+      $=\displaystyle\int_{-2}^{1}(x^{2}+1)\,dx
+        =\left[\dfrac{x^{3}}{3}\right]_{-2}^{1}+[x]_{-2}^{1}$\\[0.1em]
+      $=\dfrac{1}{3}\bigl\{1-(-8)\bigr\}+\bigl\{1-(-2)\bigr\}
+        =3+3=6$%
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+  \centering\exeightfig
+\end{minipage}
+
+\vspace{0.2em}
+\noindent{\bfseries 問\,12}\quad
+放物線 $y=x^{2}+5$ と放物線 $y=-x^{2}+4$, および $2$ 直線 $x=0$, $x=2$ で
+囲まれた図形の面積 $S$ を求めよ。
+
+\vspace{0.06em}
+\noindent
+\begin{minipage}[c]{0.56\linewidth}
+  \begin{solbox}[qbox]{}
+    \soltext{%
+      $(x^{2}+5)-(-x^{2}+4)=2x^{2}+1>0$ より,
+      $y=x^{2}+5$ が上側にある。\\[0.12em]
+      $S=\displaystyle\int_{0}^{2}(2x^{2}+1)\,dx
+        =2\left[\dfrac{x^{3}}{3}\right]_{0}^{2}+[x]_{0}^{2}$\\[0.12em]
+      $=\dfrac{2}{3}\times 8+2=\dfrac{16}{3}+2=\dfrac{22}{3}$%
+    }
+  \end{solbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+  \centering\qtwelvefig
+\end{minipage}
+
+\vfill
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.14em, topsep=0.06em]
+    \item グラフが $x$ 軸より下にあるとき, 面積は
+          $\fitblankbf{\displaystyle\int_{a}^{b}\{-f(x)\}\,dx}$ である.
+    \item 上の曲線が $y=f(x)$, 下の曲線が $y=g(x)$ のとき, 間の面積は
+          $\fitblankbf{\displaystyle\int_{a}^{b}\{f(x)-g(x)\}\,dx}$ である.
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.02em}
+\nexttime{練習問題で, いろいろな図形の面積を求めよう!}
+
+\end{document}
