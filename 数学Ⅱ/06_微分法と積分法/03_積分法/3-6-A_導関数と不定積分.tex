@@ -1,0 +1,249 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 広げる
+\linespread{1.24}\selectfont
+
+% 緑の解答欄. 計算は青字（生徒用は空白）. 結論の空欄は \fitblankbf
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=8pt, right=8pt, top=7pt, bottom=7pt,
+  before skip=0.55em, after skip=0.4em}}
+\NewDocumentEnvironment{solbox}{s O{} m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt, #2]}%
+                  {\begin{tcolorbox}[solboxbase, #2]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{\solbaselineskip}%
+    \IfBlankTF{#3}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#3}\hfil}}%
+    }%
+    #4
+  \end{tcolorbox}%
+}{}
+\newdimen\solbaselineskip
+\solbaselineskip=2.15zw
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{\solbaselineskip}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{\solbaselineskip}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+
+\begin{document}
+
+\lectureheader[14]{数学Ⅱ}{6}{微分法と積分法}{3}{積分法}{6-A}%
+  {導関数と不定積分}
+  {202,203}{導関数からもとの関数を求め, 不定積分で表そう}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-1.0zw}%
+\begin{reviewbox}{不等式の証明}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.45em, topsep=0.25em]
+    \item 両辺の差を $f(x)$ とおき, その\fitblankbf{\text{最小値}}を調べる.
+    \item 最小値が \fitblankbf{0} 以上なら,
+          定義域のすべての $x$ で不等式が成り立つ.
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{\stretch{1}}
+\topic{A}{導関数と不定積分}
+これまで関数の\fitblankbf{\text{導関数}}を求めることを学んできた.
+逆に, 導関数が与えられたとき, もとの関数を求めてみよう.
+
+\vspace{\stretch{1}}
+\begin{definitionbox}[def:primitive]{原始関数}
+  $x$ で微分すると $f(x)$ になる関数を,
+  $f(x)$ の\fitblankbf{\text{原始関数}}という.
+  \par\vspace{0.55em}
+  すなわち, $F'(x)=\fitblankbf{f(x)}$ のとき,
+  $F(x)$ は $f(x)$ の原始関数である.
+\end{definitionbox}
+
+\vspace{\stretch{1}}
+\noindent{\bfseries 例\,11}\quad
+$(x^{2})'=\fitblankbf{2x}$ であるから,
+$x^{2}$ は $2x$ の原始関数である.
+\par\vspace{0.45em}
+さらに, 次も成り立つ.
+\begin{solbox}{}
+  \soltext{%
+    $(x^{2}+3)'=2x$\\[0.55em]
+    $(x^{2}-5)'=2x$%
+  }
+  \par\vspace{0.5em}
+  よって, $\fitblankbf{x^{2}+3}$,\ $\fitblankbf{x^{2}-5}$ も
+  $2x$ の原始関数である.
+\end{solbox}
+
+\vspace{\stretch{0.6}}
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-0.6zw}%
+\begin{practiceprob}{23}
+  次の中から、$3x^{2}$ の原始関数であるものを選べ。
+  \par\vspace{0.25em}
+  ①\enspace $6x$\qquad
+  ②\enspace $x^{3}$\qquad
+  ③\enspace $x^{3}+2x$\qquad
+  ④\enspace $x^{3}-4$
+\end{practiceprob}
+\vspace{0.15em}
+\begin{solbox}{}
+  \soltext{%
+    ①\enspace $(6x)'=6$\\[0.5em]
+    ②\enspace $(x^{3})'=3x^{2}$\\[0.5em]
+    ③\enspace $(x^{3}+2x)'=3x^{2}+2$\\[0.5em]
+    ④\enspace $(x^{3}-4)'=3x^{2}$%
+  }
+  \par\vspace{0.55em}
+  $3x^{2}$ になるのは \fitblankbf{②と④} である.
+\end{solbox}
+
+\vspace{\stretch{1}}
+例11からわかるように, $2x$ の原始関数はいくつもある.
+\par
+違いは, $x$ を\mbox{含まない}\fitblankbf{\text{定数}}だけである.
+\par\vspace{0.45em}
+一般に, $f(x)$ の $1$ つの原始関数 $F(x)$ がわかれば,
+任意の\mbox{原始関数}は
+「$\bm{F(x)+} \textbf{定数}$」 の形に表される.
+
+\vspace{\stretch{1}}
+\begin{definitionbox}[def:indefinite]{不定積分}
+  この定数を\fitblankbf{\text{積分定数}}といい,
+  記号 \fitblankbf{C} で表す.
+  \par\vspace{0.45em}
+  $f(x)$ の\mbox{任意の原始関数}は $F(x)+C$ である.
+  \par\vspace{0.55em}
+  この表示を $f(x)$ の\fitblankbf{\text{不定積分}}といい,
+  次のように表す.
+  \par\vspace{0.25em}
+  \hspace*{1.2zw}$\displaystyle\int f(x)\,dx=\fitblankbf{F(x)+C}$
+  \par\vspace{0.15em}
+  \hspace*{1.2zw}ただし, $C$ は積分定数である.
+\end{definitionbox}
+
+\vspace{1em}
+\textbf{参考}\quad
+不定積分と原始関数を, 区別せず同じ意味で用いることもある.
+\par
+$\int$ は「積分」または「\textbf{インテグラル}」と読む.
+
+\vspace{\stretch{0.4}}
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-0.4zw}%
+$f(x)$ の不定積分を求めることを,
+$f(x)$ を\fitblankbf{\text{積分する}}という.
+\par\vspace{0.45em}
+積分することと微分することは, 互いに \textbf{逆の計算} である.
+
+\vspace{4zw}
+\begin{center}
+  $\displaystyle\int x^{2}\,dx \quad = \quad \dfrac{1}{3}x^{3}+C$
+\end{center}
+\vspace{4zw}
+
+\noindent{\bfseries 例\,12}\quad
+$(x)'=1$,\
+$\left(\dfrac{1}{2}x^{2}\right)'=x$,\
+$\left(\dfrac{1}{3}x^{3}\right)'=x^{2}$
+であるから
+\begin{solbox}{}
+  \soltext{%
+    $\displaystyle\int 1\,dx=x+C$\\[0.65em]
+    $\displaystyle\int x\,dx=\dfrac{1}{2}x^{2}+C$\\[0.65em]
+    $\displaystyle\int x^{2}\,dx=\dfrac{1}{3}x^{3}+C$%
+  }
+  \par\vspace{0.45em}
+  $C$ は積分定数である.
+\end{solbox}
+
+\vspace{1em}
+\textbf{注意}\quad
+$\displaystyle\int 1\,dx$ は, $1$ を省略して
+$\displaystyle\int dx$ と書くことがある.
+
+\vspace{\stretch{1}}
+一般に, 次の定理が成り立つ.
+ただし, $n$ は $0$ または正の整数である.
+
+\vspace{0.25em}
+\begin{theorembox}{関数 $x^{n}$ の不定積分}
+  \xdef\powerthm{\thetheorem}%
+  \par\vspace{0.2em}
+  \hspace*{1zw}$\displaystyle\int x^{n}\,dx
+    =\fitblankbf{\dfrac{1}{n+1}x^{n+1}+C}$
+  \par\vspace{1.5em}
+  \hspace*{1zw}$C$ は積分定数とする.
+\end{theorembox}
+
+\vspace{1em}
+\textbf{注意}\quad
+$\displaystyle\int x^{0}\,dx$ は
+$\displaystyle\int \textbf{1}\,dx$ のことである.
+
+\vspace{\stretch{0.5}}
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-0.4zw}%
+\begin{practiceprob}{24}
+  定理 \powerthm\ が成り立つことを、右辺の関数を $x$ で微分して確かめよ。
+  また、定理 \powerthm\ を用いて、不定積分 $\displaystyle\int x^{3}\,dx$ を求めよ。
+\end{practiceprob}
+\vspace{0.2em}
+\begin{solbox}{}
+  右辺を $x$ で微分する.
+  \par\vspace{0.4em}
+  \soltext{%
+    $\left(\dfrac{1}{n+1}x^{n+1}+C\right)'
+    =\dfrac{1}{n+1}\cdot(n+1)x^{n}
+    =x^{n}$%
+  }
+  \par\vspace{3em}
+  が成り立つから
+  \par\vspace{0.4em}
+  $\displaystyle\int x^{n}\,dx = \dfrac{1}{n+1}x^{n+1}+C$
+  \par\vspace{0.4em}
+  が成り立つ. また,
+  \par\vspace{2.5em}
+  \soltext{%
+    $\displaystyle\int x^{3}\,dx
+    =\dfrac{1}{4}x^{4}+C$%
+  }
+\end{solbox}
+
+\vspace{0.7em}
+今後, とくに断らなくても,
+$C$ は \textbf{積分定数} を表すものとする.
+
+\vspace{\stretch{1}}
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.5em, topsep=0.25em]
+    \item $F'(x)=f(x)$ のとき, $F(x)$ は $f(x)$ の\fitblankbf{\text{原始関数}}である.
+          任意の原始関数は $F(x)+\fitblankbf{C}$ と書ける.
+          \par\vspace{0.12em}
+    \item $\displaystyle\int f(x)\,dx=\fitblankbf{F(x)+C}$ を
+          \fitblankbf{\text{不定積分}}という.
+          積分と微分は互いに逆の計算である.
+          \par\vspace{0.12em}
+    \item $n$ が $0$ または正の整数のとき
+          \par\vspace{0.08em}
+          \hspace*{1zw}$\displaystyle\int x^{n}\,dx
+            =\fitblankbf{\dfrac{1}{n+1}x^{n+1}}+C$
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.4em}
+\nexttime{不定積分の性質を使って, 整式を積分してみよう}
+
+\end{document}
