@@ -1,0 +1,250 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 広げる
+\linespread{1.24}\selectfont
+% 積分記号が前後の行に食い込むときだけ, 少し間を空ける
+\setlength{\lineskip}{0.4em}
+\setlength{\lineskiplimit}{2pt}
+
+\begin{document}
+
+\lectureheader[16]{数学Ⅱ}{6}{微分法と積分法}{3}{積分法}{7-A}%
+  {定積分}
+  {206--208}{原始関数の差で定積分を表し, その値を求めよう}
+
+% 3-6-A の定義 6.3.1（原始関数）, 6.3.2（不定積分）の続き
+\setcounter{definition}{2}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.2zw}%
+\begin{reviewbox}{不定積分}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.16em, topsep=0.06em]
+    \item $F'(x)=f(x)$ のとき
+          \quad $\displaystyle\int f(x)\,dx=\fitblankbf{F(x)+C}$
+    \item $n$ が $0$ または正の整数のとき
+          \hspace*{0.4zw}$\displaystyle\int x^{n}\,dx
+            =\fitblankbf{\dfrac{1}{n+1}x^{n+1}+C}$
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{-0.35em}
+\topic{A}{定積分}
+関数 $f(x)=2x$ の原始関数はいくつもあって, $1$ つに定まらない.
+たとえば $F(3)-F(1)$ の値は, 選び方によらず $1$ つに定まる.
+\par\vspace{0.2em}
+任意の原始関数は $F(x)=\fitblankbf{x^{2}+C}$（$C$ は定数）の形である.
+\par\vspace{0.12em}
+\hspace*{1.5zw}$F(3)-F(1)=(3^{2}+C)-(1^{2}+C)=\fitblankbf{8}$
+\par\vspace{0.15em}
+となり, 定数 $C$ を\fitblankbf{\text{含まない}}値になる.
+\par\vspace{0.25em}
+一般に, $f(x)$ の原始関数の $1$ つを $F(x)$ とすると,
+$F(b)-F(a)$ は原始関数の選び方によらず $a$, $b$ だけで定まる.
+この値を $a$ から $b$ までの\fitblankbf{\text{定積分}}といい,
+\vspace{0.5em}
+$\displaystyle\int_{a}^{b} f(x)\,dx$ と書く.
+また, $F(b)-F(a)$ を $\bigl[F(x)\bigr]_{a}^{b}$ とも書く.
+
+\vspace{1em}
+\begin{definitionbox}[def:definite]{定積分}
+  $F'(x)=f(x)$ のとき
+  \par\vspace{0.35em}
+  \renewcommand{\fitblankpad}{2zw}%
+  \hspace*{0.6zw}$\displaystyle\int_{a}^{b} f(x)\,dx
+    =\fitblankbf{\left[F(x)\right]_{a}^{b}}
+    =\fitblankbf{F(b)-F(a)}$
+\end{definitionbox}
+
+\vspace{\stretch{1}}
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-0.6zw}%
+定積分 $\displaystyle\int_{a}^{b} f(x)\,dx$ において,
+$a$ を\fitblankbf{\text{下端}},\
+$b$ を\fitblankbf{\text{上端}}という.
+\par\vspace{0.2em}
+この定積分を求めることを,
+$f(x)$ を $a$ から $b$ まで\fitblankbf{\text{積分する}}という.
+\par\vspace{0.25em}
+\textbf{注意}\quad
+$a$ と $b$ の大小は, $a<b$,\ $a=b$,\ $a>b$ のいずれでもよい.
+\par\vspace{0.2em}
+\textbf{注意}\quad
+定積分では積分定数 $C$ は書かない.
+差をとると $C$ は消えるからである.
+\par\vspace{0.2em}
+\textbf{参考}\quad
+定積分は図形の面積に関係する. これはあとで学ぶ.
+
+\vspace{1em}
+\noindent{\bfseries 例\,15}\quad
+定積分 $\displaystyle\int_{1}^{2} x^{2}\,dx$ を求める.
+\vspace{0.05em}
+\begin{answerbox}{}[15]
+  $\left(\dfrac{x^{3}}{3}\right)'=x^{2}$ であるから\\[0.35em]
+  $\displaystyle\int_{1}^{2} x^{2}\,dx
+  =\left[\dfrac{x^{3}}{3}\right]_{1}^{2}
+  =\dfrac{2^{3}}{3}-\dfrac{1^{3}}{3}
+  =\dfrac{8-1}{3}=\dfrac{7}{3}$
+\end{answerbox}
+
+\vspace{0.5em}
+\begin{practiceprob}{28}
+  次の定積分を求めよ。
+  \begin{tasks}[label=(\arabic*), label-width=1.6zw, item-indent=2zw, after-item-skip=0.25em](3)
+    \task $\displaystyle\int_{1}^{3} x\,dx$
+    \task $\displaystyle\int_{-1}^{2} x^{2}\,dx$
+    \task $\displaystyle\int_{3}^{0} 2\,dx$
+  \end{tasks}
+\end{practiceprob}
+\vspace{-0.35em}
+\noindent
+\begin{minipage}[t]{0.32\linewidth}
+\begin{answerbox}{(1)}[17]
+  $\displaystyle\int_{1}^{3} x\,dx
+  =\left[\dfrac{x^{2}}{2}\right]_{1}^{3}$\\[0.25em]
+  $=\dfrac{3^{2}}{2}-\dfrac{1^{2}}{2}=4$
+\end{answerbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\begin{answerbox}{(2)}[17]
+  $\displaystyle\int_{-1}^{2} x^{2}\,dx
+  =\left[\dfrac{x^{3}}{3}\right]_{-1}^{2}$\\[0.25em]
+  $=\dfrac{8}{3}-\left(-\dfrac{1}{3}\right)$\\[0.15em]
+  $=3$
+\end{answerbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\begin{answerbox}{(3)}[17]
+  $\displaystyle\int_{}^{0} 2\,dx
+  =\bigl[2x\bigr]_{3}^{0}$\\[0.25em]
+  $=0-6=-6$
+\end{answerbox}
+\end{minipage}
+
+\vspace{\stretch{1}}
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-0.4zw}%
+\begin{exampleprob}{7}
+  次の定積分を求めよ。
+  \begin{tasks}[label=(\arabic*), label-width=1.6zw, item-indent=2zw, after-item-skip=0.3em](2)
+    \task $\displaystyle\int_{0}^{1}(-x^{2}+3x)\,dx$
+    \task $\displaystyle\int_{-1}^{2}(x+4)(x-2)\,dx$
+  \end{tasks}
+\end{exampleprob}
+\vspace{0.15em}
+\begin{answerbox}{(1)}[13]
+  $\displaystyle\int_{0}^{1}(-x^{2}+3x)\,dx
+  =\left[-\dfrac{x^{3}}{3}+\dfrac{3}{2}x^{2}\right]_{0}^{1}$\\[0.4em]
+  $=\left(-\dfrac{1^{3}}{3}+\dfrac{3}{2}\cdot 1^{2}\right)
+   -\left(-\dfrac{0^{3}}{3}+\dfrac{3}{2}\cdot 0^{2}\right)$\\[0.4em]
+  $=-\dfrac{1}{3}+\dfrac{3}{2}=\dfrac{7}{6}$
+\end{answerbox}
+
+\begin{answerbox}{(2)}[16]
+  $\displaystyle\int_{-1}^{2}(x+4)(x-2)\,dx
+  =\displaystyle\int_{-1}^{2}(x^{2}+2x-8)\,dx$\\[0.4em]
+  $=\left[\dfrac{x^{3}}{3}+x^{2}-8x\right]_{-1}^{2}$\\[0.45em]
+  $=\left(\dfrac{2^{3}}{3}+2^{2}-8\cdot 2\right)
+   -\left\{\dfrac{(-1)^{3}}{3}+(-1)^{2}-8\cdot(-1)\right\}$\\[0.45em]
+  $=\left(\dfrac{8}{3}+4-16\right)
+   -\left(-\dfrac{1}{3}+1+8\right)=-18$
+\end{answerbox}
+
+\vspace{0.35em}
+\noindent{\bfseries 例\,16}\quad
+変数が $x$ でない関数の定積分を求める.
+\par\vspace{0.2em}
+\hspace*{1.6zw}$\displaystyle\int_{0}^{1}(t^{2}-4t)\,dt$
+\vspace{0.1em}
+\begin{answerbox}{}[9]
+  $\displaystyle\int_{0}^{1}(t^{2}-4t)\,dt
+  =\left[\dfrac{t^{3}}{3}-2t^{2}\right]_{0}^{1}$\\[0.25em]
+  $=\left(\dfrac{1}{3}-2\right)-0=-\dfrac{5}{3}$
+\end{answerbox}
+
+\vspace{1em}
+\textbf{注意}\quad
+文字が違うだけの定積分の値は \textbf{等しい}.
+
+たとえば
+$\displaystyle\int_{0}^{1}(t^{2}-4t)\,dt
+=\displaystyle\int_{0}^{1}(x^{2}-4x)\,dx$
+である.
+
+\vspace{\stretch{1}}
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-0.4zw}%
+\begin{practiceprob}{29}
+  次の定積分を求めよ。
+  \begin{tasks}[label=(\arabic*), label-width=1.6zw, item-indent=2zw, after-item-skip=0.3em](2)
+    \task $\displaystyle\int_{0}^{2}(x^{2}+4x-5)\,dx$
+    \task $\displaystyle\int_{2}^{3}(x-2)(x-3)\,dx$
+  \end{tasks}
+\end{practiceprob}
+\vspace{-0.25em}
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+\begin{answerbox}{(1)}[13]
+  $\displaystyle\int_{0}^{2}(x^{2}+4x-5)\,dx$\\[0.25em]
+  $=\left[\dfrac{x^{3}}{3}+2x^{2}-5x\right]_{0}^{2}$\\[0.35em]
+  $=\dfrac{8}{3}+8-10=\dfrac{2}{3}$
+\end{answerbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\begin{answerbox}{(2)}[13]
+  $\displaystyle\int_{2}^{3}(x-2)(x-3)\,dx$\\[0.2em]
+  $=\displaystyle\int_{2}^{3}(x^{2}-5x+6)\,dx$\\[0.25em]
+  $=\left[\dfrac{x^{3}}{3}-\dfrac{5}{2}x^{2}+6x\right]_{2}^{3}$\\[0.35em]
+  $=\dfrac{9}{2}-\dfrac{14}{3}=-\dfrac{1}{6}$
+\end{answerbox}
+\end{minipage}
+
+\vspace{0.15em}
+\begin{practiceprob}{30}
+  次の定積分を求めよ。
+  \begin{tasks}[label=(\arabic*), label-width=1.6zw, item-indent=2zw, after-item-skip=0.25em](2)
+    \task $\displaystyle\int_{-1}^{2}(-3t^{2}+t+1)\,dt$
+    \task $\displaystyle\int_{-1}^{1}2(y+3)(y-2)\,dy$
+  \end{tasks}
+\end{practiceprob}
+\vspace{-0.35em}
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+\begin{answerbox}{(1)}[13]
+  $\displaystyle\int_{-1}^{2}(-3t^{2}+t+1)\,dt$\\[0.15em]
+  $=\left[-t^{3}+\dfrac{1}{2}t^{2}+t\right]_{-1}^{2}$\\[0.3em]
+  $=(-8+2+2)-\left(1+\dfrac{1}{2}-1\right)$\\[0.25em]
+  $=-4-\dfrac{1}{2}=-\dfrac{9}{2}$
+\end{answerbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\begin{answerbox}{(2)}[13]
+  $\displaystyle\int_{-1}^{1}2(y+3)(y-2)\,dy$\\[0.15em]
+  $=\displaystyle\int_{-1}^{1}(2y^{2}+2y-12)\,dy$\\[0.2em]
+  $=\left[\dfrac{2}{3}y^{3}+y^{2}-12y\right]_{-1}^{1}$\\[0.3em]
+  $=\left(\dfrac{2}{3}-11\right)-\dfrac{37}{3}=-\dfrac{68}{3}$
+\end{answerbox}
+\end{minipage}
+
+\vspace{0.15em}
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.28em, topsep=0.1em]
+    \item $F'(x)=f(x)$ のとき
+          \quad $\displaystyle\int_{a}^{b} f(x)\,dx
+            =\fitblankbf{F(b)-F(a)}$
+          \par\vspace{0.08em}
+          定積分をする際には, 積分定数 $C$ は\fitblankbf{\text{書かない}}.
+    \item $a$ を\fitblankbf{\text{下端}},\
+          $b$ を\fitblankbf{\text{上端}}という.
+    \item $d$ の後ろの文字は\fitblankbf{\text{積分する文字}}を表す.
+  \end{enumerate}
+\end{summarybox}
+\nexttime{定積分の性質を使って, 計算を工夫しよう}
+
+\end{document}
