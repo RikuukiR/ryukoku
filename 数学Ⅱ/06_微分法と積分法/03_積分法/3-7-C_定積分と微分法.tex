@@ -1,0 +1,183 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 広げる
+\linespread{1.24}\selectfont
+% 積分記号が前後の行に食い込むときだけ, 少し間を空ける
+\setlength{\lineskip}{0.75em}
+\setlength{\lineskiplimit}{2pt}
+
+\begin{document}
+
+\lectureheader[18]{数学Ⅱ}{6}{微分法と積分法}{3}{積分法}{7-C}%
+  {定積分と微分法}
+  {209,210}{定積分を上端で微分し, もとの関数との関係を調べよう}
+
+% 3-7-B の定理 6.3.4（定積分の性質）の続き
+\setcounter{theorem}{4}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.2zw}%
+\begin{reviewbox}{定積分}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.16em, topsep=0.06em]
+    \item $F'(x)=f(x)$ のとき
+          \par\vspace{0.06em}
+          \hspace*{1zw}$\displaystyle\int_{a}^{b}f(x)\,dx
+            =\fitblankbf{\bigl[F(x)\bigr]_{a}^{b}}
+            =\fitblankbf{F(b)-F(a)}$
+    \item $\displaystyle\int_{a}^{a}f(x)\,dx=\fitblankbf{0}$
+  \end{enumerate}
+\end{reviewbox}
+
+\topic{C}{定積分と微分法}
+$a$ を定数とするとき,
+定積分 $\displaystyle\int_{a}^{x}f(t)\,dt$ について考えよう.
+\par\vspace{0.35em}
+たとえば, 次の定積分を計算する.
+\par\vspace{0.15em}
+\begin{tcolorbox}[sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  before skip=0.3em, after skip=0.35em,
+  height=10zw]
+  \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  \setlength{\baselineskip}{2.1zw}\setlength{\leftskip}{2.4zw}%
+  \noindent
+  $\displaystyle\int_{2}^{x}(3t^{2}-1)\,dt$\\
+  \par\vspace{0.4em}
+    \ifshowanswer\color{blue}$=\bigl[t^{3}-t\bigr]_{2}^{x}\fi$
+  \par\vspace{0.4em}
+  \ifshowanswer
+    {\color{blue}$=(x^{3}-x)-(2^{3}-2)=x^{3}-x-6$}%
+  \fi
+\end{tcolorbox}
+\vspace{0.15em}
+より, $\displaystyle\int_{2}^{x}(3t^{2}-1)\,dt$ は
+$\bm{x}$ \textbf{の関数}である.
+\par\vspace{2em}
+この関数を $x$ で微分すると,
+\par\vspace{0.2em}
+\hspace*{1zw}$\dfrac{d}{dx}\displaystyle\int_{2}^{x}(3t^{2}-1)\,dt
+  =(x^{3}-x-6)'$
+  \par\vspace{3em}
+\hspace*{2.2zw}$=\fitblankbf{3x^{2}-1}$
+\par\vspace{0.5em}
+
+
+\vspace{\stretch{1}}
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-0.6zw}%
+$a$ は定数とする.
+関数 $f(t)$ に対して $F'(t)=f(t)$ のとき, 定積分
+\par\vspace{0.25em}
+\hspace*{1zw}$\displaystyle\int_{a}^{x}f(t)\,dt
+  =\bigl[F(t)\bigr]_{a}^{x}
+  =\fitblankbf{F(x)-F(a)}$
+\par\vspace{0.4em}
+は, $x$ の関数である.
+上端は $x$ で, 下端は定数 $a$ である.
+\par\vspace{0.4em}
+右辺の関数を $x$ で微分すると,
+\par\vspace{0.15em}
+\hspace*{1zw}$\{F(x)-F(a)\}'=F'(x)-(F(a))'$
+\par\vspace{0.35em}
+$F(a)$ は定数であるから,
+\quad $(F(a))'=\fitblankbf{0}$
+\par\vspace{0.35em}
+したがって,
+\par\vspace{0.15em}
+\hspace*{1zw}$\dfrac{d}{dx}\displaystyle\int_{a}^{x}f(t)\,dt
+  =F'(x)=\fitblankbf{f(x)}$
+\par\vspace{0.4em}
+となるから, 次のことが成り立つ.
+
+\vspace{0.15em}
+\begin{theorembox}{上端が $x$ の定積分}
+  $a$ を定数とするとき,
+  $x$ の関数 $\displaystyle\int_{a}^{x}f(t)\,dt$ の導関数は
+  \fitblankbf{f(x)} である.
+  \par\vspace{0.55em}
+  すなわち
+  \par\vspace{0.45em}
+  {\centering
+  $\dfrac{d}{dx}\displaystyle\int_{a}^{x}f(t)\,dt
+    =\fitblankbf{f(x)}$\par}
+\end{theorembox}
+
+\vspace{0.2em}
+\begin{practiceprob}{33}
+  $x$ の関数 $\displaystyle\int_{1}^{x}(3t^{2}-2t-1)\,dt$ の導関数を求めよ。
+\end{practiceprob}
+\vspace{0.5em}
+\begin{answerbox}{}[12]
+  定理より, 被積分関数の $t$ を $x$ にかえる.\\[0.3em]
+  $\dfrac{d}{dx}\displaystyle\int_{1}^{x}(3t^{2}-2t-1)\,dt
+  =3x^{2}-2x-1$
+\end{answerbox}
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-0.4zw}%
+\noindent{\bfseries 応用例題\,6}\quad
+次の等式を満たす関数 $f(x)$ と定数 $a$ の値を求めよ。
+\par\vspace{0.35em}
+{\centering
+$\displaystyle\int_{a}^{x}f(t)\,dt=x^{2}-3x+2$\par}
+\vspace{1em}
+\noindent\textbf{考え方}\quad
+等式の両辺の関数を \fitblankbf{x\text{ で微分する}}.\\
+また, 与えられた等式で $x=\fitblankbf{a}$ とおくと,
+左辺は $\displaystyle\int_{a}^{a}f(t)\,dt=\fitblankbf{0}$ となる.
+\vspace{1em}
+\begin{answerbox}{}[38]
+  等式の両辺の関数を $x$ で微分すると,\\[0.3em]
+  $f(x)=(x^{2}-3x+2)'=2x-3$\\[0.45em]
+  また, 与えられた等式で $x=a$ とおくと,\\[0.3em]
+  $\displaystyle\int_{a}^{a}f(t)\,dt=a^{2}-3a+2$\\[0.35em]
+  すなわち \quad $0=a^{2}-3a+2$\\[0.3em]
+  $(a-1)(a-2)=0$\\[0.3em]
+  これを解いて \quad $a=1,\ 2$\\[0.4em]
+  したがって \quad $f(x)=2x-3$,\quad $a=1,\ 2$
+\end{answerbox}
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-0.6zw}%
+\begin{practiceprob}{34}
+  次の等式を満たす関数 $f(x)$ と定数 $a$ の値を求めよ。
+  \par\vspace{0.5em}
+  {\centering
+  $\displaystyle\int_{a}^{x}f(t)\,dt=x^{2}-x-2$\par}
+\end{practiceprob}
+\begin{answerbox}{}[27]
+  等式の両辺の関数を $x$ で微分すると,\\[0.3em]
+  $f(x)=(x^{2}-x-2)'=2x-1$\\[0.45em]
+  また, 与えられた等式で $x=a$ とおくと,\\[0.3em]
+  $\displaystyle\int_{a}^{a}f(t)\,dt=a^{2}-a-2$\\[0.35em]
+  すなわち \quad $0=a^{2}-a-2$\\[0.3em]
+  $(a+1)(a-2)=0$\\[0.3em]
+  これを解いて \quad $a=-1,\ 2$\\[0.4em]
+  したがって \quad $f(x)=2x-1$,\quad $a=-1,\ 2$
+\end{answerbox}
+
+\vfill
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.28em, topsep=0.1em]
+    \item 上端が $x$, 下端が定数の定積分は,
+          $x$ の\fitblankbf{\text{関数}}である.
+    \item それを $x$ で微分すると \fitblankbf{f(x)} になる.
+          $t$ を $x$ にかえる.
+          \par\vspace{0.08em}
+          \hspace*{1zw}$\dfrac{d}{dx}\displaystyle\int_{a}^{x}f(t)\,dt
+            =\fitblankbf{f(x)}$
+          \par\vspace{0.04em}
+    \item $f(x)$ は両辺を\fitblankbf{\text{微分}}して求める.
+          \par\vspace{0.04em}
+          $a$ は $x=\fitblankbf{a}$ とおき,
+          左辺が \fitblankbf{0} になることから求める.
+  \end{enumerate}
+\end{summarybox}
+\nexttime{定積分を使って, 曲線と $x$ 軸で囲まれた図形の面積を求めよう}
+
+\end{document}
