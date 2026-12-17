@@ -1,0 +1,200 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 広げる
+\linespread{1.24}\selectfont
+% 積分記号が前後の行に食い込むときだけ, 少し間を空ける
+\setlength{\lineskip}{0.4em}
+\setlength{\lineskiplimit}{2pt}
+
+\begin{document}
+
+\lectureheader[17]{数学Ⅱ}{6}{微分法と積分法}{3}{積分法}{7-B}%
+  {定積分の性質}
+  {208,209}{定積分の性質を使って, 計算を工夫しよう}
+
+% 3-6-B の定理 6.3.2（定数倍および和・差の不定積分）の続き
+\setcounter{theorem}{2}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-2.2zw}%
+\begin{reviewbox}{定積分}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.12em, topsep=0.02em]
+    \item $F'(x)=f(x)$ のとき
+          \par\vspace{0.06em}
+          \hspace*{1zw}$\displaystyle\int_{a}^{b}f(x)\,dx
+            =\fitblankbf{\left[F(x)\right]_{a}^{b}}
+            =\fitblankbf{F(b)-F(a)}$
+    \item $a$ を\fitblankbf{\text{下端}},\
+          $b$ を\fitblankbf{\text{上端}}という.
+          積分定数 $C$ は\fitblankbf{\text{書かない}}.
+  \end{enumerate}
+\end{reviewbox}
+
+\topic{B}{定積分の性質}
+\vspace{-0.35em}
+関数の \textbf{定数倍} および \textbf{和}, \textbf{差} の
+定積分について調べよう.
+\par\vspace{0.12em}
+$F'(x)=f(x)$,\ $G'(x)=g(x)$ とすると,
+\par\vspace{0.1em}
+\hspace*{1zw}$\displaystyle\int_{a}^{b}\{f(x)+g(x)\}\,dx
+  =\bigl[F(x)+G(x)\bigr]_{a}^{b}$
+\par\vspace{0.04em}
+\hspace*{2.2zw}$=\{F(b)+G(b)\}-\{F(a)+G(a)\}
+  =\{F(b)-F(a)\}+\{G(b)-G(a)\}$
+\par\vspace{0.06em}
+\hspace*{2.2zw}$=\bm{\displaystyle\int_{a}^{b}f(x)\,dx}
+  +\bm{\displaystyle\int_{a}^{b}g(x)\,dx}$
+\par\vspace{0.5em}
+となる. 同様にして, 下の 1 と 3 も得られる.
+\par\vspace{0.15em}
+\begin{theorembox}{関数の定数倍および和, 差の定積分}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.6zw, itemsep=0.35em, topsep=0.15em]
+    \item $\displaystyle\int_{a}^{b}kf(x)\,dx
+            =\fitblankbf{k\displaystyle\int_{a}^{b}f(x)\,dx}$
+          \quad（$k$ は定数）
+    \item $\displaystyle\int_{a}^{b}\{f(x)+g(x)\}\,dx
+            =\fitblankbf{\displaystyle\int_{a}^{b}f(x)\,dx
+              +\displaystyle\int_{a}^{b}g(x)\,dx}$
+    \item $\displaystyle\int_{a}^{b}\{f(x)-g(x)\}\,dx
+            =\fitblankbf{\displaystyle\int_{a}^{b}f(x)\,dx
+              -\displaystyle\int_{a}^{b}g(x)\,dx}$
+  \end{enumerate}
+\end{theorembox}
+
+\vspace{\stretch{1}}
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-0.6zw}%
+\noindent{\bfseries 例\,17}\quad
+次の定積分を求める.
+\par\vspace{0.15em}
+\hspace*{1.6zw}$\displaystyle\int_{1}^{2}(x^{2}+3x)\,dx
+  +\int_{1}^{2}(x^{2}-3x)\,dx$
+\par\vspace{0.5em}
+
+\begin{answerbox}{}[20]
+  $\displaystyle\int_{1}^{2}(x^{2}+3x)\,dx
+  +\int_{1}^{2}(x^{2}-3x)\,dx$\\[0.4em]
+  $=\displaystyle\int_{1}^{2}\{(x^{2}+3x)+(x^{2}-3x)\}\,dx$\\[0.4em]
+  $=\displaystyle\int_{1}^{2}2x^{2}\,dx
+  =2\left[\dfrac{x^{3}}{3}\right]_{1}^{2}$\\[0.45em]
+  $=\dfrac{2(2^{3}-1^{3})}{3}=\dfrac{14}{3}$
+\end{answerbox}
+
+\vspace{1em}
+\begin{practiceprob}{31}
+  次の定積分を求めよ。
+  \par\vspace{0.25em}
+  \hspace*{1.6zw}$\displaystyle\int_{-1}^{1}(x+2)^{2}\,dx
+    -\int_{-1}^{1}(x-2)^{2}\,dx$
+\end{practiceprob}
+
+\par\vspace{0.5em}
+\begin{answerbox}{}[23]
+  $\displaystyle\int_{-1}^{1}(x+2)^{2}\,dx
+  -\int_{-1}^{1}(x-2)^{2}\,dx$\\[0.35em]
+  $=\displaystyle\int_{-1}^{1}\{(x+2)^{2}-(x-2)^{2}\}\,dx$\\[0.35em]
+  $=\displaystyle\int_{-1}^{1}\{(x^{2}+4x+4)-(x^{2}-4x+4)\}\,dx$\\[0.35em]
+  $=\displaystyle\int_{-1}^{1}8x\,dx
+  =\bigl[4x^{2}\bigr]_{-1}^{1}$\\[0.4em]
+  $=4-4=0$
+\end{answerbox}
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-0.4zw}%
+定積分の上端, 下端について, 次の性質が成り立つ.
+\begin{theorembox}{定積分の性質}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.6zw, itemsep=0.4em, topsep=0.2em]
+    \item $\displaystyle\int_{a}^{a}f(x)\,dx=\fitblankbf{0}$
+    \item $\displaystyle\int_{a}^{b}f(x)\,dx
+            =\fitblankbf{-\displaystyle\int_{b}^{a}f(x)\,dx}$
+    \item $\displaystyle\int_{a}^{b}f(x)\,dx
+            =\fitblankbf{\displaystyle\int_{a}^{c}f(x)\,dx
+              +\displaystyle\int_{c}^{b}f(x)\,dx}$
+  \end{enumerate}
+\end{theorembox}
+
+\textbf{注意}\quad
+性質 3 は, $a$, $b$, $c$ の大小に関係なく成り立つ.
+
+\vspace{0.25em}
+\begin{answerproof}[3 の証明]
+  $F'(x)=f(x)$ とする.\\[0.3em]
+  $\displaystyle\int_{a}^{c}f(x)\,dx+\int_{c}^{b}f(x)\,dx$ \quad
+  $=\bigl[F(x)\bigr]_{a}^{c}+\bigl[F(x)\bigr]_{c}^{b}$\\[0.3em]
+  $=\fitblankbf{\{F(c)-F(a)\}+\{F(b)-F(c)\}}$\\[0.35em]
+  $=\fitblankbf{F(b)-F(a)}$\\[0.25em]
+  $=\displaystyle\int_{a}^{b}f(x)\,dx$
+\end{answerproof}
+
+性質 1, 2 も, 同様にして証明できる.
+
+\noindent{\bfseries 例\,18}\quad
+次の定積分を求める.
+\par\vspace{0.2em}
+{\centering
+$\displaystyle\int_{0}^{1}(x^{2}-x)\,dx
+  +\int_{1}^{2}(x^{2}-x)\,dx$\par}
+\vspace{\stretch{1}}
+
+\begin{answerbox}{}[11]
+  $\displaystyle\int_{0}^{1}(x^{2}-x)\,dx
+  +\int_{1}^{2}(x^{2}-x)\,dx$\\[0.2em]
+  $=\displaystyle\int_{0}^{2}(x^{2}-x)\,dx
+  =\left[\dfrac{x^{3}}{3}-\dfrac{x^{2}}{2}\right]_{0}^{2}$\\[0.22em]
+  $=\dfrac{8}{3}-2=\dfrac{2}{3}$
+\end{answerbox}
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-0.6zw}%
+
+% \par\vspace{0.45em}
+% \hspace*{1.2zw}性質 1 は
+% $\displaystyle\int_{a}^{a}f(x)\,dx
+% =\bigl[F(x)\bigr]_{a}^{a}
+% =\fitblankbf{F(a)-F(a)}
+% =\fitblankbf{0}$
+% \par\vspace{0.55em}
+% \hspace*{1.2zw}性質 2 は
+% $F(b)-F(a)=\fitblankbf{-\{F(a)-F(b)\}}$
+% であるから成り立つ.
+
+\begin{practiceprob}{32}
+  次の定積分を求めよ。
+  \begin{tasks}[label=(\arabic*), label-width=1.6zw, item-indent=2zw, after-item-skip=0.2em](1)
+    \task $\displaystyle\int_{1}^{2}(3x^{2}-4x)\,dx
+            +\displaystyle\int_{2}^{3}(3x^{2}-4x)\,dx$
+    \task \ $\displaystyle\int_{0}^{3}(x^{2}+2x)\,dx
+            -\displaystyle\int_{1}^{3}(x^{2}+2x)\,dx$
+  \end{tasks}
+\end{practiceprob}
+\begin{answerbox}{(1)}[13]
+  $\displaystyle\int_{1}^{3}(3x^{2}-4x)\,dx$\\[0.16em]
+  $=\bigl[x^{3}-2x^{2}\bigr]_{1}^{3}$\\[0.14em]
+  $=(27-18)-(1-2)=10$
+\end{answerbox}
+\begin{answerbox}{(2)}[17]
+  $\displaystyle\int_{0}^{3}(x^{2}+2x)\,dx + \displaystyle\int_{3}^{1}(x^{2}+2x)\,dx$\\[0.2em]
+  $=\displaystyle\int_{0}^{1}(x^{2}+2x)\,dx$\\[0.2em]
+  $=\left[\dfrac{x^{3}}{3}+x^{2}\right]_{0}^{1}$\\[0.18em]
+  $=\dfrac{1}{3}+1=\dfrac{4}{3}$
+\end{answerbox}
+
+\vfill
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.22em, topsep=0.06em]
+    \item 定数倍は積分の\fitblankbf{\text{前}}に出す.
+          和と差は\fitblankbf{\text{分けて}}積分できる.
+    \item 上端と下端が等しい定積分は\fitblankbf{0}.
+          \par\vspace{0.04em}
+          上端と下端を入れ替えると, 符号が\fitblankbf{\text{逆}}になる.
+    \item 区間は途中の点で\fitblankbf{\text{つなげられる}}. $a$, $b$, $c$ の大小は\fitblankbf{\text{関係ない}}.
+  \end{enumerate}
+\end{summarybox}
+\nexttime{定積分を上端で微分し, もとの関数との関係を調べよう}
+
+\end{document}
