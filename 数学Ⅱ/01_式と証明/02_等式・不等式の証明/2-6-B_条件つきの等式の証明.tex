@@ -1,0 +1,229 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 広げる
+\linespread{1.24}\selectfont
+
+% 緑の解答欄. 計算は青字（生徒用は空白）. 結論の空欄は \fitblankbf
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=8pt, right=8pt, top=7pt, bottom=7pt,
+  before skip=0.55em, after skip=0.4em}}
+\NewDocumentEnvironment{solbox}{s O{} m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt, #2]}%
+                  {\begin{tcolorbox}[solboxbase, #2]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{\solbaselineskip}%
+    \IfBlankTF{#3}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#3}\hfil}}%
+    }%
+    #4
+  \end{tcolorbox}%
+}{}
+\newdimen\solbaselineskip
+\solbaselineskip=2.15zw
+\newcommand{\soltext}[1]{%
+  \ifshowanswer
+    {\color{blue}\setlength{\baselineskip}{\solbaselineskip}#1}%
+  \else
+    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+      \raggedright\setlength{\baselineskip}{\solbaselineskip}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
+    \end{minipage}}%
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+
+\begin{document}
+
+\lectureheader[2]{数学Ⅱ}{1}{式と証明}{2}{等式・不等式の証明}{6-B}%
+  {条件つきの等式の証明}
+  {26}{条件を使って文字を消去し, 等式を証明しよう}
+
+% 2-6-A の Technique 1.2.1 の続き
+\setcounter{technique}{1}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-1.0zw}%
+\begin{reviewbox}{恒等式の証明}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.22em, topsep=0.08em]
+    \item 文字にどのような値を代入しても成り立つ等式を
+          \fitblankbf{\text{恒等式}}という.
+    \item 恒等式 $A=B$ の証明には, たとえば次の方法がある.
+          \par\vspace{0.08em}
+          $A$ か $B$ の一方を変形して他方を導く.
+          \par\vspace{0.04em}
+          $A$ と $B$ の両方を変形して\fitblankbf{\text{同じ式}}を導く.
+          \par\vspace{0.04em}
+          $A-B$ を変形して \fitblankbf{0} になることを示す.
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{0.15em}
+ある条件のもとで成り立つ等式を証明してみよう.
+
+\vspace{0.2em}
+\topic{B}{条件つきの等式の証明}
+条件つきの等式では, 条件式を使って
+\fitblankbf{\text{1つの文字}}をほかの文字で表し,
+証明する等式に\fitblankbf{\text{代入}}する.
+
+\vspace{0.25em}
+\begin{techniquebox}{条件つきの等式の証明}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.32em, topsep=0.14em]
+    \item 条件式から, \fitblankbf{\text{1つの文字}}を
+          ほかの文字で表す.
+    \item それを, 証明する等式に\fitblankbf{\text{代入}}する.
+    \item 代入したあとは, 恒等式の証明と
+          \fitblankbf{\text{同じ方法}}で示す.
+  \end{enumerate}
+\end{techniquebox}
+
+\vspace{0.35em}
+代入したあとの等式は, 前時の 1, 2, 3 のどの方法でも証明できる.
+\par\vspace{0.16em}
+証明では, 「証明」と書き, 最後に $\square$ を付ける.
+
+\vspace{\stretch{0.5}}
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-0.6zw}%
+\begin{exampleprob}{8}
+  $a+b=c$ のとき, 次の等式を証明せよ。
+  \par\vspace{0.18em}
+  \hspace*{1.5zw}$b^{2}+c^{2}=a^{2}+2bc$
+\end{exampleprob}
+
+\vspace{0.15em}
+\textbf{考え方}\quad
+$c=\fitblankbf{a+b}$ であるから,
+$c$ を $a+b$ におき換えた等式を証明する.
+
+\vspace{0.2em}
+\noindent\textbf{証明}
+
+\begin{solbox}{}
+  \soltext{%
+    $c=a+b$ であるから\\[0.42em]
+    左辺$-$右辺
+    $=b^{2}+c^{2}-(a^{2}+2bc)$\\[0.42em]
+    $=b^{2}+(a+b)^{2}-a^{2}-2b(a+b)$\\[0.42em]
+    $=b^{2}+a^{2}+2ab+b^{2}-a^{2}-2ab-2b^{2}$\\[0.42em]
+    $=0$\\[0.42em]
+    よって\quad
+    $b^{2}+c^{2}=a^{2}+2bc$
+  }
+  \par\noindent\hfill$\square$
+\end{solbox}
+
+\vspace{0.4em}
+\textbf{補足}\quad
+例題8 は, 25 ページの\fitblankbf{3} の方法で証明している.
+\par\vspace{0.16em}
+1 または 2 の方法でも証明できる.
+\par\vspace{0.16em}
+たとえば 2 の方法では, 左辺と右辺をそれぞれ変形して
+同じ式を導けばよい.
+
+\vspace{\stretch{0.5}}
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-0.4zw}%
+\begin{practiceprob}{23}
+  $a+b=c$ のとき, 次の等式を証明せよ。
+  \par\vspace{0.16em}
+  \hspace*{1.5zw}$a^{2}+bc=b^{2}+ca$
+\end{practiceprob}
+
+\vspace{0.08em}
+\noindent\textbf{証明}
+
+\begin{solbox}{}
+  \soltext{%
+    $c=a+b$ であるから\\[0.38em]
+    左辺$-$右辺
+    $=a^{2}+bc-(b^{2}+ca)$\\[0.38em]
+    $=a^{2}+b(a+b)-b^{2}-a(a+b)$\\[0.38em]
+    $=a^{2}+ab+b^{2}-b^{2}-a^{2}-ab$\\[0.38em]
+    $=0$\\[0.38em]
+    よって\quad
+    $a^{2}+bc=b^{2}+ca$
+  }
+  \par\noindent\hfill$\square$
+\end{solbox}
+
+\vspace{0.28em}
+練習23 も, $c=a+b$ を代入して証明する.
+\par\vspace{0.12em}
+左辺と右辺をそれぞれ変形して,
+同じ式を導いてもよい.
+
+\vspace{0.55em}
+\begin{practiceprob}{24}
+  $a+b+c=0$ のとき, 次の等式を証明せよ。
+  \par\vspace{0.14em}
+  (1)\enspace $a^{2}+ca=b^{2}+bc$
+\end{practiceprob}
+
+\vspace{0.06em}
+\noindent\textbf{証明}
+
+\begin{solbox}{(1)}
+  \soltext{%
+    $a+b+c=0$ より $c=-(a+b)$\\[0.38em]
+    左辺$=a^{2}+ca=a^{2}+a\{-(a+b)\}=-ab$\\[0.38em]
+    右辺$=b^{2}+bc=b^{2}+b\{-(a+b)\}=-ab$\\[0.38em]
+    左辺と右辺が同じ式になるから\\[0.28em]
+    $a^{2}+ca=b^{2}+bc$
+  }
+  \par\noindent\hfill$\square$
+\end{solbox}
+
+\vspace{\stretch{0.4}}
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-0.4zw}%
+\begin{practiceprob}{24}
+  (2)\enspace $ab(a+b)+bc(b+c)+ca(c+a)+3abc=0$
+\end{practiceprob}
+
+\vspace{0.08em}
+\noindent\textbf{証明}
+
+\begin{solbox}{(2)}
+  \soltext{%
+    $a+b+c=0$ より\\[0.38em]
+    $a+b=-c$,\quad $b+c=-a$,\quad $c+a=-b$\\[0.38em]
+    左辺$=ab(a+b)+bc(b+c)+ca(c+a)+3abc$\\[0.38em]
+    $=ab(-c)+bc(-a)+ca(-b)+3abc$\\[0.38em]
+    $=-abc-abc-abc+3abc=0$\\[0.38em]
+    よって\quad
+    $ab(a+b)+bc(b+c)+ca(c+a)+3abc=0$
+  }
+  \par\noindent\hfill$\square$
+\end{solbox}
+
+\vspace{0.28em}
+(1) は\fitblankbf{2} の方法,
+(2) は\fitblankbf{1} の方法で証明している.
+\par\vspace{0.1em}
+(2) は, $c=-(a+b)$ を代入して展開してもよい.
+
+\vspace{\stretch{0.6}}
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.28em, topsep=0.12em]
+    \item 条件つきの等式では, 条件式から
+          \fitblankbf{\text{1つの文字}}をほかの文字で表す.
+    \item それを証明する等式に\fitblankbf{\text{代入}}し,
+          恒等式の証明と同じ方法で示す.
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.3em}
+\nexttime{分数式を含む等式を証明してみよう}
+
+\end{document}
