@@ -24,13 +24,16 @@
 \newdimen\solbaselineskip
 \solbaselineskip=2.15zw
 \newcommand{\soltext}[1]{%
+  % 教員用と生徒用で同じ箱に組み, 生徒用だけ中身を見えなくする
+  \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+    \raggedright\setlength{\baselineskip}{\solbaselineskip}%
+    \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \leavevmode\color{blue}%
+    #1%
+  \end{minipage}}%
   \ifshowanswer
-    {\color{blue}\setlength{\baselineskip}{\solbaselineskip}#1}%
+    \usebox{\solsavebox}%
   \else
-    \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
-      \raggedright\setlength{\baselineskip}{\solbaselineskip}%
-      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}#1%
-    \end{minipage}}%
     \phantom{\usebox{\solsavebox}}%
   \fi
 }

@@ -1,0 +1,249 @@
+\documentclass[14pt,dvipdfmx]{jsarticle}
+\input{lecture-preamble.tex}
+% 講義共通の 1.15 だと行が詰まるので, 広げる
+\linespread{1.24}\selectfont
+
+% 緑の解答欄. 計算は青字（生徒用は空白）. 結論の空欄は \fitblankbf
+\newsavebox{\solsavebox}
+\tcbset{solboxbase/.style={sharp corners,
+  colback=green!4!white, colframe=green!55!black!70, boxrule=0.8pt,
+  left=8pt, right=8pt, top=7pt, bottom=7pt,
+  before skip=0.55em, after skip=0.4em}}
+\NewDocumentEnvironment{solbox}{s O{} m +b}{%
+  \IfBooleanTF{#1}{\begin{tcolorbox}[solboxbase, breakable, pad at break=2pt, #2]}%
+                  {\begin{tcolorbox}[solboxbase, #2]}%
+    \raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\baselineskip}{\solbaselineskip}%
+    \IfBlankTF{#3}{\setlength{\leftskip}{0pt}}{%
+      \setlength{\leftskip}{2.4zw}%
+      \noindent\llap{\hbox to 2.4zw{\textbf{#3}\hfil}}%
+    }%
+    #4
+  \end{tcolorbox}%
+}{}
+\newdimen\solbaselineskip
+\solbaselineskip=2.15zw
+\newcommand{\soltext}[1]{%
+  % 教員用と生徒用で同じ箱に組み, 生徒用だけ中身を見えなくする
+  \sbox{\solsavebox}{\begin{minipage}[t]{\dimexpr\linewidth-\leftskip\relax}%
+    \raggedright\setlength{\baselineskip}{\solbaselineskip}%
+    \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \leavevmode\color{blue}%
+    #1%
+  \end{minipage}}%
+  \ifshowanswer
+    \usebox{\solsavebox}%
+  \else
+    \phantom{\usebox{\solsavebox}}%
+  \fi
+}
+
+\begin{document}
+
+\lectureheader[3]{数学Ⅱ}{1}{式と証明}{2}{等式・不等式の証明}{6-B}%
+  {条件つきの等式の証明 続き}
+  {27}{分数式の条件を使って, 等式を証明しよう}
+
+% 2-6-B の Technique 1.2.2 の続き
+\setcounter{technique}{2}
+
+% ============ 1ページ目（表・左） ============
+\vspace{-1.0zw}%
+\begin{reviewbox}{条件つきの等式の証明}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.22em, topsep=0.08em]
+    \item 条件つきの等式では, 条件式から
+          \fitblankbf{\text{1つの文字}}をほかの文字で表す.
+    \item それを証明する等式に\fitblankbf{\text{代入}}し,
+          恒等式の証明と同じ方法で示す.
+  \end{enumerate}
+\end{reviewbox}
+
+\vspace{0.2em}
+次に, 分数式を含む等式について考えてみよう.
+
+\vspace{0.25em}
+\begin{techniquebox}{分数式を含む条件}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.32em, topsep=0.14em]
+    \item 条件の分数式から,
+          \fitblankbf{$a$} と \fitblankbf{$c$} を
+          ほかの文字で表す.
+    \item 比の値が等しいときは, その値を
+          \fitblankbf{$k$}とおく.
+    \item 表した式を, 求める式や証明する等式に
+          \fitblankbf{\text{代入}}する.
+  \end{enumerate}
+\end{techniquebox}
+
+\vspace{0.3em}
+\begin{exampleprob}{11}
+  $\dfrac{a}{b}=\dfrac{c}{d}=2$ のとき,
+  $\dfrac{a+c}{b+d}$ の値を求めよ。
+\end{exampleprob}
+
+\vspace{0.12em}
+\textbf{考え方}\quad
+$\dfrac{a}{b}=2$,\ $\dfrac{c}{d}=2$ より,
+$a=\fitblankbf{2b}$,\ $c=\fitblankbf{2d}$ である.
+
+\vspace{0.15em}
+\begin{solbox}{}
+  \soltext{%
+    $\dfrac{a}{b}=\dfrac{c}{d}=2$ より,
+    $a=2b$,\ $c=2d$ であるから\\[0.42em]
+    $\dfrac{a+c}{b+d}
+      =\dfrac{2b+2d}{b+d}
+      =\dfrac{2(b+d)}{b+d}
+      =2$
+    \par\vspace{3.2em}
+  }
+\end{solbox}
+
+\vspace{\stretch{0.4}}
+\nextpage
+
+% ============ 2ページ目（表・右） ============
+\vspace{-0.6zw}%
+\begin{practiceprob}{25}
+  $\dfrac{a}{b}=\dfrac{c}{d}=3$ のとき,
+  $\dfrac{a-c}{b-d}$ の値を求めよ。
+\end{practiceprob}
+
+\vspace{0.12em}
+\begin{solbox}{}
+  \soltext{%
+    $\dfrac{a}{b}=\dfrac{c}{d}=3$ より,
+    $a=3b$,\ $c=3d$ であるから\\[0.42em]
+    $\dfrac{a-c}{b-d}
+      =\dfrac{3b-3d}{b-d}
+      =\dfrac{3(b-d)}{b-d}
+      =3$
+    \par\vspace{4.5em}
+  }
+\end{solbox}
+
+\vspace{0.35em}
+練習25 も, 例題11 と同じように,
+条件から $a$ と $c$ を表して代入する.
+
+\vspace{0.55em}
+\noindent{\bfseries 応用例題\,3}\quad
+$\dfrac{a}{b}=\dfrac{c}{d}$ のとき, 次の等式を証明せよ。
+\par\vspace{0.18em}
+\hspace*{1.5zw}$\dfrac{a+c}{b+d}=\dfrac{a-c}{b-d}$
+
+\vspace{0.18em}
+\textbf{考え方}\quad
+$\dfrac{a}{b}=\dfrac{c}{d}=k$ とおくと,
+$a=\fitblankbf{bk}$,\ $c=\fitblankbf{dk}$ となる.
+\par\vspace{0.08em}
+これらを左辺と右辺にそれぞれ代入してみる.
+
+\vspace{0.12em}
+\noindent\textbf{証明}
+
+\begin{solbox}{}
+  \soltext{%
+    $\dfrac{a}{b}=\dfrac{c}{d}=k$ とおくと\\[0.32em]
+    $a=bk$,\ $c=dk$\\[0.38em]
+    よって\quad
+    左辺$=\dfrac{a+c}{b+d}
+      =\dfrac{bk+dk}{b+d}
+      =\dfrac{k(b+d)}{b+d}
+      =k$\\[0.42em]
+    右辺$=\dfrac{a-c}{b-d}
+      =\dfrac{bk-dk}{b-d}
+      =\dfrac{k(b-d)}{b-d}
+      =k$\\[0.38em]
+    したがって\quad
+    $\dfrac{a+c}{b+d}=\dfrac{a-c}{b-d}$
+  }
+  \par\noindent\hfill$\square$
+\end{solbox}
+
+\vspace{\stretch{0.4}}
+\nextpage
+
+% ============ 3ページ目（裏・左） ============
+\vspace{-0.4zw}%
+\begin{practiceprob}{26}
+  $\dfrac{a}{b}=\dfrac{c}{d}$ のとき, 次の等式を証明せよ。
+  \par\vspace{0.16em}
+  (1)\enspace $\dfrac{a+c}{b+d}=\dfrac{2a-3c}{2b-3d}$
+\end{practiceprob}
+
+\vspace{0.08em}
+\noindent\textbf{証明}
+
+\begin{solbox}{(1)}
+  \soltext{%
+    $\dfrac{a}{b}=\dfrac{c}{d}=k$ とおくと\\[0.32em]
+    $a=bk$,\ $c=dk$\\[0.38em]
+    左辺$=\dfrac{a+c}{b+d}
+      =\dfrac{bk+dk}{b+d}
+      =\dfrac{k(b+d)}{b+d}
+      =k$\\[0.42em]
+    右辺$=\dfrac{2a-3c}{2b-3d}
+      =\dfrac{2bk-3dk}{2b-3d}
+      =\dfrac{k(2b-3d)}{2b-3d}
+      =k$\\[0.38em]
+    したがって\quad
+    $\dfrac{a+c}{b+d}=\dfrac{2a-3c}{2b-3d}$
+    \par\vspace{8.5em}
+  }
+  \par\noindent\hfill$\square$
+\end{solbox}
+
+\vspace{0.3em}
+(1) も, 応用例題3 と同じように
+$\dfrac{a}{b}=\dfrac{c}{d}=k$ とおいて証明する.
+
+\vspace{\stretch{0.4}}
+\nextpage
+
+% ============ 4ページ目（裏・右） ============
+\vspace{-0.4zw}%
+\begin{practiceprob}{26}
+  (2)\enspace $\dfrac{a^{2}+c^{2}}{b^{2}+d^{2}}=\dfrac{a^{2}}{b^{2}}$
+\end{practiceprob}
+
+\vspace{0.08em}
+\noindent\textbf{証明}
+
+\begin{solbox}{(2)}
+  \soltext{%
+    $\dfrac{a}{b}=\dfrac{c}{d}=k$ とおくと\\[0.32em]
+    $a=bk$,\ $c=dk$\\[0.38em]
+    左辺$=\dfrac{a^{2}+c^{2}}{b^{2}+d^{2}}
+      =\dfrac{b^{2}k^{2}+d^{2}k^{2}}{b^{2}+d^{2}}
+      =\dfrac{k^{2}(b^{2}+d^{2})}{b^{2}+d^{2}}
+      =k^{2}$\\[0.42em]
+    右辺$=\dfrac{a^{2}}{b^{2}}
+      =\dfrac{b^{2}k^{2}}{b^{2}}
+      =k^{2}$\\[0.38em]
+    したがって\quad
+    $\dfrac{a^{2}+c^{2}}{b^{2}+d^{2}}=\dfrac{a^{2}}{b^{2}}$
+    \par\vspace{4.5em}
+  }
+  \par\noindent\hfill$\square$
+\end{solbox}
+
+\vspace{0.28em}
+(2) は, 左辺と右辺をそれぞれ変形して
+同じ式を導いている.
+
+\vspace{\stretch{0.6}}
+\begin{summarybox}
+  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.28em, topsep=0.12em]
+    \item 分数式を含む条件では, 条件から
+          \fitblankbf{$a$} と \fitblankbf{$c$} を
+          ほかの文字で表す.
+    \item $\dfrac{a}{b}=\dfrac{c}{d}$ のときは,
+          その値を \fitblankbf{$k$} とおき,
+          $a=bk$,\ $c=dk$ を代入する.
+  \end{enumerate}
+\end{summarybox}
+
+\vspace{0.3em}
+\nexttime{不等式の証明を考えてみよう}
+
+\end{document}
