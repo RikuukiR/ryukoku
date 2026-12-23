@@ -37,6 +37,12 @@
     \phantom{\usebox{\solsavebox}}%
   \fi
 }
+% 手順は ①②③. 方法の種類を表す 1, 2, 3 と区別する
+\makeatletter
+\newcommand*\circledarabic[1]{\expandafter\@circledarabic\csname c@#1\endcsname}
+\newcommand*\@circledarabic[1]{\ifcase#1\or ①\or ②\or ③\or ④\or ⑤\else\number#1\fi}
+\AddEnumerateCounter{\circledarabic}{\@circledarabic}{①}
+\makeatother
 
 \begin{document}
 
@@ -50,7 +56,7 @@
 % ============ 1ページ目（表・左） ============
 \vspace{-1.0zw}%
 \begin{reviewbox}{条件つきの等式の証明}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.22em, topsep=0.08em]
+  \begin{enumerate}[label=\textbf{\circledarabic*}, leftmargin=1.8zw, itemsep=0.22em, topsep=0.08em]
     \item 条件つきの等式では, 条件式から
           \fitblankbf{\text{1つの文字}}をほかの文字で表す.
     \item それを証明する等式に\fitblankbf{\text{代入}}し,
@@ -63,7 +69,8 @@
 
 \vspace{0.25em}
 \begin{techniquebox}{分数式を含む条件}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.32em, topsep=0.14em]
+  次の手順で進める.
+  \begin{enumerate}[label=\textbf{\circledarabic*}, leftmargin=1.8zw, itemsep=0.32em, topsep=0.14em]
     \item 条件の分数式から,
           \fitblankbf{$a$} と \fitblankbf{$c$} を
           ほかの文字で表す.
@@ -81,9 +88,10 @@
 \end{exampleprob}
 
 \vspace{0.12em}
-\textbf{考え方}\quad
+\begin{kangaekata}
 $\dfrac{a}{b}=2$,\ $\dfrac{c}{d}=2$ より,
 $a=\fitblankbf{2b}$,\ $c=\fitblankbf{2d}$ である.
+\end{kangaekata}
 
 \vspace{0.15em}
 \begin{solbox}{}
@@ -129,17 +137,15 @@ $a=\fitblankbf{2b}$,\ $c=\fitblankbf{2d}$ である.
 \noindent{\bfseries 応用例題\,3}\quad
 $\dfrac{a}{b}=\dfrac{c}{d}$ のとき, 次の等式を証明せよ。
 \par\vspace{0.18em}
-\hspace*{1.5zw}$\dfrac{a+c}{b+d}=\dfrac{a-c}{b-d}$
+{\centering $\dfrac{a+c}{b+d}=\dfrac{a-c}{b-d}$\par}
 
 \vspace{0.18em}
-\textbf{考え方}\quad
+\begin{kangaekata}
 $\dfrac{a}{b}=\dfrac{c}{d}=k$ とおくと,
 $a=\fitblankbf{bk}$,\ $c=\fitblankbf{dk}$ となる.
 \par\vspace{0.08em}
 これらを左辺と右辺にそれぞれ代入してみる.
-
-\vspace{0.12em}
-\noindent\textbf{証明}
+\end{kangaekata}
 
 \begin{solbox}{}
   \soltext{%
@@ -168,11 +174,8 @@ $a=\fitblankbf{bk}$,\ $c=\fitblankbf{dk}$ となる.
 \begin{practiceprob}{26}
   $\dfrac{a}{b}=\dfrac{c}{d}$ のとき, 次の等式を証明せよ。
   \par\vspace{0.16em}
-  (1)\enspace $\dfrac{a+c}{b+d}=\dfrac{2a-3c}{2b-3d}$
+  \noindent\rlap{(1)}\makebox[\linewidth]{$\dfrac{a+c}{b+d}=\dfrac{2a-3c}{2b-3d}$}\par
 \end{practiceprob}
-
-\vspace{0.08em}
-\noindent\textbf{証明}
 
 \begin{solbox}{(1)}
   \soltext{%
@@ -203,11 +206,9 @@ $\dfrac{a}{b}=\dfrac{c}{d}=k$ とおいて証明する.
 % ============ 4ページ目（裏・右） ============
 \vspace{-0.4zw}%
 \begin{practiceprob}{26}
-  (2)\enspace $\dfrac{a^{2}+c^{2}}{b^{2}+d^{2}}=\dfrac{a^{2}}{b^{2}}$
+  \par\vspace{0.16em}
+  \noindent\rlap{(2)}\makebox[\linewidth]{$\dfrac{a^{2}+c^{2}}{b^{2}+d^{2}}=\dfrac{a^{2}}{b^{2}}$}\par
 \end{practiceprob}
-
-\vspace{0.08em}
-\noindent\textbf{証明}
 
 \begin{solbox}{(2)}
   \soltext{%
@@ -233,7 +234,7 @@ $\dfrac{a}{b}=\dfrac{c}{d}=k$ とおいて証明する.
 
 \vspace{\stretch{0.6}}
 \begin{summarybox}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.28em, topsep=0.12em]
+  \begin{enumerate}[label=\textbf{\circledarabic*}, leftmargin=1.8zw, itemsep=0.28em, topsep=0.12em]
     \item 分数式を含む条件では, 条件から
           \fitblankbf{$a$} と \fitblankbf{$c$} を
           ほかの文字で表す.

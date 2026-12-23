@@ -37,6 +37,12 @@
     \phantom{\usebox{\solsavebox}}%
   \fi
 }
+% 手順は ①②③. 方法の種類を表す 1, 2, 3 と区別する
+\makeatletter
+\newcommand*\circledarabic[1]{\expandafter\@circledarabic\csname c@#1\endcsname}
+\newcommand*\@circledarabic[1]{\ifcase#1\or ①\or ②\or ③\or ④\or ⑤\else\number#1\fi}
+\AddEnumerateCounter{\circledarabic}{\@circledarabic}{①}
+\makeatother
 
 \begin{document}
 
@@ -55,9 +61,9 @@
           \fitblankbf{\text{恒等式}}という.
     \item 恒等式 $A=B$ の証明には, たとえば次の方法がある.
           \par\vspace{0.08em}
-          $A$ か $B$ の一方を変形して他方を導く.
+          $A$ か $B$ の一方を変形して \fitblankbf{\text{他方}} を導く.
           \par\vspace{0.04em}
-          $A$ と $B$ の両方を変形して\fitblankbf{\text{同じ式}}を導く.
+          $A$ と $B$ の両方を変形して \fitblankbf{\text{同じ式}} を導く.
           \par\vspace{0.04em}
           $A-B$ を変形して \fitblankbf{0} になることを示す.
   \end{enumerate}
@@ -68,25 +74,15 @@
 
 \vspace{0.2em}
 \topic{B}{条件つきの等式の証明}
-条件つきの等式では, 条件式を使って
-\fitblankbf{\text{1つの文字}}をほかの文字で表し,
-証明する等式に\fitblankbf{\text{代入}}する.
-
-\vspace{0.25em}
 \begin{techniquebox}{条件つきの等式の証明}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.32em, topsep=0.14em]
+  次の手順で証明する.
+  \begin{enumerate}[label=\textbf{\circledarabic*}, leftmargin=1.8zw, itemsep=0.32em, topsep=0.14em]
     \item 条件式から, \fitblankbf{\text{1つの文字}}を
           ほかの文字で表す.
-    \item それを, 証明する等式に\fitblankbf{\text{代入}}する.
-    \item 代入したあとは, 恒等式の証明と
-          \fitblankbf{\text{同じ方法}}で示す.
+    \item それを, 証明する等式に \fitblankbf{\text{代入}} する.
+    \item 代入したあとは, \fitblankbf{\text{恒等式の証明}} と同じ方法で示す.
   \end{enumerate}
 \end{techniquebox}
-
-\vspace{0.35em}
-代入したあとの等式は, 前時の 1, 2, 3 のどの方法でも証明できる.
-\par\vspace{0.16em}
-証明では, 「証明」と書き, 最後に $\square$ を付ける.
 
 \vspace{\stretch{0.5}}
 \nextpage
@@ -96,17 +92,15 @@
 \begin{exampleprob}{8}
   $a+b=c$ のとき, 次の等式を証明せよ。
   \par\vspace{0.18em}
-  \hspace*{1.5zw}$b^{2}+c^{2}=a^{2}+2bc$
+  {\centering $b^{2}+c^{2}=a^{2}+2bc$\par}
 \end{exampleprob}
 
-\vspace{0.15em}
-\textbf{考え方}\quad
+\vspace{0.5em}
+\begin{kangaekata}
 $c=\fitblankbf{a+b}$ であるから,
 $c$ を $a+b$ におき換えた等式を証明する.
-
-\vspace{0.2em}
-\noindent\textbf{証明}
-
+\end{kangaekata}
+\par\vspace{0.5em}
 \begin{solbox}{}
   \soltext{%
     $c=a+b$ であるから\\[0.42em]
@@ -117,18 +111,18 @@ $c$ を $a+b$ におき換えた等式を証明する.
     $=0$\\[0.42em]
     よって\quad
     $b^{2}+c^{2}=a^{2}+2bc$
+    \par\vspace{8em}
   }
   \par\noindent\hfill$\square$
 \end{solbox}
 
-\vspace{0.4em}
-\textbf{補足}\quad
-例題8 は, 25 ページの\fitblankbf{3} の方法で証明している.
+\vspace{1em}
+\begin{hosoku}
+例題8 は, Technique 1.2.1 の \textbf{3} の方法で証明している.
 \par\vspace{0.16em}
 1 または 2 の方法でも証明できる.
-\par\vspace{0.16em}
-たとえば 2 の方法では, 左辺と右辺をそれぞれ変形して
-同じ式を導けばよい.
+\end{hosoku}
+
 
 \vspace{\stretch{0.5}}
 \nextpage
@@ -138,11 +132,8 @@ $c$ を $a+b$ におき換えた等式を証明する.
 \begin{practiceprob}{23}
   $a+b=c$ のとき, 次の等式を証明せよ。
   \par\vspace{0.16em}
-  \hspace*{1.5zw}$a^{2}+bc=b^{2}+ca$
+  {\centering $a^{2}+bc=b^{2}+ca$\par}
 \end{practiceprob}
-
-\vspace{0.08em}
-\noindent\textbf{証明}
 
 \begin{solbox}{}
   \soltext{%
@@ -154,33 +145,26 @@ $c$ を $a+b$ におき換えた等式を証明する.
     $=0$\\[0.38em]
     よって\quad
     $a^{2}+bc=b^{2}+ca$
+    \par\vspace{5em}
   }
   \par\noindent\hfill$\square$
 \end{solbox}
 
-\vspace{0.28em}
-練習23 も, $c=a+b$ を代入して証明する.
-\par\vspace{0.12em}
-左辺と右辺をそれぞれ変形して,
-同じ式を導いてもよい.
-
-\vspace{0.55em}
+\vspace{0.5em}
 \begin{practiceprob}{24}
   $a+b+c=0$ のとき, 次の等式を証明せよ。
   \par\vspace{0.14em}
-  (1)\enspace $a^{2}+ca=b^{2}+bc$
+  \noindent\rlap{(1)}\makebox[\linewidth]{$a^{2}+ca=b^{2}+bc$}\par
 \end{practiceprob}
 
-\vspace{0.06em}
-\noindent\textbf{証明}
-
-\begin{solbox}{(1)}
+\begin{solbox}{}
   \soltext{%
     $a+b+c=0$ より $c=-(a+b)$\\[0.38em]
     左辺$=a^{2}+ca=a^{2}+a\{-(a+b)\}=-ab$\\[0.38em]
     右辺$=b^{2}+bc=b^{2}+b\{-(a+b)\}=-ab$\\[0.38em]
     左辺と右辺が同じ式になるから\\[0.28em]
     $a^{2}+ca=b^{2}+bc$
+    \par\vspace{6em}
   }
   \par\noindent\hfill$\square$
 \end{solbox}
@@ -191,13 +175,11 @@ $c$ を $a+b$ におき換えた等式を証明する.
 % ============ 4ページ目（裏・右） ============
 \vspace{-0.4zw}%
 \begin{practiceprob}{24}
-  (2)\enspace $ab(a+b)+bc(b+c)+ca(c+a)+3abc=0$
+  \par\vspace{0.16em}
+  \noindent\rlap{(2)}\makebox[\linewidth]{$ab(a+b)+bc(b+c)+ca(c+a)+3abc=0$}\par
 \end{practiceprob}
 
-\vspace{0.08em}
-\noindent\textbf{証明}
-
-\begin{solbox}{(2)}
+\begin{solbox}{}
   \soltext{%
     $a+b+c=0$ より\\[0.38em]
     $a+b=-c$,\quad $b+c=-a$,\quad $c+a=-b$\\[0.38em]
@@ -206,22 +188,23 @@ $c$ を $a+b$ におき換えた等式を証明する.
     $=-abc-abc-abc+3abc=0$\\[0.38em]
     よって\quad
     $ab(a+b)+bc(b+c)+ca(c+a)+3abc=0$
+    \par\vspace{10em}
   }
   \par\noindent\hfill$\square$
 \end{solbox}
 
-\vspace{0.28em}
-(1) は\fitblankbf{2} の方法,
-(2) は\fitblankbf{1} の方法で証明している.
+\vspace{2em}
+(1) は \textbf{2} の方法,
+(2) は \textbf{1} の方法で証明している.
 \par\vspace{0.1em}
 (2) は, $c=-(a+b)$ を代入して展開してもよい.
 
 \vspace{\stretch{0.6}}
 \begin{summarybox}
-  \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.5zw, itemsep=0.28em, topsep=0.12em]
+  \begin{enumerate}[label=\textbf{\circledarabic*}, leftmargin=1.8zw, itemsep=0.28em, topsep=0.12em]
     \item 条件つきの等式では, 条件式から
           \fitblankbf{\text{1つの文字}}をほかの文字で表す.
-    \item それを証明する等式に\fitblankbf{\text{代入}}し,
+    \item それを証明する等式に \fitblankbf{\text{代入}} し,
           恒等式の証明と同じ方法で示す.
   \end{enumerate}
 \end{summarybox}
